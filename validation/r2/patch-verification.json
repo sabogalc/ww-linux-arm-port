@@ -1,0 +1,26 @@
+{
+  "gekko": {
+    "modified_or_added_files": [
+      "backend/loader.cpp",
+      "frontend/include/gcrt/frontend.hpp",
+      "frontend/src/frontend.cpp",
+      "recompiler/module_archive.hpp",
+      "recompiler/module_entries.cpp",
+      "recompiler/module_entries.hpp",
+      "runtime/include/gcrt/recomp.h"
+    ],
+    "exact_reconstruction": true,
+    "patch_sha256": "5871c8827ec772cc8d080147cfa8c9d2144426dfcbb481360ecefd6a3cf983b9",
+    "upstream_license_unchanged": true
+  },
+  "starlet": {
+    "modified_or_added_files": [
+      "include/starlet/host/controllers.hpp",
+      "src/disc/CMakeLists.txt",
+      "src/host/controllers.cpp"
+    ],
+    "exact_reconstruction": true,
+    "patch_sha256": "03b43de960dcb8a7063a8418bf14c1159e4286783f43d7c713cf76fb7d88ed8e",
+    "upstream_license_unchanged": true
+  }
+}

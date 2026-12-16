@@ -1,0 +1,2 @@
+FAIL: production cpu_init seeds wall date (R2.1 regression)
+Original R2.1 exit status: 1 (expected nonzero)

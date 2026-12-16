@@ -1,0 +1,162 @@
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/cc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /mnt/data/ww-r21-build/host
+[1/33] Building CXX object starlet/src/disc/CMakeFiles/starlet_disc.dir/fst.cpp.o
+[2/33] Building CXX object starlet/src/disc/CMakeFiles/starlet_disc.dir/sha1.cpp.o
+[3/33] Building CXX object starlet/src/disc/CMakeFiles/starlet_disc.dir/image.cpp.o
+[4/33] Building CXX object CMakeFiles/ww_common.dir/src/disc_validation.cpp.o
+[5/33] Building CXX object starlet/src/disc/CMakeFiles/starlet_disc.dir/install.cpp.o
+[6/33] Building CXX object CMakeFiles/ww_module_scan.dir/vendor/gekko/recompiler/module_entries.cpp.o
+[7/33] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/a64_sched.cpp.o
+[8/33] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/a64_translate.cpp.o
+[9/33] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/discover.cpp.o
+[10/33] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/a64_backend.cpp.o
+[11/33] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/program.cpp.o
+[12/33] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/ppc.cpp.o
+[13/33] Linking CXX static library starlet/src/disc/libstarlet_disc.a
+[14/33] Linking CXX static library libww_common.a
+[15/33] Linking CXX static library libww_module_scan.a
+[16/33] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/image.cpp.o
+[17/33] Building CXX object CMakeFiles/ww-disc-check.dir/src/disc_check.cpp.o
+[18/33] Building CXX object CMakeFiles/ww-controller-tests.dir/tests/controller_tests.cpp.o
+[19/33] Building CXX object CMakeFiles/ww-controller-tests.dir/src/controller_mapping.cpp.o
+[20/33] Building CXX object CMakeFiles/ww-upstream-discovery-tests.dir/vendor/gekko/tests/discover_run.cpp.o
+[21/33] Building CXX object CMakeFiles/ww-module-tests.dir/tests/module_tests.cpp.o
+[22/33] Building CXX object CMakeFiles/ww-upstream-discovery-tests.dir/vendor/gekko/recompiler/image.cpp.o
+[23/33] Building CXX object CMakeFiles/ww-upstream-discovery-tests.dir/vendor/gekko/recompiler/discover.cpp.o
+[24/33] Building CXX object CMakeFiles/ww-upstream-discovery-tests.dir/vendor/gekko/recompiler/ppc.cpp.o
+[25/33] Linking CXX static library libww_gcbe_translator.a
+[26/33] Building CXX object CMakeFiles/ww-gcbe.dir/vendor/gekko/recompiler/gcbe_main.cpp.o
+[27/33] Building CXX object CMakeFiles/ww-ppc-gen.dir/vendor/gekko/tests/ppc_gen.cpp.o
+[28/33] Linking CXX executable ww-controller-tests
+[29/33] Linking CXX executable ww-disc-check
+[30/33] Linking CXX executable ww-module-tests
+[31/33] Linking CXX executable ww-upstream-discovery-tests
+[32/33] Linking CXX executable ww-ppc-gen
+[33/33] Linking CXX executable ww-gcbe
+Internal ctest changing into directory: /mnt/data/ww-r21-build/host
+Test project /mnt/data/ww-r21-build/host
+    Start 1: controller_mapping_policy
+1/5 Test #1: controller_mapping_policy ........   Passed    0.00 sec
+    Start 2: ww_module_archive_tests
+2/5 Test #2: ww_module_archive_tests ..........   Passed    0.02 sec
+    Start 3: upstream_function_discovery
+3/5 Test #3: upstream_function_discovery ......   Passed    0.01 sec
+    Start 4: generate_synthetic_ppc
+4/5 Test #4: generate_synthetic_ppc ...........   Passed    0.00 sec
+    Start 5: emit_synthetic_aarch64
+5/5 Test #5: emit_synthetic_aarch64 ...........   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.04 sec
+test_ambiguous_six_axes_untouched (test_controllers.SDLTests.test_ambiguous_six_axes_untouched) ... ok
+test_auto_repair_real_sdl (test_controllers.SDLTests.test_auto_repair_real_sdl) ... ok
+test_database_and_environment_priority (test_controllers.SDLTests.test_database_and_environment_priority) ... ok
+test_existing_swapped_axes_retained (test_controllers.SDLTests.test_existing_swapped_axes_retained) ... ok
+test_explicit_six_axis_mapping (test_controllers.SDLTests.test_explicit_six_axis_mapping) ... ok
+test_partial_mapping (test_controllers.SDLTests.test_partial_mapping) ... ok
+test_reconnect_same_policy (test_controllers.SDLTests.test_reconnect_same_policy) ... ok
+test_single_stick_untouched (test_controllers.SDLTests.test_single_stick_untouched) ... ok
+test_system_opt_out (test_controllers.SDLTests.test_system_opt_out) ... ok
+test_user_priority_would_ignore_api_without_import (test_controllers.SDLTests.test_user_priority_would_ignore_api_without_import) ... ok
+
+Production input integration compiled with test-only public ABI declarations (real SDL2 runtime)
+test_ambiguous_six_axes_untouched (test_input_integration.ProductionInputTests.test_ambiguous_six_axes_untouched) ... ok
+test_complete_mapping_before_open_workaround (test_input_integration.ProductionInputTests.test_complete_mapping_before_open_workaround) ... ok
+test_existing_mapping_preserved_without_reopen (test_input_integration.ProductionInputTests.test_existing_mapping_preserved_without_reopen) ... ok
+test_explicit_six_axis_override (test_input_integration.ProductionInputTests.test_explicit_six_axis_override) ... ok
+test_partial_mapping_preserves_x_inversion (test_input_integration.ProductionInputTests.test_partial_mapping_preserves_x_inversion) ... ok
+test_production_generic_crc_repair_and_gamecube_substick (test_input_integration.ProductionInputTests.test_production_generic_crc_repair_and_gamecube_substick) ... ok
+test_production_specific_record_update (test_input_integration.ProductionInputTests.test_production_specific_record_update) ... ok
+test_reconnect_and_repeated_samples (test_input_integration.ProductionInputTests.test_reconnect_and_repeated_samples) ... ok
+test_reproduces_r2_silent_add_without_reopen (test_input_integration.ProductionInputTests.test_reproduces_r2_silent_add_without_reopen) ... ok
+test_single_stick_untouched (test_input_integration.ProductionInputTests.test_single_stick_untouched) ... ok
+test_success_is_not_claimed_when_sdl_priority_blocks (test_input_integration.ProductionInputTests.test_success_is_not_claimed_when_sdl_priority_blocks) ... ok
+test_system_profile_retained (test_input_integration.ProductionInputTests.test_system_profile_retained) ... ok
+test_missing_build_fails (test_packaging.PackageTests.test_missing_build_fails) ... ok
+test_mock_build_outputs_package_and_source (test_packaging.PackageTests.test_mock_build_outputs_package_and_source) ... ok
+test_manifest_and_exclusion (test_packaging.SourceArchiveTests.test_manifest_and_exclusion) ... ok
+test_reject_file_symlink (test_packaging.SourceArchiveTests.test_reject_file_symlink) ... ok
+test_invalid_engine (test_revision_tools.ContainerTests.test_invalid_engine) ... ok
+test_podman_commands (test_revision_tools.ContainerTests.test_podman_commands) ... ok
+test_bad_xml_changes_nothing (test_revision_tools.InstallTests.test_bad_xml_changes_nothing) ... ok
+test_gamelist_alternate_location (test_revision_tools.InstallTests.test_gamelist_alternate_location) ... ok
+test_install_preserves_data_and_merges_title (test_revision_tools.InstallTests.test_install_preserves_data_and_merges_title) ... ok
+test_no_old_metadata_creates_entry (test_revision_tools.InstallTests.test_no_old_metadata_creates_entry) ... ok
+test_reinstall_no_duplicate_entry (test_revision_tools.InstallTests.test_reinstall_no_duplicate_entry) ... ok
+test_reject_game_content (test_revision_tools.InstallTests.test_reject_game_content) ... ok
+test_reject_save_content (test_revision_tools.InstallTests.test_reject_save_content) ... ok
+test_reject_traversal (test_revision_tools.InstallTests.test_reject_traversal) ... ok
+test_symlink_destination_rejected (test_revision_tools.InstallTests.test_symlink_destination_rejected) ... ok
+test_xml_entity_rejected (test_revision_tools.InstallTests.test_xml_entity_rejected) ... ok
+test_aarch64_header (test_tools.ELFTests.test_aarch64_header) ... ok
+test_versions_not_lexical (test_tools.ELFTests.test_versions_not_lexical) ... ok
+test_diagnose_without_disc (test_tools.LauncherTests.test_diagnose_without_disc) ... ok
+test_exit_status_not_swallowed (test_tools.LauncherTests.test_exit_status_not_swallowed) ... ok
+test_generic_full_mapping_override (test_tools.LauncherTests.test_generic_full_mapping_override) ... ok
+test_invalid_config_not_evaluated (test_tools.LauncherTests.test_invalid_config_not_evaluated) ... ok
+test_missing_disc_fails (test_tools.LauncherTests.test_missing_disc_fails) ... ok
+test_missing_support_file_fails_before_game (test_tools.LauncherTests.test_missing_support_file_fails_before_game) ... ok
+test_multiple_discs_fail (test_tools.LauncherTests.test_multiple_discs_fail) ... ok
+test_profile_after_exit_rejected (test_tools.LauncherTests.test_profile_after_exit_rejected) ... ok
+test_profile_without_timer_rejected (test_tools.LauncherTests.test_profile_without_timer_rejected) ... ok
+test_rgds_old_options_helper_order_and_data_preservation (test_tools.LauncherTests.test_rgds_old_options_helper_order_and_data_preservation) ... ok
+test_spaces_and_uppercase_disc (test_tools.LauncherTests.test_spaces_and_uppercase_disc) ... ok
+test_timed_profile_arguments (test_tools.LauncherTests.test_timed_profile_arguments) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 2.555s
+
+OK
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 6 raw axes; right-stick mapping incomplete; ambiguous layout left unchanged (set WW_RIGHTX/WW_RIGHTY or controllerdb.txt)
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; existing right-stick bindings retained
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; existing right-stick bindings retained
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 6 raw axes; proposed explicit camera mapping: rightx=a4, righty=a5~
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2~, righty=a3
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3
+WW input: 4 raw axes; existing right-stick bindings retained
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 2 raw axes; right-stick mapping incomplete; ambiguous layout left unchanged (set WW_RIGHTX/WW_RIGHTY or controllerdb.txt)
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; system mapping retained; local repair disabled

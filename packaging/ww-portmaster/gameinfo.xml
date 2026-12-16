@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./The Legend of Zelda - The Wind Waker.sh</path>
+    <name>The Legend of Zelda: The Wind Waker</name>
+    <desc>Unofficial Linux AArch64 handheld port using Gekko and Starlet. Requires the player's own USA GZLE01 revision 0 disc. Not affiliated with Nintendo.</desc>
+    <image>./ww-portmaster/cover.png</image>
+    <thumbnail>./ww-portmaster/cover.png</thumbnail>
+    <genre>Action / Adventure</genre>
+  </game>
+</gameList>

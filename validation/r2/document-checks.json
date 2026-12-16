@@ -1,0 +1,12 @@
+{
+  "bash_syntax_scripts": [
+    "packaging/The Legend of Zelda - The Wind Waker.sh",
+    "packaging/ww-portmaster/controller-support.sh",
+    "tools/build-container.sh",
+    "tools/build.sh",
+    "tools/collect-dependency-sources.sh",
+    "tools/test-host.sh"
+  ],
+  "local_markdown_links_checked": 12,
+  "missing_links": []
+}

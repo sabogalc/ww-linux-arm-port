@@ -1,0 +1,35 @@
+{
+  "gekko": {
+    "patch": "gekko-r2.2.patch",
+    "exact_reconstruction": true,
+    "changed_files": [
+      "backend/loader.cpp",
+      "frontend/include/gcrt/frontend.hpp",
+      "frontend/src/frontend.cpp",
+      "recompiler/module_archive.hpp",
+      "recompiler/module_entries.cpp",
+      "recompiler/module_entries.hpp",
+      "runtime/include/gcrt/host_clock.hpp",
+      "runtime/include/gcrt/recomp.h",
+      "runtime/src/cpu.cpp",
+      "runtime/src/exi.cpp"
+    ],
+    "original_license_files_unchanged": [
+      "LICENSE"
+    ],
+    "patch_output": "patching file backend/loader.cpp\npatching file frontend/include/gcrt/frontend.hpp\npatching file frontend/src/frontend.cpp\npatching file recompiler/module_archive.hpp\npatching file recompiler/module_entries.cpp\npatching file recompiler/module_entries.hpp\npatching file runtime/include/gcrt/host_clock.hpp\npatching file runtime/include/gcrt/recomp.h\npatching file runtime/src/cpu.cpp\npatching file runtime/src/exi.cpp\n"
+  },
+  "starlet": {
+    "patch": "starlet-r2.1.patch",
+    "exact_reconstruction": true,
+    "changed_files": [
+      "include/starlet/host/controllers.hpp",
+      "src/disc/CMakeLists.txt",
+      "src/host/controllers.cpp"
+    ],
+    "original_license_files_unchanged": [
+      "LICENSE"
+    ],
+    "patch_output": "patching file include/starlet/host/controllers.hpp\npatching file src/disc/CMakeLists.txt\npatching file src/host/controllers.cpp\n"
+  }
+}

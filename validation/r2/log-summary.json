@@ -1,0 +1,64 @@
+[
+  {
+    "file": "log.txt",
+    "perf_intervals": 103,
+    "reported_skipped_draws_sum": 1007,
+    "skip_reports": 16,
+    "gl_thread_shader_link_reports": 8,
+    "reported_module_translations": 69,
+    "module_seconds_sum_of_rounded_reports": 3.8,
+    "maximum_reported_module_seconds": 0.25,
+    "lowest_fps_interval": {
+      "line": 290,
+      "fps": 19.8,
+      "guest_ms": 21.86,
+      "gx_ms": 1.07,
+      "gl_ms": 2.86,
+      "idle_ms": 28.67
+    },
+    "largest_guest_cpu_interval": {
+      "line": 382,
+      "fps": 24.6,
+      "guest_ms": 39.42,
+      "gx_ms": 12.3,
+      "gl_ms": 14.57,
+      "idle_ms": 0.07
+    },
+    "errors": [
+      "ERROR: Could not restore CRTC"
+    ],
+    "normal_exit_zero": true,
+    "limitations": "Counters cover logged intervals only, not necessarily unreported tail frames. No scenes are identified. This is not a paired performance benchmark."
+  },
+  {
+    "file": "log 2.txt",
+    "perf_intervals": 130,
+    "reported_skipped_draws_sum": 14,
+    "skip_reports": 4,
+    "gl_thread_shader_link_reports": 0,
+    "reported_module_translations": 52,
+    "module_seconds_sum_of_rounded_reports": 2.55,
+    "maximum_reported_module_seconds": 0.14,
+    "lowest_fps_interval": {
+      "line": 267,
+      "fps": 21.0,
+      "guest_ms": 20.46,
+      "gx_ms": 0.83,
+      "gl_ms": 3.75,
+      "idle_ms": 27.24
+    },
+    "largest_guest_cpu_interval": {
+      "line": 460,
+      "fps": 23.8,
+      "guest_ms": 41.69,
+      "gx_ms": 13.46,
+      "gl_ms": 15.39,
+      "idle_ms": 0.07
+    },
+    "errors": [
+      "ERROR: Could not restore CRTC"
+    ],
+    "normal_exit_zero": true,
+    "limitations": "Counters cover logged intervals only, not necessarily unreported tail frames. No scenes are identified. This is not a paired performance benchmark."
+  }
+]

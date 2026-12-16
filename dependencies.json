@@ -1,0 +1,19 @@
+{
+  "revision": "0.2.2-r2.2",
+  "gekko": {
+    "commit": "9b487ec4915cb4ff54101834b9f447209d6c1dbc",
+    "url": "https://github.com/Producdevity/gekko-recomp",
+    "source": "user-uploaded gekko-recomp-master.zip"
+  },
+  "starlet": {
+    "commit": "96c9ace3cea56646011f64ddef3d9e9fcb9e0e5c",
+    "url": "https://github.com/Producdevity/starlet",
+    "source": "user-uploaded starlet-master.zip"
+  },
+  "reference_app": {
+    "commit": "4529552b6af9908eae2fa37879d0a877670b1a5a",
+    "url": "https://github.com/Producdevity/lm-linux-arm-port"
+  },
+  "zstd": "system static libzstd.a; version recorded in build/package manifest",
+  "sbc_port_overlay": "disabled; no submodule checkout required"
+}

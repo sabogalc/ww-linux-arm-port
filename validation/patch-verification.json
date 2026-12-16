@@ -1,0 +1,23 @@
+{
+  "gekko": {
+    "changed_files": [
+      "backend/loader.cpp",
+      "frontend/src/frontend.cpp",
+      "recompiler/module_archive.hpp",
+      "recompiler/module_entries.cpp",
+      "recompiler/module_entries.hpp",
+      "runtime/include/gcrt/recomp.h"
+    ],
+    "git_apply_check": "PASS",
+    "reapplied_bytes_match": "PASS",
+    "patch_sha256": "1c430c25ca3bfdf2b85a20ced6c4e56fdc0734e663063d4ea2f4177f85459992"
+  },
+  "starlet": {
+    "changed_files": [
+      "src/disc/CMakeLists.txt"
+    ],
+    "git_apply_check": "PASS",
+    "reapplied_bytes_match": "PASS",
+    "patch_sha256": "bd4a864cba01175d939cfad2e7ab1474e8493025be8a6357c46c5843923955a6"
+  }
+}

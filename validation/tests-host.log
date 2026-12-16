@@ -1,0 +1,49 @@
+Internal ctest changing into directory: <validation-work>/build-host
+UpdateCTestConfiguration  from :<validation-work>/build-host/DartConfiguration.tcl
+UpdateCTestConfiguration  from :<validation-work>/build-host/DartConfiguration.tcl
+Test project <validation-work>/build-host
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: ww_module_archive_tests
+
+1: Test command: <validation-work>/build-host/ww-module-tests
+1: Working Directory: <validation-work>/build-host
+1: Test timeout computed to be: 10000000
+1: modules: RARC scanned 2 REL members, 2 references
+1: modules: RARC scanned 2 REL members, 2 references
+1: modules: RARC scanned 1 REL members, 1 references
+1: modules: RARC scanned 2 REL members, 2 references
+1: PASS: 924 assertions; 2000 deterministic malformed-input probes. All data synthetic.
+1/4 Test #1: ww_module_archive_tests ..........   Passed    0.42 sec
+test 2
+    Start 2: upstream_function_discovery
+
+2: Test command: <validation-work>/build-host/ww-upstream-discovery-tests
+2: Working Directory: <validation-work>/build-host
+2: Test timeout computed to be: 10000000
+2: discover: 10 functions, 3 register save entries
+2/4 Test #2: upstream_function_discovery ......   Passed    0.02 sec
+test 3
+    Start 3: generate_synthetic_ppc
+
+3: Test command: <validation-work>/build-host/ww-ppc-gen "<validation-work>/build-host/synthetic/tests.dol" "<validation-work>/build-host/synthetic/tests.symbols"
+3: Working Directory: <validation-work>/build-host
+3: Test timeout computed to be: 10000000
+3/4 Test #3: generate_synthetic_ppc ...........   Passed    0.01 sec
+test 4
+    Start 4: emit_synthetic_aarch64
+
+4: Test command: <validation-work>/build-host/ww-gcbe "--dol" "<validation-work>/build-host/synthetic/tests.dol" "--symbols" "<validation-work>/build-host/synthetic/tests.symbols" "--exact" "--out" "<validation-work>/build-host/synthetic/tests.gcbe"
+4: Working Directory: <validation-work>/build-host
+4: Test timeout computed to be: 10000000
+4: functions 21, instructions 121, code 5056 bytes, spilled values 14, invalid 0, spin loops 0, 0.00 s, peak RSS 2284 KB
+4/4 Test #4: emit_synthetic_aarch64 ...........   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   0.46 sec

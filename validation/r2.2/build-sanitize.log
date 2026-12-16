@@ -1,0 +1,36 @@
+[1/36] Building CXX object starlet/src/disc/CMakeFiles/starlet_disc.dir/fst.cpp.o
+[2/36] Building CXX object starlet/src/disc/CMakeFiles/starlet_disc.dir/sha1.cpp.o
+[3/36] Building CXX object starlet/src/disc/CMakeFiles/starlet_disc.dir/image.cpp.o
+[4/36] Building CXX object CMakeFiles/ww_common.dir/src/disc_validation.cpp.o
+[5/36] Building CXX object starlet/src/disc/CMakeFiles/starlet_disc.dir/install.cpp.o
+[6/36] Building CXX object CMakeFiles/ww_module_scan.dir/vendor/gekko/recompiler/module_entries.cpp.o
+[7/36] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/a64_sched.cpp.o
+[8/36] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/a64_translate.cpp.o
+[9/36] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/discover.cpp.o
+[10/36] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/program.cpp.o
+[11/36] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/image.cpp.o
+[12/36] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/ppc.cpp.o
+[13/36] Linking CXX static library starlet/src/disc/libstarlet_disc.a
+[14/36] Linking CXX static library libww_common.a
+[15/36] Linking CXX static library libww_module_scan.a
+[16/36] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/a64_backend.cpp.o
+[17/36] Building CXX object CMakeFiles/ww-disc-check.dir/src/disc_check.cpp.o
+[18/36] Building CXX object CMakeFiles/ww-clock-tests.dir/tests/clock_tests.cpp.o
+[19/36] Building CXX object CMakeFiles/ww-controller-tests.dir/tests/controller_tests.cpp.o
+[20/36] Building CXX object CMakeFiles/ww-clock-tests.dir/vendor/gekko/runtime/src/cpu.cpp.o
+[21/36] Building CXX object CMakeFiles/ww-controller-tests.dir/src/controller_mapping.cpp.o
+[22/36] Building CXX object CMakeFiles/ww-upstream-discovery-tests.dir/vendor/gekko/tests/discover_run.cpp.o
+[23/36] Building CXX object CMakeFiles/ww-module-tests.dir/tests/module_tests.cpp.o
+[24/36] Building CXX object CMakeFiles/ww-upstream-discovery-tests.dir/vendor/gekko/recompiler/image.cpp.o
+[25/36] Building CXX object CMakeFiles/ww-upstream-discovery-tests.dir/vendor/gekko/recompiler/ppc.cpp.o
+[26/36] Linking CXX static library libww_gcbe_translator.a
+[27/36] Building CXX object CMakeFiles/ww-upstream-discovery-tests.dir/vendor/gekko/recompiler/discover.cpp.o
+[28/36] Building CXX object CMakeFiles/ww-gcbe.dir/vendor/gekko/recompiler/gcbe_main.cpp.o
+[29/36] Linking CXX executable ww-disc-check
+[30/36] Linking CXX executable ww-clock-tests
+[31/36] Linking CXX executable ww-controller-tests
+[32/36] Linking CXX executable ww-module-tests
+[33/36] Linking CXX executable ww-upstream-discovery-tests
+[34/36] Building CXX object CMakeFiles/ww-ppc-gen.dir/vendor/gekko/tests/ppc_gen.cpp.o
+[35/36] Linking CXX executable ww-ppc-gen
+[36/36] Linking CXX executable ww-gcbe

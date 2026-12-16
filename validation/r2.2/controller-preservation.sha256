@@ -1,0 +1,3 @@
+256ec54d534e553ed952489e20ee467a3b3a6b3fd29d02bb52d95060378191fa  src/controller_sdl.cpp
+320d082ff3e1a85a9729186f5400fefb2c491d84b226f7b3e0342bae8e4613f6  src/controller_mapping.cpp
+09b5c10ae513f4878ddf5ed3b02ab1464657cec1de39e2be5341ad223ebe59d0  vendor/starlet/src/host/controllers.cpp

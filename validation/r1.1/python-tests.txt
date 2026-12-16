@@ -1,0 +1,37 @@
+test_crlf_environment_and_idempotence (test_controllers.MappingTests.test_crlf_environment_and_idempotence) ... ok
+test_db_file_fallback_keeps_other_environment_entries (test_controllers.MappingTests.test_db_file_fallback_keeps_other_environment_entries) ... ok
+test_empty_axis_placeholders_repaired (test_controllers.MappingTests.test_empty_axis_placeholders_repaired) ... ok
+test_existing_inverted_axes_preserved (test_controllers.MappingTests.test_existing_inverted_axes_preserved) ... ok
+test_explicit_profile_for_nonstandard_device_label (test_controllers.MappingTests.test_explicit_profile_for_nonstandard_device_label) ... ok
+test_explicit_profile_rejects_known_plus (test_controllers.MappingTests.test_explicit_profile_rejects_known_plus) ... ok
+test_local_override_appended_last (test_controllers.MappingTests.test_local_override_appended_last) ... ok
+test_local_override_available_to_other_device (test_controllers.MappingTests.test_local_override_available_to_other_device) ... ok
+test_logged_mapping_adds_only_missing_axes (test_controllers.MappingTests.test_logged_mapping_adds_only_missing_axes) ... ok
+test_no_candidate_no_guess (test_controllers.MappingTests.test_no_candidate_no_guess) ... ok
+test_only_missing_y_added (test_controllers.MappingTests.test_only_missing_y_added) ... ok
+test_other_controllers_preserved (test_controllers.MappingTests.test_other_controllers_preserved) ... ok
+test_other_firmware_not_auto_fixed (test_controllers.MappingTests.test_other_firmware_not_auto_fixed) ... ok
+test_plus_not_auto_fixed (test_controllers.MappingTests.test_plus_not_auto_fixed) ... ok
+test_shell_code_not_evaluated (test_controllers.MappingTests.test_shell_code_not_evaluated) ... ok
+test_system_profile_is_rollback (test_controllers.MappingTests.test_system_profile_is_rollback) ... ok
+test_unknown_device_not_auto_fixed (test_controllers.MappingTests.test_unknown_device_not_auto_fixed) ... ok
+test_zero_crc_guid_also_recognized (test_controllers.MappingTests.test_zero_crc_guid_also_recognized) ... ok
+test_environment_fix_overrides_incomplete_db_file (test_controllers.SDLVirtualTests.test_environment_fix_overrides_incomplete_db_file) ... ok
+test_fixed_mapping_delivers_both_axes (test_controllers.SDLVirtualTests.test_fixed_mapping_delivers_both_axes) ... ok
+test_last_explicit_override_wins (test_controllers.SDLVirtualTests.test_last_explicit_override_wins) ... ok
+test_missing_mapping_gives_zero_right_axes_but_stick_click_works (test_controllers.SDLVirtualTests.test_missing_mapping_gives_zero_right_axes_but_stick_click_works) ... ok
+test_aarch64_header (test_tools.ELFTests.test_aarch64_header) ... ok
+test_versions_not_lexical (test_tools.ELFTests.test_versions_not_lexical) ... ok
+test_diagnose_without_disc (test_tools.LauncherTests.test_diagnose_without_disc) ... ok
+test_exit_status_not_swallowed (test_tools.LauncherTests.test_exit_status_not_swallowed) ... ok
+test_invalid_config_not_evaluated (test_tools.LauncherTests.test_invalid_config_not_evaluated) ... ok
+test_missing_disc_fails (test_tools.LauncherTests.test_missing_disc_fails) ... ok
+test_missing_support_file_fails_before_game (test_tools.LauncherTests.test_missing_support_file_fails_before_game) ... ok
+test_multiple_discs_fail (test_tools.LauncherTests.test_multiple_discs_fail) ... ok
+test_rgds_old_options_helper_order_and_data_preservation (test_tools.LauncherTests.test_rgds_old_options_helper_order_and_data_preservation) ... ok
+test_spaces_and_uppercase_disc (test_tools.LauncherTests.test_spaces_and_uppercase_disc) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 1.327s
+
+OK

@@ -1,0 +1,505 @@
+--- a/backend/loader.cpp
++++ b/backend/loader.cpp
+@@ -5,6 +5,8 @@
+ 
+ #include "gcbe/blob.h"
+ 
++// WW r1: std::uint*_t needs <cstdint>; do not depend on libc++ transitive includes.
++#include <cstdint>
+ #include <cstdio>
+ #include <cstring>
+ #include <dlfcn.h>
+--- a/frontend/include/gcrt/frontend.hpp
++++ b/frontend/include/gcrt/frontend.hpp
+@@ -4,6 +4,7 @@
+ #include "gcrt/program.hpp"
+ 
+ #include <cstdint>
++#include <string>
+ 
+ namespace gcrt {
+ 
+@@ -30,6 +31,8 @@
+     // GlesLimits::queued_tasks; 0 keeps Starlet's default. Deeper queues ride out slow frames at
+     // the cost of input lag.
+     unsigned queued_tasks = 0;
++    // WW r2, 2026-12-15: optional port controller policy; empty result keeps SDL.
++    std::string (*controller_mapping)(const char*, int) = nullptr;
+ };
+ 
+ // Command line:
+--- a/frontend/src/frontend.cpp
++++ b/frontend/src/frontend.cpp
+@@ -97,6 +97,12 @@
+         log("quit: %s; memory cards saved in %.1f ms\n",
+             signal == SIGTERM ? "SIGTERM" : signal == SIGINT ? "SIGINT" : host::quit_requested() ? "quit requested" : "exit",
+             (now_ns() - start) / 1e6);
++        // WW r2, 2026-12-15: Linux ru_maxrss is KiB, not current RSS.
++#if defined(__linux__)
++        rusage usage{};
++        if (getrusage(RUSAGE_SELF, &usage) == 0)
++            log("memory: process peak RSS %.1f MiB (whole session)\n", usage.ru_maxrss / 1024.0);
++#endif
+     });
+ #ifdef GCRT_PROFILE_GENERATE
+     // The process leaves through _Exit, which skips the profile runtime's exit handler.
+@@ -374,7 +380,12 @@
+         window = SDL_CreateWindow(title, SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, windowed ? 640 : 0,
+                                   windowed ? 480 : 0, flags);
+         if (window) gl = SDL_GL_CreateContext(window);
+-        if (!gl) fatal("cannot create an OpenGL ES 3.1 context: %s", SDL_GetError());
++        if (!gl) fatal("cannot create an OpenGL ES 3.1 context: %s (WW r1 cannot run on GLES2-only GPUs)", SDL_GetError());
++        GLint major = 0, minor = 0;
++        glGetIntegerv(GL_MAJOR_VERSION, &major);
++        glGetIntegerv(GL_MINOR_VERSION, &minor);
++        if (major < 3 || (major == 3 && minor < 1)) fatal("driver returned GLES %d.%d; 3.1 is required", major, minor);
++        log("SDL video driver: %s; GLES %d.%d\n", SDL_GetCurrentVideoDriver(), major, minor);
+         if (SDL_GL_SetSwapInterval(1) != 0) log("Display: no vsync (%s)\n", SDL_GetError());
+     }
+ };
+@@ -430,6 +441,7 @@
+         return m;
+     }
+     std::unique_ptr<starlet::host::Controllers> controllers;
++    starlet::host::Controllers::Mapping mapping_policy; // WW r2, 2026-12-15
+     // SDL's controller state changes only when events are pumped (once per field, in the
+     // retrace handler), so the port 0 state is sampled there instead of on every SI poll.
+     PadState sampled;
+@@ -450,7 +462,7 @@
+     }
+     // After SDL_Init, on the thread that pumps SDL's events.
+     void open_controllers() {
+-        if (!controllers) controllers = std::make_unique<starlet::host::Controllers>(1, [](const char* line) { log("%s\n", line); });
++        if (!controllers) controllers = std::make_unique<starlet::host::Controllers>(1, [](const char* line) { log("%s\n", line); }, mapping_policy);
+         controllers->update();
+     }
+     PadState sample() {
+@@ -661,6 +673,7 @@
+     bool no_draw = false;      // --no-draw: decode GX without drawing (measurement)
+     unsigned draw_rate = game.draw_rate;
+     Pads pads;
++    pads.mapping_policy = game.controller_mapping; // WW r2, 2026-12-15
+     for (int n = 4; n < argc; ++n) {
+         std::string a = argv[n];
+         auto value = [&]() -> std::string { return n + 1 < argc ? argv[++n] : ""; };
+@@ -734,6 +747,14 @@
+ 
+     sg::GlesLimits limits;
+     limits.efb.height = game.efb_height;
++    // WW r1: resolution only, never a change to game logic or missing-effect mode.
++    if (const char* divisor = std::getenv("GCRT_RENDER_DIVISOR")) {
++        if (std::strcmp(divisor, "1") && std::strcmp(divisor, "2")) fatal("GCRT_RENDER_DIVISOR must be 1 or 2");
++        limits.render_divisor = static_cast<unsigned>(divisor[0] - '0');
++        if (limits.render_divisor == 2 && std::getenv("GCRT_SHADING_EXACT"))
++            fatal("half resolution needs fast shading; unset GCRT_SHADING_EXACT");
++        log("WW render divisor: %d\n", limits.render_divisor);
++    }
+     if (game.queued_tasks) limits.queued_tasks = game.queued_tasks;
+     limits.direct.shading = std::getenv("GCRT_SHADING_EXACT") ? sg::DirectShading::exact : sg::DirectShading::fast;
+     // Recompiled code writes guest RAM without telling the renderer.
+--- /dev/null
++++ b/recompiler/module_archive.hpp
+@@ -0,0 +1,117 @@
++// WW r1 addition. Bounded Yaz0/RARC readers for module discovery, not a game extractor.
++// SPDX-License-Identifier: GPL-3.0-only
++#pragma once
++#include <algorithm>
++#include <cctype>
++#include <cstddef>
++#include <cstdint>
++#include <cstring>
++#include <string>
++#include <vector>
++
++namespace gcr::archive {
++constexpr std::size_t max_archive_bytes = 128u << 20;
++constexpr std::size_t max_members = 8192;
++struct Member { std::string name; std::size_t offset; std::size_t length; };
++inline std::uint32_t u32(const std::uint8_t* p) {
++    return (std::uint32_t(p[0]) << 24) | (std::uint32_t(p[1]) << 16) |
++           (std::uint32_t(p[2]) << 8) | std::uint32_t(p[3]);
++}
++inline bool range(std::size_t off, std::size_t length, std::size_t size) {
++    return off <= size && length <= size - off;
++}
++inline bool magic(const std::uint8_t* p, std::size_t size, const char* tag) {
++    return size >= 4 && std::memcmp(p, tag, 4) == 0;
++}
++inline bool suffix(const std::string& name, const std::string& end) {
++    if (name.size() < end.size()) return false;
++    return std::equal(end.begin(), end.end(), name.end() - end.size(), [](char a, char b) {
++        return std::tolower(static_cast<unsigned char>(a)) == std::tolower(static_cast<unsigned char>(b));
++    });
++}
++// Empty output on failure; limits prevent a corrupt header from requesting huge allocations.
++// Overlapping back-references are intentional. No scanning for magic or guessed offsets.
++inline bool yaz0(const std::uint8_t* p, std::size_t size, std::vector<std::uint8_t>& out,
++                 std::size_t limit, std::string& error) {
++    out.clear();
++    auto bad = [&](const char* why) { out.clear(); error = why; return false; };
++    if (size < 16 || !magic(p, size, "Yaz0")) return bad("missing/truncated Yaz0 header");
++    const std::size_t wanted = u32(p + 4);
++    if (wanted > limit) return bad("Yaz0 output exceeds size limit");
++    // The maximum run is 273 bytes from at least three input bytes. This loose bound
++    // also catches absurd declarations before allocating; it cannot reject a valid stream.
++    if (wanted && (size <= 16 || (wanted - 1) / 273 >= size - 16))
++        return bad("impossible Yaz0 expansion ratio");
++    std::vector<std::uint8_t> result;
++    result.reserve(wanted);
++    std::size_t pos = 16;
++    while (result.size() < wanted) {
++        if (pos >= size) return bad("truncated Yaz0 flags");
++        const unsigned flags = p[pos++];
++        for (int bit = 7; bit >= 0 && result.size() < wanted; --bit) {
++            if (flags & (1u << bit)) {
++                if (pos >= size) return bad("truncated Yaz0 literal");
++                result.push_back(p[pos++]);
++            } else {
++                if (!range(pos, 2, size)) return bad("truncated Yaz0 back-reference");
++                const unsigned a = p[pos++], b = p[pos++];
++                const std::size_t distance = ((a & 15) << 8 | b) + 1;
++                std::size_t count = a >> 4;
++                if (count == 0) {
++                    if (pos >= size) return bad("truncated Yaz0 long run");
++                    count = p[pos++] + 18;
++                } else count += 2;
++                if (distance > result.size()) return bad("Yaz0 back-reference before output");
++                if (count > wanted - result.size()) return bad("Yaz0 run exceeds declared output");
++                while (count--) result.push_back(result[result.size() - distance]);
++            }
++        }
++    }
++    out.swap(result); error.clear(); return true;
++}
++// The offsets in RARC's info block and the data offset in its header are relative to
++// header_length (normally 0x20). A file entry stores flags in its top byte and a 24-bit
++// string-table offset in the other three bytes. Directories are not traversed or extracted.
++inline bool rarc(const std::uint8_t* p, std::size_t size, std::vector<Member>& out, std::string& error) {
++    out.clear();
++    auto bad = [&](const char* why) { out.clear(); error = why; return false; };
++    if (size < 0x40 || !magic(p, size, "RARC")) return bad("missing/truncated RARC header");
++    const std::size_t declared = u32(p + 4), head = u32(p + 8);
++    if (size > max_archive_bytes || declared > size || declared < 0x40 || head < 0x20 || !range(head, 0x20, declared))
++        return bad("invalid RARC lengths");
++    const std::size_t data_rel = u32(p + 12), data_len = u32(p + 16);
++    if (!range(head, data_rel, declared)) return bad("invalid RARC data offset");
++    const std::size_t data = head + data_rel;
++    if (!range(data, data_len, declared)) return bad("invalid RARC data length");
++    const auto* info = p + head;
++    const std::size_t nodes = u32(info), nodes_rel = u32(info + 4);
++    const std::size_t count = u32(info + 8), entries_rel = u32(info + 12);
++    const std::size_t strings_len = u32(info + 16), strings_rel = u32(info + 20);
++    if (!nodes || nodes > max_members || count > max_members ||
++        !range(head, nodes_rel, declared) || !range(head + nodes_rel, nodes * 16, declared) ||
++        !range(head, entries_rel, declared) || !range(head + entries_rel, count * 20, declared) ||
++        !range(head, strings_rel, declared) || !range(head + strings_rel, strings_len, declared))
++        return bad("RARC metadata outside archive or excessive entry count");
++    const std::size_t strings = head + strings_rel;
++    std::vector<Member> members;
++    for (std::size_t i = 0; i < count; ++i) {
++        const auto* e = p + head + entries_rel + i * 20;
++        const std::uint32_t word = u32(e + 4);
++        const unsigned flags = word >> 24;
++        if ((flags & 2) || !(flags & 1)) continue;
++        const std::size_t name_off = word & 0xFFFFFF;
++        if (name_off >= strings_len) return bad("RARC member name outside string table");
++        const char* name = reinterpret_cast<const char*>(p + strings + name_off);
++        const void* end = std::memchr(name, 0, std::min<std::size_t>(strings_len - name_off, 1025));
++        if (!end) return bad("unterminated RARC member name");
++        const std::size_t n = static_cast<const char*>(end) - name;
++        if (n > 1024) return bad("RARC member name too long");
++        const std::string filename(name, n);
++        if (!suffix(filename, ".rel") && !suffix(filename, ".rel.LZ")) continue;
++        const std::size_t off = u32(e + 8), len = u32(e + 12);
++        if (!range(off, len, data_len)) return bad("RARC module outside data region");
++        members.push_back({filename, data + off, len});
++    }
++    out.swap(members); error.clear(); return true;
++}
++} // namespace gcr::archive
+--- a/recompiler/module_entries.cpp
++++ b/recompiler/module_entries.cpp
+@@ -1,4 +1,5 @@
+ #include "module_entries.hpp"
++#include "module_archive.hpp"
+ 
+ #include "starlet/disc/fst.hpp"
+ #include "starlet/disc/image.hpp"
+@@ -101,6 +102,43 @@
+     return true;
+ }
+ 
++// WW r1: decode only the container and each REL needed for relocation discovery.
++// The guest game still performs its own decompression and OSLink at runtime.
++bool rel_archive_entries(const std::uint8_t* data, std::size_t size,
++                         std::vector<ModuleEntry>& out, std::string& error) {
++    if (size > archive::max_archive_bytes) { error = "archive exceeds size limit"; return false; }
++    std::vector<std::uint8_t> expanded;
++    if (archive::magic(data, size, "Yaz0")) {
++        if (!archive::yaz0(data, size, expanded, archive::max_archive_bytes, error)) return false;
++        data = expanded.data(); size = expanded.size();
++    }
++    std::vector<archive::Member> members;
++    if (!archive::rarc(data, size, members, error)) return false;
++    std::vector<ModuleEntry> pending;
++    std::size_t total = 0;
++    for (const auto& member : members) {
++        const auto* rel = data + member.offset;
++        std::size_t length = member.length;
++        if (length > kMaxModuleBytes) { error = member.name + ": module too large"; return false; }
++        std::vector<std::uint8_t> plain;
++        if (archive::magic(rel, length, "Yaz0")) {
++            if (!archive::yaz0(rel, length, plain, kMaxModuleBytes, error)) {
++                error = member.name + ": " + error; return false;
++            }
++            rel = plain.data(); length = plain.size();
++        } else if (archive::suffix(member.name, ".rel.LZ")) {
++            if (!lz_decompress(rel, length, plain)) { error = member.name + ": invalid LZ module"; return false; }
++            rel = plain.data(); length = plain.size();
++        }
++        if (length > (256u << 20) - total) { error = "archive module expansion budget exceeded"; return false; }
++        total += length;
++        if (!rel_module_entries(rel, length, pending)) { error = member.name + ": invalid REL"; return false; }
++    }
++    out.insert(out.end(), pending.begin(), pending.end());
++    std::fprintf(stderr, "modules: RARC scanned %zu REL members, %zu references\n", members.size(), pending.size());
++    return true;
++}
++
+ std::vector<ModuleFile> module_files(starlet::disc::GameVolume& volume) {
+     const starlet::disc::FileTable table(volume.fst(), volume.shift());
+     std::vector<ModuleFile> files;
+@@ -108,16 +146,23 @@
+         const starlet::disc::FstEntry& e = table.entry(n);
+         if (e.directory) continue;
+         const bool packed = ends_with(e.name, ".rel.LZ");
+-        if (packed || ends_with(e.name, ".rel")) files.push_back({table.path(n), e.offset, e.length, packed});
++        const bool is_archive = e.name.size() == 8 && ends_with(e.name, "RELS.arc");
++        if (packed || ends_with(e.name, ".rel") || is_archive)
++            files.push_back({table.path(n), e.offset, e.length, packed, is_archive});
+     }
+     return files;
+ }
+ 
+ std::vector<std::uint8_t> module_key(const std::vector<ModuleFile>& files) {
+     std::vector<std::uint8_t> key;
++    if (!files.empty()) {
++        const char version[] = "ww-rarc-yaz0-v1";
++        key.insert(key.end(), version, version + sizeof(version));
++    }
+     for (const ModuleFile& f : files) {
+         key.insert(key.end(), f.path.begin(), f.path.end());
+         key.push_back(0);
++        key.push_back(f.archive ? 2 : f.packed ? 1 : 0);
+         for (int shift = 56; shift >= 0; shift -= 8) key.push_back(static_cast<std::uint8_t>(f.offset >> shift));
+         for (int shift = 24; shift >= 0; shift -= 8) key.push_back(static_cast<std::uint8_t>(f.length >> shift));
+     }
+@@ -130,19 +175,30 @@
+     for (const ModuleFile& f : files) {
+         const char* problem = nullptr;
+         try {
+-            if (f.length > kMaxModuleBytes) {
++            if (f.length > (f.archive ? archive::max_archive_bytes : kMaxModuleBytes)) {
+                 problem = "too large";
+             } else {
+                 bytes.resize(f.length);
+                 volume.read(f.offset, bytes.data(), bytes.size());
+-                if (f.packed && !lz_decompress(bytes.data(), bytes.size(), plain)) problem = "bad LZ data";
++                std::string detail;
++                if (f.archive) {
++                    if (!rel_archive_entries(bytes.data(), bytes.size(), entries, detail)) {
++                        // Fail loudly: silently omitting an entire WW archive can create a broken cache.
++                        throw starlet::disc::DiscError("module archive " + f.path + ": " + detail);
++                    }
++                } else if (archive::magic(bytes.data(), bytes.size(), "Yaz0")) {
++                    if (!archive::yaz0(bytes.data(), bytes.size(), plain, kMaxModuleBytes, detail)) problem = "bad Yaz0 data";
++                    else if (!rel_module_entries(plain.data(), plain.size(), entries)) problem = "not a REL";
++                } else if (f.packed && !lz_decompress(bytes.data(), bytes.size(), plain)) problem = "bad LZ data";
+                 else if (!rel_module_entries(f.packed ? plain.data() : bytes.data(), f.packed ? plain.size() : bytes.size(), entries))
+                     problem = "not a REL";
+             }
+         } catch (const std::exception& e) {
++            if (f.archive) throw;
+             std::fprintf(stderr, "modules: %s skipped: %s\n", f.path.c_str(), e.what());
+             continue;
+         }
++        if (problem && f.archive) throw starlet::disc::DiscError("module archive " + f.path + ": " + problem);
+         if (problem) std::fprintf(stderr, "modules: %s skipped: %s\n", f.path.c_str(), problem);
+     }
+     std::sort(entries.begin(), entries.end(), [](const ModuleEntry& a, const ModuleEntry& b) {
+--- a/recompiler/module_entries.hpp
++++ b/recompiler/module_entries.hpp
+@@ -1,6 +1,6 @@
+ // Addresses in main.dol that the disc's REL modules reach, from their relocations against the
+ // DOL (module 0), for discovery. Modules are files named *.rel, or *.rel.LZ compressed with
+-// LZ10 or LZ11.
++// LZ10 or LZ11; WW r1 also scans RELS.arc (RARC/Yaz0).
+ #pragma once
+ 
+ #include "discover.hpp"
+@@ -24,9 +24,10 @@
+     std::uint64_t offset = 0;
+     std::uint32_t length = 0;
+     bool packed = false;   // *.rel.LZ
++    bool archive = false;  // WW r1: RELS.arc, plain RARC or Yaz0-wrapped RARC
+ };
+ 
+-// The disc's module files, from its file table only.
++// The disc's module files and RELS.arc containers, from its file table only.
+ std::vector<ModuleFile> module_files(starlet::disc::GameVolume& volume);
+ // Their paths, offsets and lengths as bytes, for the translation cache's key; empty without modules.
+ std::vector<std::uint8_t> module_key(const std::vector<ModuleFile>& files);
+@@ -45,3 +46,9 @@
+ bool lz_decompress(const std::uint8_t* data, std::size_t size, std::vector<std::uint8_t>& out);
+ 
+ } // namespace gcr
++
++// WW r1: archive discovery. Transactional on failure. No guest code is executed.
++namespace gcr {
++bool rel_archive_entries(const std::uint8_t* data, std::size_t size,
++                         std::vector<ModuleEntry>& out, std::string& error);
++} // namespace gcr
+--- /dev/null
++++ b/runtime/include/gcrt/host_clock.hpp
+@@ -0,0 +1,61 @@
++// SPDX-License-Identifier: GPL-3.0-only
++// WW PortMaster addition, 2026-12-16. Calendar origin for the GameCube CPU clock.
++// Original implementation; no game/decompilation code is included here.
++#pragma once
++#include <cstdint>
++#include <ctime>
++#include <limits>
++
++namespace gcrt::host_clock {
++constexpr std::int64_t kUnixEpoch = 946684800; // 2000-01-01, expressed on the Unix scale
++constexpr std::uint64_t kGameCubeTicksPerSecond = 40500000;
++constexpr std::int64_t kMaxRtcSeconds = std::numeric_limits<std::uint32_t>::max();
++
++// Local civil time, not UTC: GameCube calendars have no timezone of their own.
++// Bounds are checked BEFORE arithmetic or casts, including unset pre-2000 clocks.
++inline bool local_rtc_seconds(std::int64_t unix_seconds, std::int64_t utc_offset,
++                              std::uint32_t& result) {
++    result = 0;
++    if (utc_offset < -86400 || utc_offset > 86400 ||
++        unix_seconds < kUnixEpoch - 86400 ||
++        unix_seconds > kUnixEpoch + kMaxRtcSeconds + 86400) return false;
++    const auto local = unix_seconds + utc_offset - kUnixEpoch;
++    if (local < 0 || local > kMaxRtcSeconds) return false;
++    result = static_cast<std::uint32_t>(local);
++    return true;
++}
++struct Sample {
++    std::uint32_t seconds = 0;
++    std::uint32_t nanoseconds = 0;
++    std::tm local{};
++    bool valid = false;
++    const char* error = "host clock unavailable";
++    std::uint64_t ticks() const {
++        // Divide only the fractional part; seconds*nanos*frequency would overflow.
++        return std::uint64_t(seconds) * kGameCubeTicksPerSecond +
++               std::uint64_t(nanoseconds) * kGameCubeTicksPerSecond / 1000000000;
++    }
++};
++inline Sample read() {
++    Sample s;
++    timespec now{};
++    if (clock_gettime(CLOCK_REALTIME, &now) != 0) return s;
++    if (now.tv_nsec < 0 || now.tv_nsec >= 1000000000) {
++        s.error = "invalid host clock fractional seconds";
++        return s;
++    }
++    if (!localtime_r(&now.tv_sec, &s.local)) {
++        s.error = "cannot convert host time to local time";
++        return s;
++    }
++    if (!local_rtc_seconds(static_cast<std::int64_t>(now.tv_sec),
++                           static_cast<std::int64_t>(s.local.tm_gmtoff), s.seconds)) {
++        s.error = "host local time is outside the GameCube RTC range (2000-2136)";
++        return s;
++    }
++    s.nanoseconds = static_cast<std::uint32_t>(now.tv_nsec);
++    s.valid = true;
++    s.error = "";
++    return s;
++}
++} // namespace gcrt::host_clock
+--- a/runtime/include/gcrt/recomp.h
++++ b/runtime/include/gcrt/recomp.h
+@@ -112,7 +112,13 @@
+ #else
+ #define GC_BACKEDGE(r1) do { if (GC_UNLIKELY(gc_attn)) { c->r[1] = (r1); gc_safepoint(c); } } while (0)
+ #endif
+-#define GC_ROTL(x, n) __builtin_rotateleft32((uint32_t)(x), (uint32_t)(n))
++/* WW r1: portable C/C++ rotate, including a zero count; GCC does not provide
++   Clang's __builtin_rotateleft32. Each argument is evaluated once. */
++static inline uint32_t gc_rotl32(uint32_t x, uint32_t n) {
++    n &= 31u;
++    return (x << n) | (x >> ((32u - n) & 31u));
++}
++#define GC_ROTL(x, n) gc_rotl32((uint32_t)(x), (uint32_t)(n))
+ 
+ #ifdef GC_CHECK_RETURNS
+ #define GC_CHECK_RETURN(pc, lr, expected) do { if ((lr) != (expected)) gc_bad_return((pc), (lr), (expected)); } while (0)
+--- a/runtime/src/cpu.cpp
++++ b/runtime/src/cpu.cpp
+@@ -2,6 +2,7 @@
+ // time base, decrementer, locked-cache DMA, and dispatch of computed branches.
+ #include <atomic>
+ #include "gcrt/runtime.hpp"
++#include "gcrt/host_clock.hpp"
+ 
+ #include <algorithm>
+ #include <cmath>
+@@ -172,7 +173,25 @@
+     sprs[287] = 0x00083214;   // PVR: Gekko
+     sprs[1008] = 0x0011C464;  // HID0 as the IPL leaves it: caches and BHT enabled
+     sprs[920] = 0xE0000000;   // HID2: LSQE, WPE, PSE
+-    set_timebase(0);
++    // WW r2.2: the skipped IPL normally seeds the CPU time base from the RTC.
++    // WW saves use OSGetTime (mftb), NOT the EXI RTC or just the 0x800030D8
++    // system-time adjustment. Seed once; elapsed time keeps using CLOCK_MONOTONIC.
++    // Leave Wii behavior and deterministic virtual-time tests unchanged.
++    if (virtual_time || wii()) {
++        set_timebase(0);
++    } else {
++        const auto wall = host_clock::read();
++        set_timebase(wall.ticks());
++        if (wall.valid) {
++            char calendar[96] = {};
++            std::strftime(calendar, sizeof calendar, "%Y-%m-%d %H:%M:%S %Z (%z)", &wall.local);
++            log("clock: GameCube timebase seeded from host local time %s; RTC %u seconds; 40500000 Hz\n",
++                calendar, wall.seconds);
++        } else {
++            log("clock: WARNING: %s; using 2000-01-01. Correct the handheld clock/timezone and relaunch.\n",
++                wall.error);
++        }
++    }
+     std::uint32_t lo = 0x80000000u, hi = 0x80000000u + kRamSize;
+     for (unsigned i = 0; i < program.count; ++i) {
+         lo = std::min(lo, program.functions[i].start);
+--- a/runtime/src/exi.cpp
++++ b/runtime/src/exi.cpp
+@@ -4,6 +4,7 @@
+ #include "gcrt/devices.hpp"
+ #include "gcrt/gx.hpp"
+ #include "gcrt/runtime.hpp"
++#include "gcrt/host_clock.hpp"
+ #include "gcrt/sampler.hpp"
+ 
+ #include <starlet/card/card.hpp>
+@@ -63,12 +64,9 @@
+         }
+     }
+     std::uint32_t rtc() const {
+-        // Seconds since 2000-01-01 00:00:00, local time as the console keeps it.
+-        std::time_t now = std::time(nullptr);
+-        std::tm local{};
+-        localtime_r(&now, &local);
+-        std::time_t local_seconds = now + local.tm_gmtoff;
+-        return static_cast<std::uint32_t>(local_seconds - 946684800);
++        // Same local calendar and checked epoch conversion as the boot timebase.
++        // An unset host clock must not wrap into a far-future unsigned RTC date.
++        return host_clock::read().seconds;
+     }
+     void write(const std::uint8_t* b, std::size_t n) override {
+         for (std::size_t i = 0; i < n; ++i) {

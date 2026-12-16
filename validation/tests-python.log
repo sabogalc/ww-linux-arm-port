@@ -1,0 +1,13 @@
+test_aarch64_header (test_tools.ELFTests.test_aarch64_header) ... ok
+test_versions_not_lexical (test_tools.ELFTests.test_versions_not_lexical) ... ok
+test_diagnose_without_disc (test_tools.LauncherTests.test_diagnose_without_disc) ... ok
+test_exit_status_not_swallowed (test_tools.LauncherTests.test_exit_status_not_swallowed) ... ok
+test_invalid_config_not_evaluated (test_tools.LauncherTests.test_invalid_config_not_evaluated) ... ok
+test_missing_disc_fails (test_tools.LauncherTests.test_missing_disc_fails) ... ok
+test_multiple_discs_fail (test_tools.LauncherTests.test_multiple_discs_fail) ... ok
+test_spaces_and_uppercase_disc (test_tools.LauncherTests.test_spaces_and_uppercase_disc) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.953s
+
+OK

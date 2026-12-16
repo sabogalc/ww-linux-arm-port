@@ -1,0 +1,19 @@
+[1/19] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/a64_translate.cpp.o
+[2/19] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/a64_sched.cpp.o
+[3/19] Building CXX object CMakeFiles/ww_module_scan.dir/vendor/gekko/recompiler/module_entries.cpp.o
+[4/19] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/image.cpp.o
+[5/19] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/ppc.cpp.o
+[6/19] Linking CXX static library libww_module_scan.a
+[7/19] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/discover.cpp.o
+[8/19] Building CXX object CMakeFiles/ww-disc-check.dir/src/disc_check.cpp.o
+[9/19] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/program.cpp.o
+[10/19] Building CXX object CMakeFiles/ww-gcbe.dir/vendor/gekko/recompiler/gcbe_main.cpp.o
+[11/19] Building CXX object CMakeFiles/ww-ppc-gen.dir/vendor/gekko/tests/ppc_gen.cpp.o
+[12/19] Linking CXX executable ww-upstream-discovery-tests
+[13/19] Linking CXX executable ww-disc-check
+[14/19] Linking CXX executable ww-ppc-gen
+[15/19] Building CXX object CMakeFiles/ww-module-tests.dir/tests/module_tests.cpp.o
+[16/19] Linking CXX executable ww-module-tests
+[17/19] Building CXX object CMakeFiles/ww_gcbe_translator.dir/vendor/gekko/recompiler/a64_backend.cpp.o
+[18/19] Linking CXX static library libww_gcbe_translator.a
+[19/19] Linking CXX executable ww-gcbe

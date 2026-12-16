@@ -1,0 +1,11 @@
+
+Production input integration compiled with test-only public ABI declarations (real SDL2 runtime)
+test_production_generic_crc_repair_and_gamecube_substick (test_input_integration.ProductionInputTests.test_production_generic_crc_repair_and_gamecube_substick) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.364s
+
+OK
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3

@@ -1,0 +1,11 @@
+bash -n: PASS tools/build.sh
+bash -n: PASS tools/collect-dependency-sources.sh
+bash -n: PASS tools/build-container.sh
+bash -n: PASS tools/test-host.sh
+bash -n: PASS packaging/The Legend of Zelda - The Wind Waker.sh
+bash -n: PASS packaging/ww-portmaster/controller-support.sh
+
+An additional dash -n attempt rejected the launcher at its process substitution.
+The launcher declares #!/bin/bash and already used Bash syntax in R2.1.
+Dash is not a supported launcher interpreter; the Bash syntax check passes.
+This result was not counted as a passed Dash test.

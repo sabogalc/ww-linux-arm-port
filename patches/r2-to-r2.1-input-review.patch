@@ -1,0 +1,185 @@
+--- a/src/controller_mapping.cpp
++++ b/src/controller_mapping.cpp
+@@ -109,7 +109,7 @@
+         return result;
+     }
+     result.mapping=render(m); result.changed=result.mapping!=original;
+-    result.message=std::string(explicit_x||explicit_y?"explicit camera mapping":"four-axis digital-trigger layout; missing camera axes completed")+
++    result.message=std::string(explicit_x||explicit_y?"proposed explicit camera mapping":"four-axis digital-trigger layout; proposed missing camera axes")+
+         ": rightx="+x+", righty="+y;
+     return result;
+ }
+--- a/src/controller_sdl.cpp
++++ b/src/controller_sdl.cpp
+@@ -7,6 +7,10 @@
+ #include <string>
+ namespace ww {
+ void prepare_controller_mappings() {
++    SDL_version version{};
++    SDL_GetVersion(&version);
++    std::printf("WW input: SDL runtime %u.%u.%u; controller reopen/verification r2.1\n",
++                version.major, version.minor, version.patch);
+     // SDL's environment mappings have USER priority; AddMapping uses lower API
+     // priority and silently cannot replace them. Import the exact environment
+     // at API priority, before any controllers are opened. Database files and
+--- a/src/probe.cpp
++++ b/src/probe.cpp
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-3.0-only
+ #include "probe.hpp"
+ #include "controller_mapping.hpp"
++#include "starlet/host/controllers.hpp"
+ #include <SDL.h>
+ #include <GLES3/gl31.h>
+ #include <cstdio>
+@@ -64,10 +65,14 @@
+         if (controller) {
+             char* mapping = SDL_GameControllerMapping(controller);
+             auto replacement = ww::configure_controller(mapping, SDL_JoystickNumAxes(joystick));
+-            if (!replacement.empty()) SDL_GameControllerAddMapping(replacement.c_str());
+-            SDL_free(mapping); mapping = SDL_GameControllerMapping(controller);
++            if (!replacement.empty())
++                starlet::host::apply_controller_mapping(controller, replacement,
++                    [](const char* line) { std::printf("%s\n", line); });
++            SDL_free(mapping);
++            mapping = controller ? SDL_GameControllerMapping(controller) : nullptr;
+             std::printf("Input %d mapping: %s\n", i, mapping ? mapping : "unavailable");
+-            SDL_free(mapping); SDL_GameControllerClose(controller);
++            SDL_free(mapping);
++            if (controller) SDL_GameControllerClose(controller);
+         } else if (joystick) SDL_JoystickClose(joystick);
+     }
+     if (SDL_InitSubSystem(SDL_INIT_AUDIO) == 0) {
+--- a/vendor/starlet/include/starlet/host/controllers.hpp
++++ b/vendor/starlet/include/starlet/host/controllers.hpp
+@@ -5,6 +5,8 @@
+ #include <functional>
+ #include <memory>
+ #include <string>
++
++struct _SDL_GameController;
+ 
+ namespace starlet::host {
+ 
+@@ -41,4 +43,13 @@
+     std::unique_ptr<Impl> impl_;
+ };
+ 
++// WW r2.1 (2026-12-16): apply a per-device mapping, then reopen the controller
++// by instance ID. SDL may add a CRC-specific mapping without remapping an already
++// open generic handle. On a reopen failure controller becomes null. The caller
++// owns the returned handle. Call on the SDL input/event thread, before sampling.
++// True means both requested camera bindings were read back and verified; it does
++// not certify that the physical stick produces events.
++bool apply_controller_mapping(_SDL_GameController*& controller, const std::string& mapping,
++                              Controllers::Log log = nullptr);
++
+ }
+--- a/vendor/starlet/src/host/controllers.cpp
++++ b/vendor/starlet/src/host/controllers.cpp
+@@ -24,6 +24,32 @@
+ }
+ 
+ constexpr unsigned max_slots = 4;
++
++// SDL's mapping text may reorder metadata or append a CRC field. Compare camera
++// bindings by name rather than comparing the complete mapping string.
++std::string mapping_field(const std::string& text, const std::string& key) {
++    const auto first = text.find(',');
++    const auto second = first == std::string::npos ? first : text.find(',', first + 1);
++    if (second == std::string::npos) return {};
++    std::string value;
++    for (std::size_t pos = second + 1; pos < text.size();) {
++        const auto end = text.find(',', pos);
++        const auto item = text.substr(pos, end == std::string::npos ? end : end - pos);
++        const auto colon = item.find(':');
++        if (colon != std::string::npos && item.substr(0, colon) == key)
++            value = item.substr(colon + 1);
++        if (end == std::string::npos) break;
++        pos = end + 1;
++    }
++    return value;
++}
++
++struct JoystickLock {
++    JoystickLock() { SDL_LockJoysticks(); }
++    ~JoystickLock() { SDL_UnlockJoysticks(); }
++    JoystickLock(const JoystickLock&) = delete;
++    JoystickLock& operator=(const JoystickLock&) = delete;
++};
+ 
+ bool bound(SDL_GameController* controller, SDL_GameControllerAxis axis) {
+     return SDL_GameControllerGetBindForAxis(controller, axis).bindType != SDL_CONTROLLER_BINDTYPE_NONE;
+@@ -46,6 +72,53 @@
+     return pad;
+ }
+ 
++}
++
++// WW r2.1 (2026-12-16): SDL AddMapping may succeed without changing the
++// current handle: adding a CRC-specific entry does not refresh a generic entry's
++// users. Reopening resolves the new entry. Never report success from its return
++// code alone, and never substitute another device if this one disappears.
++bool apply_controller_mapping(SDL_GameController*& controller, const std::string& requested,
++                              Controllers::Log log) {
++    const auto say = [&](const std::string& message) { if (log) log(message.c_str()); };
++    if (!controller || requested.empty()) return false;
++    const JoystickLock lock;
++    SDL_Joystick* joystick = SDL_GameControllerGetJoystick(controller);
++    const SDL_JoystickID instance = SDL_JoystickInstanceID(joystick);
++    const int added = SDL_GameControllerAddMapping(requested.c_str());
++    if (added < 0) {
++        say(std::string("WARNING: controller mapping update failed: ") + SDL_GetError());
++        return false;
++    }
++    SDL_GameControllerClose(controller);
++    controller = nullptr;
++    for (int index = 0; index < SDL_NumJoysticks(); ++index) {
++        if (SDL_JoystickGetDeviceInstanceID(index) == instance) {
++            controller = SDL_GameControllerOpen(index);
++            break;
++        }
++    }
++    if (!controller) {
++        say(std::string("WARNING: controller disappeared or could not reopen after mapping update: ") + SDL_GetError());
++        return false;
++    }
++    char* text = SDL_GameControllerMapping(controller);
++    const std::string effective = text ? text : "";
++    SDL_free(text);
++    const std::string x = mapping_field(effective, "rightx");
++    const std::string y = mapping_field(effective, "righty");
++    const bool verified = !x.empty() && !y.empty() &&
++        x == mapping_field(requested, "rightx") && y == mapping_field(requested, "righty") &&
++        bound(controller, SDL_CONTROLLER_AXIS_RIGHTX) && bound(controller, SDL_CONTROLLER_AXIS_RIGHTY);
++    if (verified) {
++        say("Controller: camera bindings verified after reopen: rightx=" + x + ", righty=" + y);
++    } else {
++        say("WARNING: camera mapping NOT verified after reopen; requested rightx=" +
++            mapping_field(requested, "rightx") + ", righty=" + mapping_field(requested, "righty") +
++            "; active rightx=" + x + ", righty=" + y +
++            ". Check mapping priority and raw-axis availability; no camera success is assumed.");
++    }
++    return verified;
+ }
+ 
+ struct Controllers::Impl {
+@@ -107,12 +180,15 @@
+                 const int axes = SDL_JoystickNumAxes(SDL_GameControllerGetJoystick(controller));
+                 const auto replacement = mapping_policy(mapping, axes);
+                 if (!replacement.empty() && replacement != mapping) {
+-                    if (SDL_GameControllerAddMapping(replacement.c_str()) < 0)
+-                        say(std::string("Controller: mapping update failed: ") + SDL_GetError());
++                    // Replacing the handle is essential for generic -> CRC-specific
++                    // mappings. Both the slot and local pointer must follow it.
++                    apply_controller_mapping(controller, replacement, log);
++                    open[slot] = controller;
+                     SDL_free(mapping);
+-                    mapping = SDL_GameControllerMapping(controller);
++                    mapping = controller ? SDL_GameControllerMapping(controller) : nullptr;
+                 }
+             }
++            if (!controller) { SDL_free(mapping); continue; }
+             const char* name = SDL_GameControllerName(controller);
+             say("Controller " + std::to_string(slot + 1) + ": " + (mapping ? mapping : name ? name : "unnamed"));
+             SDL_free(mapping);

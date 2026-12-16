@@ -1,0 +1,68 @@
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /mnt/data/ww-portmaster-r2/build/host-sanitizers
+[1/4] Building CXX object CMakeFiles/ww_common.dir/src/disc_validation.cpp.o
+[2/4] Linking CXX static library libww_common.a
+[3/4] Linking CXX executable ww-disc-check
+[4/4] Linking CXX executable ww-module-tests
+Internal ctest changing into directory: /mnt/data/ww-portmaster-r2/build/host-sanitizers
+Test project /mnt/data/ww-portmaster-r2/build/host-sanitizers
+    Start 1: controller_mapping_policy
+1/5 Test #1: controller_mapping_policy ........   Passed    0.03 sec
+    Start 2: ww_module_archive_tests
+2/5 Test #2: ww_module_archive_tests ..........   Passed    0.07 sec
+    Start 3: upstream_function_discovery
+3/5 Test #3: upstream_function_discovery ......   Passed    0.04 sec
+    Start 4: generate_synthetic_ppc
+4/5 Test #4: generate_synthetic_ppc ...........   Passed    0.01 sec
+    Start 5: emit_synthetic_aarch64
+5/5 Test #5: emit_synthetic_aarch64 ...........   Passed    0.12 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.27 sec
+test_ambiguous_six_axes_untouched (test_controllers.SDLTests.test_ambiguous_six_axes_untouched) ... ok
+test_auto_repair_real_sdl (test_controllers.SDLTests.test_auto_repair_real_sdl) ... ok
+test_database_and_environment_priority (test_controllers.SDLTests.test_database_and_environment_priority) ... ok
+test_existing_swapped_axes_retained (test_controllers.SDLTests.test_existing_swapped_axes_retained) ... ok
+test_explicit_six_axis_mapping (test_controllers.SDLTests.test_explicit_six_axis_mapping) ... ok
+test_partial_mapping (test_controllers.SDLTests.test_partial_mapping) ... ok
+test_reconnect_same_policy (test_controllers.SDLTests.test_reconnect_same_policy) ... ok
+test_single_stick_untouched (test_controllers.SDLTests.test_single_stick_untouched) ... ok
+test_system_opt_out (test_controllers.SDLTests.test_system_opt_out) ... ok
+test_user_priority_would_ignore_api_without_import (test_controllers.SDLTests.test_user_priority_would_ignore_api_without_import) ... ok
+test_missing_build_fails (test_packaging.PackageTests.test_missing_build_fails) ... ok
+test_mock_build_outputs_package_and_source (test_packaging.PackageTests.test_mock_build_outputs_package_and_source) ... ok
+test_manifest_and_exclusion (test_packaging.SourceArchiveTests.test_manifest_and_exclusion) ... ok
+test_reject_file_symlink (test_packaging.SourceArchiveTests.test_reject_file_symlink) ... ok
+test_invalid_engine (test_revision_tools.ContainerTests.test_invalid_engine) ... ok
+test_podman_commands (test_revision_tools.ContainerTests.test_podman_commands) ... ok
+test_bad_xml_changes_nothing (test_revision_tools.InstallTests.test_bad_xml_changes_nothing) ... ok
+test_gamelist_alternate_location (test_revision_tools.InstallTests.test_gamelist_alternate_location) ... ok
+test_install_preserves_data_and_merges_title (test_revision_tools.InstallTests.test_install_preserves_data_and_merges_title) ... ok
+test_no_old_metadata_creates_entry (test_revision_tools.InstallTests.test_no_old_metadata_creates_entry) ... ok
+test_reinstall_no_duplicate_entry (test_revision_tools.InstallTests.test_reinstall_no_duplicate_entry) ... ok
+test_reject_game_content (test_revision_tools.InstallTests.test_reject_game_content) ... ok
+test_reject_save_content (test_revision_tools.InstallTests.test_reject_save_content) ... ok
+test_reject_traversal (test_revision_tools.InstallTests.test_reject_traversal) ... ok
+test_symlink_destination_rejected (test_revision_tools.InstallTests.test_symlink_destination_rejected) ... ok
+test_xml_entity_rejected (test_revision_tools.InstallTests.test_xml_entity_rejected) ... ok
+test_aarch64_header (test_tools.ELFTests.test_aarch64_header) ... ok
+test_versions_not_lexical (test_tools.ELFTests.test_versions_not_lexical) ... ok
+test_diagnose_without_disc (test_tools.LauncherTests.test_diagnose_without_disc) ... ok
+test_exit_status_not_swallowed (test_tools.LauncherTests.test_exit_status_not_swallowed) ... ok
+test_generic_full_mapping_override (test_tools.LauncherTests.test_generic_full_mapping_override) ... ok
+test_invalid_config_not_evaluated (test_tools.LauncherTests.test_invalid_config_not_evaluated) ... ok
+test_missing_disc_fails (test_tools.LauncherTests.test_missing_disc_fails) ... ok
+test_missing_support_file_fails_before_game (test_tools.LauncherTests.test_missing_support_file_fails_before_game) ... ok
+test_multiple_discs_fail (test_tools.LauncherTests.test_multiple_discs_fail) ... ok
+test_profile_after_exit_rejected (test_tools.LauncherTests.test_profile_after_exit_rejected) ... ok
+test_profile_without_timer_rejected (test_tools.LauncherTests.test_profile_without_timer_rejected) ... ok
+test_rgds_old_options_helper_order_and_data_preservation (test_tools.LauncherTests.test_rgds_old_options_helper_order_and_data_preservation) ... ok
+test_spaces_and_uppercase_disc (test_tools.LauncherTests.test_spaces_and_uppercase_disc) ... ok
+test_timed_profile_arguments (test_tools.LauncherTests.test_timed_profile_arguments) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 2.063s
+
+OK

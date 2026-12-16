@@ -1,0 +1,841 @@
+--- a/BUILD.md
++++ b/BUILD.md
+@@ -1,3 +1,8 @@
++> R1.1 update: existing R1 installs can use the scripts-only controller hotfix
++> without rebuilding. The Dockerfile now uses the user-tested Bullseye archive
++> repositories consistently. Runtime/cache identity sources are unchanged.
++> See `HOTFIX-r1.1.md` for scope and `validation/r1.1/RESULTS.md` for test limits.
++
+ # Building revision 1
+ 
+ ## 1. Recommended path: ARM64 Docker builder on a development computer
+@@ -40,7 +45,7 @@
+ build/arm64/gekko/gcbe               standalone translator, for development
+ build/arm64/gekko/gc-headless-gcbe    headless runtime, for development
+ build/arm64/BUILD-ID.txt             cache/build identity
+-dist/ww-portmaster-r1.zip            installable local testing package
++dist/ww-portmaster-r1.1.zip            installable local testing package
+ ```
+ 
+ The ZIP contains **no disc image, extracted game data, generated game code or saves**.
+--- /dev/null
++++ b/HOTFIX-r1.1.md
+@@ -0,0 +1,109 @@
++# WW PortMaster R1.1: RG DS controller and Docker hotfix
++
++## Use this with the R1 executable you already built
++
++This is a launcher/build fix, not a new game runtime. No recompilation, disc
++preparation or cache deletion is required for the controller correction.
++
++1. Exit the game completely. Back up your existing `Wind Waker R1.sh` and saves.
++2. Merge the contents of `ww-portmaster-r1.1-controller-hotfix.zip` into your
++   existing `ports` directory, overwriting the launcher when asked. Do not replace
++   or delete the entire `ww-portmaster` directory.
++3. Keep your existing `options.conf`, executables, gamefiles, saves and caches.
++4. Launch `Wind Waker R1` again. In normal controllable gameplay, outside dialogue
++   or a cutscene, try the right stick in both directions on both axes.
++5. Inspect `ww-portmaster/log.txt`. Expect a `Controller fix:` message and, in the
++   game's `Controller 1:` mapping, `rightx:a2,righty:a3` (ordering may differ).
++
++The hotfix ZIP contains only:
++
++```
++Wind Waker R1.sh
++ww-portmaster/controller-support.sh
++ww-portmaster/HOTFIX-r1.1.md
++```
++
++It contains NO executable, options replacement, game data, saves or generated
++caches. Both script files must be installed. The executable will still identify
++itself as `0.1.0-r1`; the launcher identifies itself as `r1.1`. That is intentional.
++
++## Why this is the first fix
++
++The supplied RG DS/BananaOS 0.7.0 log has a `retrogame_joypad` controller mapping
++with `leftx:a0,lefty:a1` and `rightstick:b12`, but no `rightx` or `righty` fields.
++`rightstick:b12` is the stick-click button, not analog camera motion. The existing
++Starlet code reads SDL right X/Y and Gekko passes them to the GameCube C-stick.
++No game-code camera patch is needed to address this missing mapping.
++
++BananaLinux's v0.7.0 RetroArch profile also leaves out right-stick channels for
++both models. Its current source explicitly distinguishes the original dual-stick
++RG DS (channels 2/3) from the one-stick RG DS Plus and restores those bindings for
++the original. The RetroArch file is corroborating firmware information, not proof
++that this exact file generated PortMaster's SDL map.
++
++Firmware reference files inspected:
++- https://raw.githubusercontent.com/Bananalinux/BananaLinux/v0.7.0/buildroot/package/retroarch/retrogame_joypad.cfg
++- https://raw.githubusercontent.com/Bananalinux/BananaLinux/main/buildroot/package/retroarch/retrogame_joypad.cfg
++
++Raw movement on your physical device still needs to be checked after applying the
++hotfix. Camera restrictions in a particular game scene cannot explain the absent
++SDL axis bindings, but may make that scene unsuitable for testing motion.
++
++## Scope and rollback
++
++Automatic correction requires BOTH BananaOS and the original `Anbernic RG DS`
++(or `RG DS`/`RGDS`) device label, plus the known retrogame_joypad GUID family.
++It adds missing axes only, preserves existing nonempty bindings, recognizes SDL's
++CRC-bearing GUID variant, and does not edit PortMaster's global controller files.
++It does not automatically change ROCKNIX, ArkOS, other devices or the RG DS Plus.
++
++Existing R1 options files work unchanged. To disable all per-port controller
++corrections, add this to `options.conf`:
++
++```
++WW_CONTROLLER_PROFILE=system
++```
++
++The default is `WW_CONTROLLER_PROFILE=auto`. For the original RG DS with a
++nonstandard firmware device label, `WW_CONTROLLER_PROFILE=rgds-banana` explicitly
++selects the same targeted mapping repair. Do not use it for the Plus or other
++hardware. It will refuse a recognized Plus label.
++
++Optional advanced overrides: create `ww-portmaster/controllerdb.txt` containing
++complete SDL2 mapping lines (not shell exports). They are loaded last as per-port
++user mappings; no system file is modified. Blank lines and comments beginning
++with `#` are allowed. `system` disables these overrides too. Incorrect axis numbers
++or inversion settings can make controls wrong, so keep the automatically repaired
++mapping unless real input tests demonstrate another layout.
++
++## Docker change for future builds
++
++The full source archive includes the user's working Debian Bullseye archive
++configuration, including `bullseye-security`. R1's fallback only wrapped
++`apt-get update`; it did not run when update succeeded but installation failed.
++The replacement consistently selects the archive before update/install. Package
++signature verification is not disabled.
++
++Use the full source archive only when building again. It has the same top-level
++`ww-portmaster-r1/` folder to preserve the existing build workflow. A successful
++build now packages `dist/ww-portmaster-r1.1.zip`, with the same launcher and port
++folder names as R1. The runtime sources and cache identity inputs are unchanged.
++Do not extract a newly built full install ZIP over customized options without
++backing them up; the small hotfix ZIP deliberately avoids that issue.
++
++## Validation boundary
++
++Here: 32 Python tests passed, including 4 actual SDL2 virtual-controller tests;
++4 host C++/translation tests passed. The virtual test confirms that the original
++mapping returns right axes `(0, 0)` even while raw axes 2/3 move, and the corrected
++mapping returns their values. It also confirms the user environment override
++beats the incomplete database-file mapping. These are not hardware/game tests.
++
++The user's R1 log demonstrates actual AArch64 execution, module translation,
++GLES 3.1 rendering setup, WW DSP/audio setup and a normal exit with the runtime's
++memory-card save message. It does not prove a successful save/reload round trip,
++full-game correctness, locked 30 fps, or the physical result of this hotfix.
++
++No ARM executable or Docker image was rebuilt here. The Docker edit reproduces
++the recipe the user reported working. The R1.1 controller fix has not yet been
++physically tested on the RG DS.
+--- a/README.md
++++ b/README.md
+@@ -1,15 +1,20 @@
+-# Wind Waker / PortMaster prototype - revision 1
++# Wind Waker / PortMaster prototype - R1 runtime, R1.1 launcher
+ 
+ An independent, source-available experimental WW application built on the supplied
+ Gekko and Starlet snapshots. This does **not** modify or use the NextOS executable,
+ and does not incorporate Bluewake's game module.
+ 
+-**Status: source revision, not a proven playable release.** The host-side parser,
+-disc-checker and launcher tests have been run. The complete ARM64 game executable,
+-Docker image, graphics probe and WW gameplay have **not** been built/run/validated
+-in the authoring environment. See `validation/RESULTS.md` for the exact boundary.
+-The first device run may stop before the title screen; the logs are intended to make
+-that failure actionable rather than hide it.
++**Status: experimental R1 runtime with an R1.1 launcher/build hotfix.** A user
++built R1 and reported it working on an Anbernic RG DS with BananaOS 0.7.0 except
++for camera-stick input. The supplied log confirms native execution, graphics/audio
++setup and clean exit, not full-game correctness or a verified save/reload cycle.
++R1.1 repairs missing right-stick mappings on that specific device and incorporates
++the user's working Docker repository configuration. Existing executables work:
++read **`HOTFIX-r1.1.md`** before rebuilding. No runtime/game source changes are made.
++
++The new mapping tests passed locally, including real SDL2 virtual controllers.
++The R1.1 physical device result and Docker build have not been independently tested
++here. See `validation/r1.1/RESULTS.md`; original R1 records remain in `validation/`.
+ 
+ ## Target and scope
+ 
+@@ -53,7 +58,7 @@
+ 
+ ## Start here
+ 
+-1. Follow **`BUILD.md`** to produce `dist/ww-portmaster-r1.zip`.
++1. Follow **`BUILD.md`** to produce `dist/ww-portmaster-r1.1.zip`.
+ 2. Extract that generated package into the handheld's actual `ports` directory.
+ 3. Follow **`TESTING.md`**: graphics diagnostic, disc scan, then a new game/save.
+ 
+@@ -79,8 +84,8 @@
+ 
+ ## Known omissions / risks
+ 
+-No complete WW boot, rendering, audio, module-transition, save round-trip or performance
+-result is claimed. No verified WW-specific symbol table is provided. There is no in-game
++Beyond the single user-provided R1 device run, broad compatibility and full-game
++correctness remain unverified. A successful save/reload cycle is not established. No verified WW-specific symbol table is provided. There is no in-game
+ settings overlay in r1; edit `options.conf` between runs. No low-end GLES2 renderer,
+ widescreen patch, HD assets, translation mod, NextOS save migration, Bluewake enhancement
+ migration or public PortMaster submission is included.
+--- a/TESTING.md
++++ b/TESTING.md
+@@ -1,8 +1,13 @@
++> R1.1 controller check: on the original RG DS with BananaOS, the launcher
++> repairs missing SDL right-stick axes automatically. Look for `Controller fix:`
++> and `rightx:a2,righty:a3` in `Controller 1:`. A right-stick click (`rightstick:b12`)
++> is not an axis binding. Existing R1 options remain valid. See `HOTFIX-r1.1.md`.
++
+ # First handheld test
+ 
+ ## Install the GENERATED package
+ 
+-Build the source first. Extract `dist/ww-portmaster-r1.zip` into the handheld's actual
++Build the source first. Extract `dist/ww-portmaster-r1.1.zip` into the handheld's actual
+ ports directory (the location can differ between SD cards and firmwares):
+ 
+ ```text
+--- a/docker/Dockerfile
++++ b/docker/Dockerfile
+@@ -1,18 +1,40 @@
+-# Build with --platform=linux/arm64. No game data is copied into this image.
+-# Debian 11 provides the glibc 2.31 baseline. package.py checks the actual output.
++# Build with --platform=linux/arm64.
++# No game data is copied into this image.
+ FROM debian:bullseye
++
+ ARG DEBIAN_FRONTEND=noninteractive
+-# Prefer the signed normal repositories; fall back to signed archive snapshots once
+-# bullseye is retired. Expiry is disabled only for the historical archive.
+-RUN (apt-get update || ( \
+-    printf '%s\n' 'deb [check-valid-until=no] http://archive.debian.org/debian bullseye main' \
+-      > /etc/apt/sources.list && rm -f /etc/apt/sources.list.d/debian.sources && apt-get update)) \
++
++# Use archived Bullseye repositories consistently. The original fallback only
++# covered update failures, not a successful update followed by install failure.
++# Package signatures remain enabled; only historical Release expiry is disabled.
++RUN printf '%s\n' \
++    'deb http://archive.debian.org/debian bullseye main' \
++    'deb http://archive.debian.org/debian-security bullseye-security main' \
++    > /etc/apt/sources.list \
++    && rm -f /etc/apt/sources.list.d/* \
++    && apt-get -o Acquire::Check-Valid-Until=false update \
+     && apt-get install -y --no-install-recommends \
+-    ca-certificates build-essential binutils cmake ninja-build pkg-config \
+-    python3 python3-pip libsdl2-dev libgles2-mesa-dev libegl1-mesa-dev libzstd-dev \
++       ca-certificates \
++       build-essential \
++       binutils \
++       cmake \
++       ninja-build \
++       pkg-config \
++       python3 \
++       python3-pip \
++       libsdl2-dev \
++       libgles2-mesa-dev \
++       libegl1-mesa-dev \
++       libzstd-dev \
+     && rm -rf /var/lib/apt/lists/*
+-# Upstream Starlet needs CMake >= 3.21; bullseye's distro CMake is older.
++
++# Upstream Starlet needs CMake >= 3.21.
+ RUN python3 -m pip install --no-cache-dir cmake==3.31.6
+-ENV CC=gcc CXX=g++ JOBS=2
++
++ENV CC=gcc
++ENV CXX=g++
++ENV JOBS=2
++
+ WORKDIR /src
++
+ CMD ["bash", "tools/build.sh"]
+--- a/packaging/Wind Waker R1.sh
++++ b/packaging/Wind Waker R1.sh
+@@ -39,7 +39,7 @@
+ [[ ! -f "$controlfolder/mod_${CFW_NAME}.txt" ]] || source "$controlfolder/mod_${CFW_NAME}.txt"
+ if declare -F get_controls >/dev/null; then get_controls; fi
+ cd -- "$GAMEDIR" || exit 1
+-printf 'WW PortMaster revision 1\nFirmware: %s %s\nDevice: %s / %s / %s\n' "${CFW_NAME:-unknown}" "${CFW_VERSION:-unknown}" "${DEVICE_NAME:-unknown}" "${DEVICE_CPU:-unknown}" "${DEVICE_ARCH:-unknown}"
++printf 'WW PortMaster launcher hotfix r1.1 (r1 runtime compatible)\nFirmware: %s %s\nDevice: %s / %s / %s\n' "${CFW_NAME:-unknown}" "${CFW_VERSION:-unknown}" "${DEVICE_NAME:-unknown}" "${DEVICE_CPU:-unknown}" "${DEVICE_ARCH:-unknown}"
+ uname -a
+ getconf GNU_LIBC_VERSION 2>/dev/null || true
+ [[ ! -r /etc/os-release ]] || cat /etc/os-release
+@@ -54,12 +54,14 @@
+ WW_VERBOSE=0
+ WW_SERIAL_GL=0
+ WW_WINDOWED=0
++WW_CONTROLLER_PROFILE=auto
+ [[ -r "$GAMEDIR/options.conf" ]] || fail "Missing options.conf"
+ while IFS='=' read -r key value || [[ -n "$key" ]]; do
+   value=${value%$'\r'}
+   case "$key" in
+     ''|'#'*) continue;;
+     WW_MODE) case "$value" in game|diagnose|check-disc) WW_MODE=$value;; *) fail "Bad WW_MODE";; esac;;
++    WW_CONTROLLER_PROFILE) case "$value" in auto|system|rgds-banana) WW_CONTROLLER_PROFILE=$value;; *) fail "Bad WW_CONTROLLER_PROFILE";; esac;;
+     WW_RENDER_DIVISOR) case "$value" in 1|2) WW_RENDER_DIVISOR=$value;; *) fail "Bad render divisor";; esac;;
+     WW_SECONDS) [[ "$value" =~ ^[0-9]+$ ]] && [[ ${#value} -le 7 ]] || fail "Bad WW_SECONDS"; WW_SECONDS=$value;;
+     WW_VERBOSE) case "$value" in 0|1|2) WW_VERBOSE=$value;; *) fail "Bad WW_VERBOSE";; esac;;
+@@ -80,6 +82,11 @@
+ [[ -f "$binary" ]] || fail "Missing executable; build/package the source before installing."
+ chmod +x "$binary" "$GAMEDIR/ww-disc-check.aarch64" 2>/dev/null || true
+ if declare -F pm_platform_helper >/dev/null; then pm_platform_helper "$binary"; fi
++# Apply local controller corrections after any firmware helper changes the environment.
++[[ -r "$GAMEDIR/controller-support.sh" ]] || fail "Missing controller-support.sh; install both hotfix files."
++# shellcheck disable=SC1091
++source "$GAMEDIR/controller-support.sh" || fail "Cannot load controller support."
++ww_apply_controller_fix || fail "Controller mapping configuration failed."
+ if command -v ldd >/dev/null; then ldd "$binary"; fi
+ if [[ "$WW_MODE" != check-disc ]]; then
+   "$binary" --version || fail "The executable cannot load; check architecture, libc, SDL2, and GLES libraries."
+--- /dev/null
++++ b/packaging/ww-portmaster/HOTFIX-r1.1.md
+@@ -0,0 +1,109 @@
++# WW PortMaster R1.1: RG DS controller and Docker hotfix
++
++## Use this with the R1 executable you already built
++
++This is a launcher/build fix, not a new game runtime. No recompilation, disc
++preparation or cache deletion is required for the controller correction.
++
++1. Exit the game completely. Back up your existing `Wind Waker R1.sh` and saves.
++2. Merge the contents of `ww-portmaster-r1.1-controller-hotfix.zip` into your
++   existing `ports` directory, overwriting the launcher when asked. Do not replace
++   or delete the entire `ww-portmaster` directory.
++3. Keep your existing `options.conf`, executables, gamefiles, saves and caches.
++4. Launch `Wind Waker R1` again. In normal controllable gameplay, outside dialogue
++   or a cutscene, try the right stick in both directions on both axes.
++5. Inspect `ww-portmaster/log.txt`. Expect a `Controller fix:` message and, in the
++   game's `Controller 1:` mapping, `rightx:a2,righty:a3` (ordering may differ).
++
++The hotfix ZIP contains only:
++
++```
++Wind Waker R1.sh
++ww-portmaster/controller-support.sh
++ww-portmaster/HOTFIX-r1.1.md
++```
++
++It contains NO executable, options replacement, game data, saves or generated
++caches. Both script files must be installed. The executable will still identify
++itself as `0.1.0-r1`; the launcher identifies itself as `r1.1`. That is intentional.
++
++## Why this is the first fix
++
++The supplied RG DS/BananaOS 0.7.0 log has a `retrogame_joypad` controller mapping
++with `leftx:a0,lefty:a1` and `rightstick:b12`, but no `rightx` or `righty` fields.
++`rightstick:b12` is the stick-click button, not analog camera motion. The existing
++Starlet code reads SDL right X/Y and Gekko passes them to the GameCube C-stick.
++No game-code camera patch is needed to address this missing mapping.
++
++BananaLinux's v0.7.0 RetroArch profile also leaves out right-stick channels for
++both models. Its current source explicitly distinguishes the original dual-stick
++RG DS (channels 2/3) from the one-stick RG DS Plus and restores those bindings for
++the original. The RetroArch file is corroborating firmware information, not proof
++that this exact file generated PortMaster's SDL map.
++
++Firmware reference files inspected:
++- https://raw.githubusercontent.com/Bananalinux/BananaLinux/v0.7.0/buildroot/package/retroarch/retrogame_joypad.cfg
++- https://raw.githubusercontent.com/Bananalinux/BananaLinux/main/buildroot/package/retroarch/retrogame_joypad.cfg
++
++Raw movement on your physical device still needs to be checked after applying the
++hotfix. Camera restrictions in a particular game scene cannot explain the absent
++SDL axis bindings, but may make that scene unsuitable for testing motion.
++
++## Scope and rollback
++
++Automatic correction requires BOTH BananaOS and the original `Anbernic RG DS`
++(or `RG DS`/`RGDS`) device label, plus the known retrogame_joypad GUID family.
++It adds missing axes only, preserves existing nonempty bindings, recognizes SDL's
++CRC-bearing GUID variant, and does not edit PortMaster's global controller files.
++It does not automatically change ROCKNIX, ArkOS, other devices or the RG DS Plus.
++
++Existing R1 options files work unchanged. To disable all per-port controller
++corrections, add this to `options.conf`:
++
++```
++WW_CONTROLLER_PROFILE=system
++```
++
++The default is `WW_CONTROLLER_PROFILE=auto`. For the original RG DS with a
++nonstandard firmware device label, `WW_CONTROLLER_PROFILE=rgds-banana` explicitly
++selects the same targeted mapping repair. Do not use it for the Plus or other
++hardware. It will refuse a recognized Plus label.
++
++Optional advanced overrides: create `ww-portmaster/controllerdb.txt` containing
++complete SDL2 mapping lines (not shell exports). They are loaded last as per-port
++user mappings; no system file is modified. Blank lines and comments beginning
++with `#` are allowed. `system` disables these overrides too. Incorrect axis numbers
++or inversion settings can make controls wrong, so keep the automatically repaired
++mapping unless real input tests demonstrate another layout.
++
++## Docker change for future builds
++
++The full source archive includes the user's working Debian Bullseye archive
++configuration, including `bullseye-security`. R1's fallback only wrapped
++`apt-get update`; it did not run when update succeeded but installation failed.
++The replacement consistently selects the archive before update/install. Package
++signature verification is not disabled.
++
++Use the full source archive only when building again. It has the same top-level
++`ww-portmaster-r1/` folder to preserve the existing build workflow. A successful
++build now packages `dist/ww-portmaster-r1.1.zip`, with the same launcher and port
++folder names as R1. The runtime sources and cache identity inputs are unchanged.
++Do not extract a newly built full install ZIP over customized options without
++backing them up; the small hotfix ZIP deliberately avoids that issue.
++
++## Validation boundary
++
++Here: 32 Python tests passed, including 4 actual SDL2 virtual-controller tests;
++4 host C++/translation tests passed. The virtual test confirms that the original
++mapping returns right axes `(0, 0)` even while raw axes 2/3 move, and the corrected
++mapping returns their values. It also confirms the user environment override
++beats the incomplete database-file mapping. These are not hardware/game tests.
++
++The user's R1 log demonstrates actual AArch64 execution, module translation,
++GLES 3.1 rendering setup, WW DSP/audio setup and a normal exit with the runtime's
++memory-card save message. It does not prove a successful save/reload round trip,
++full-game correctness, locked 30 fps, or the physical result of this hotfix.
++
++No ARM executable or Docker image was rebuilt here. The Docker edit reproduces
++the recipe the user reported working. The R1.1 controller fix has not yet been
++physically tested on the RG DS.
+--- /dev/null
++++ b/packaging/ww-portmaster/controller-support.sh
+@@ -0,0 +1,122 @@
++#!/usr/bin/env bash
++# SPDX-License-Identifier: GPL-3.0-only
++# Sourced by the launcher AFTER PortMaster's helpers and BEFORE SDL initialization.
++# No system files are changed, and mapping files are data, never executable shell.
++
++ww_rgds_mapping() {
++  local line=$1 guid name tail
++  guid=${line%%,*}
++  [[ "$guid" =~ ^[[:xdigit:]]{32}$ ]] || return 1
++  guid=${guid,,}
++  # SDL 2.26+ may store a CRC in GUID bytes 2/3. Ignore only those bytes when
++  # identifying the device family, but preserve the actual GUID in the output.
++  [[ "${guid:0:4}0000${guid:8}" == 190000004b4800000111000000010000 ]] || return 1
++  tail=${line#*,}; name=${tail%%,*}
++  [[ "$name" == retrogame_joypad ]]
++}
++
++ww_complete_rgds_axes() {
++  local line=$1 item has_x=0 has_y=0 result="" i
++  local -a fields=()
++  IFS=, read -r -a fields <<< "$line"
++  for item in "${fields[@]:2}"; do
++    case "$item" in
++      rightx:*) [[ -z "${item#rightx:}" ]] || has_x=1;;
++      righty:*) [[ -z "${item#righty:}" ]] || has_y=1;;
++    esac
++  done
++  WW_FIXED_MAPPING=$line
++  WW_MAPPING_CHANGED=0
++  [[ "$has_x" == 0 || "$has_y" == 0 ]] || return 0
++  for ((i=0; i<${#fields[@]}; ++i)); do
++    item=${fields[i]}
++    # Drop empty placeholders, not an existing valid (possibly inverted) binding.
++    if ((i>=2)) && [[ "$item" == rightx: || "$item" == righty: || -z "$item" ]]; then continue; fi
++    result+="$item,"
++  done
++  [[ "$has_x" != 0 ]] || result+="rightx:a2,"
++  [[ "$has_y" != 0 ]] || result+="righty:a3,"
++  WW_FIXED_MAPPING=$result
++  WW_MAPPING_CHANGED=1
++}
++
++ww_apply_controller_fix() {
++  local profile=${WW_CONTROLLER_PROFILE:-auto}
++  local firmware=${CFW_NAME:-} model=${DEVICE_NAME:-}
++  firmware=${firmware,,}; model=${model,,}
++  local active=0 line output="" found=0 changed=0 overrides=0
++  case "$profile" in
++    system)
++      echo 'Controller fix: disabled (WW_CONTROLLER_PROFILE=system).'
++      return 0;;
++    auto)
++      # Do NOT match RG DS Plus or generic retrogame_joypad devices.
++      # The Plus has only one physical stick despite the same driver family.
++      case "$firmware:$model" in
++        bananaos:anbernic\ rg\ ds|bananaos:rg\ ds|bananaos:rgds) active=1;;
++      esac;;
++    rgds-banana)
++      case "$model" in
++        *plus*|*rgds+*|*rg\ ds+*)
++          echo 'ERROR: rgds-banana is for the original dual-stick RG DS, not the Plus.' >&2
++          return 1;;
++      esac
++      active=1;;
++    *) echo "ERROR: unknown controller profile: $profile" >&2; return 1;;
++  esac
++  if [[ "$active" == 1 ]]; then
++    # Preserve all other bindings/controllers. Change only missing right axes.
++    while IFS= read -r line || [[ -n "$line" ]]; do
++      line=${line%$'\r'}
++      [[ -n "$line" ]] || continue
++      if ww_rgds_mapping "$line"; then
++        found=$((found+1))
++        ww_complete_rgds_axes "$line"
++        line=$WW_FIXED_MAPPING
++        changed=$((changed+WW_MAPPING_CHANGED))
++      fi
++      output+="${output:+$'\n'}$line"
++    done <<< "${SDL_GAMECONTROLLERCONFIG:-}"
++    # Some firmware supplies only a DB-file hint. Import only this device's
++    # entries; keep the file itself and mappings for other controllers intact.
++    if [[ "$found" == 0 && -r "${SDL_GAMECONTROLLERCONFIG_FILE:-}" ]]; then
++      while IFS= read -r line || [[ -n "$line" ]]; do
++        line=${line%$'\r'}
++        if ww_rgds_mapping "$line"; then
++          found=$((found+1))
++          ww_complete_rgds_axes "$line"
++          output+="${output:+$'\n'}$WW_FIXED_MAPPING"
++          changed=$((changed+WW_MAPPING_CHANGED))
++        fi
++      done < "$SDL_GAMECONTROLLERCONFIG_FILE"
++    fi
++    if [[ "$found" != 0 ]]; then
++      export SDL_GAMECONTROLLERCONFIG="$output"
++      if [[ "$changed" != 0 ]]; then
++        echo "Controller fix: original BananaOS RG DS; completed missing rightx:a2/righty:a3 in $changed mapping(s)."
++      else
++        echo 'Controller fix: original BananaOS RG DS already has right-stick bindings; left unchanged.'
++      fi
++    else
++      echo 'WARNING: RG DS selected but no matching retrogame_joypad mapping found. No bindings guessed.'
++      echo 'Use a verified ww-portmaster/controllerdb.txt override or report the Controller 1 log line.'
++    fi
++  fi
++  # Optional explicit per-port user overrides have the last word. Do not source
++  # this file or change SDL_GAMECONTROLLERCONFIG_FILE (PortMaster owns that path).
++  if [[ -f "$GAMEDIR/controllerdb.txt" ]]; then
++    [[ -r "$GAMEDIR/controllerdb.txt" ]] || { echo 'ERROR: cannot read controllerdb.txt' >&2; return 1; }
++    while IFS= read -r line || [[ -n "$line" ]]; do
++      line=${line%$'\r'}
++      case "$line" in ''|'#'*) continue;; esac
++      if [[ ! "$line" =~ ^[[:xdigit:]]{32},[^,]+, || ${#line} -gt 4096 ]]; then
++        echo 'ERROR: invalid controllerdb.txt entry; expected a 32-digit GUID,name,bindings line.' >&2
++        return 1
++      fi
++      export SDL_GAMECONTROLLERCONFIG="${SDL_GAMECONTROLLERCONFIG:-}${SDL_GAMECONTROLLERCONFIG:+$'\n'}$line"
++      overrides=$((overrides+1))
++    done < "$GAMEDIR/controllerdb.txt"
++    echo "Controller fix: $overrides explicit per-port override(s) loaded."
++  fi
++  return 0
++}
+--- a/packaging/ww-portmaster/options.conf
++++ b/packaging/ww-portmaster/options.conf
+@@ -13,3 +13,8 @@
+ # Leave empty to use the firmware defaults/PortMaster helpers.
+ SDL_VIDEODRIVER=
+ SDL_AUDIODRIVER=
++
++# r1.1 launcher: auto repairs missing right-stick axes only on the original
++# BananaOS RG DS. It does not target the RG DS Plus or other firmware/devices.
++# system disables per-port fixes; rgds-banana explicitly selects this profile.
++WW_CONTROLLER_PROFILE=auto
+--- /dev/null
++++ b/tests/test_controllers.py
+@@ -0,0 +1,212 @@
++"""Controller hotfix tests: shell behavior, plus optional real SDL virtual input.
++
++No game data, physical controller, graphics context or ARM execution is involved.
++"""
++from pathlib import Path
++import ctypes as C
++import ctypes.util
++import os
++import subprocess
++import tempfile
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++HELPER = ROOT / 'packaging/ww-portmaster/controller-support.sh'
++GUID = '19009b4d4b4800000111000000010000'
++LOGGED = (GUID + ',retrogame_joypad,a:b1,b:b0,back:b8,dpdown:b14,dpleft:b15,'
++          'dpright:b16,dpup:b13,leftshoulder:b4,leftstick:b11,lefttrigger:b6,'
++          'leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b12,righttrigger:b7,'
++          'start:b9,x:b2,y:b3,platform:Linux,')
++OTHER = '03000000123400005678000000000000,Other pad,a:b0,leftx:a0,lefty:a1,platform:Linux,'
++
++
++def apply_mapping(mapping=LOGGED, *, model='Anbernic RG DS', firmware='BananaOS',
++                  profile='auto', db=None, override=None):
++    with tempfile.TemporaryDirectory() as tmp:
++        env = dict(os.environ, CFW_NAME=firmware, DEVICE_NAME=model,
++                   WW_CONTROLLER_PROFILE=profile, GAMEDIR=tmp,
++                   SDL_GAMECONTROLLERCONFIG=mapping,
++                   SDL_GAMECONTROLLERCONFIG_FILE='')
++        if db is not None:
++            path = Path(tmp) / 'firmware-db.txt'; path.write_text(db)
++            env['SDL_GAMECONTROLLERCONFIG_FILE'] = str(path)
++        if override is not None:
++            (Path(tmp) / 'controllerdb.txt').write_text(override)
++        command = ('source "$1"; ww_apply_controller_fix || exit $?; '
++                   'printf "\\nFINAL_MAPPING_BEGIN\\n%s\\nFINAL_MAPPING_END\\n" '
++                   '"${SDL_GAMECONTROLLERCONFIG:-}"')
++        result = subprocess.run(['bash', '-c', command, 'test', str(HELPER)],
++                                env=env, text=True, capture_output=True, timeout=10)
++        if result.returncode:
++            return result, None
++        final = result.stdout.split('FINAL_MAPPING_BEGIN\n', 1)[1].split('\nFINAL_MAPPING_END', 1)[0]
++        if db is not None:
++            assert path.read_text() == db, 'firmware database was modified'
++        return result, final
++
++
++class MappingTests(unittest.TestCase):
++    def test_logged_mapping_adds_only_missing_axes(self):
++        result, final = apply_mapping()
++        self.assertEqual(result.returncode, 0, result.stderr)
++        self.assertEqual(final, LOGGED + 'rightx:a2,righty:a3,')
++    def test_zero_crc_guid_also_recognized(self):
++        line = LOGGED.replace(GUID, '190000004b4800000111000000010000')
++        self.assertEqual(apply_mapping(line)[1], line + 'rightx:a2,righty:a3,')
++    def test_existing_inverted_axes_preserved(self):
++        line = LOGGED + 'rightx:a2~,righty:a3~,'
++        self.assertEqual(apply_mapping(line)[1], line)
++    def test_only_missing_y_added(self):
++        line = LOGGED + 'rightx:a5~,'
++        self.assertEqual(apply_mapping(line)[1], line + 'righty:a3,')
++    def test_empty_axis_placeholders_repaired(self):
++        self.assertEqual(apply_mapping(LOGGED + 'rightx:,righty:,')[1],
++                         LOGGED + 'rightx:a2,righty:a3,')
++    def test_other_controllers_preserved(self):
++        self.assertEqual(apply_mapping(OTHER + '\n' + LOGGED)[1],
++                         OTHER + '\n' + LOGGED + 'rightx:a2,righty:a3,')
++    def test_plus_not_auto_fixed(self):
++        self.assertEqual(apply_mapping(model='Anbernic RG DS Plus')[1], LOGGED)
++    def test_other_firmware_not_auto_fixed(self):
++        self.assertEqual(apply_mapping(firmware='ROCKNIX')[1], LOGGED)
++    def test_unknown_device_not_auto_fixed(self):
++        self.assertEqual(apply_mapping(model='RG552')[1], LOGGED)
++    def test_system_profile_is_rollback(self):
++        self.assertEqual(apply_mapping(profile='system', override=LOGGED + 'rightx:a2,')[1], LOGGED)
++    def test_explicit_profile_for_nonstandard_device_label(self):
++        self.assertEqual(apply_mapping(model='unknown', profile='rgds-banana')[1],
++                         LOGGED + 'rightx:a2,righty:a3,')
++    def test_explicit_profile_rejects_known_plus(self):
++        self.assertNotEqual(apply_mapping(model='Anbernic RG DS Plus', profile='rgds-banana')[0].returncode, 0)
++    def test_db_file_fallback_keeps_other_environment_entries(self):
++        self.assertEqual(apply_mapping(OTHER, db=LOGGED + '\n')[1],
++                         OTHER + '\n' + LOGGED + 'rightx:a2,righty:a3,')
++    def test_no_candidate_no_guess(self):
++        result, final = apply_mapping(OTHER)
++        self.assertEqual(final, OTHER)
++        self.assertIn('No bindings guessed', result.stdout)
++    def test_local_override_appended_last(self):
++        custom = LOGGED + 'rightx:a3,righty:a2~,'
++        self.assertEqual(apply_mapping(override='# My local map\r\n' + custom + '\r\n')[1],
++                         LOGGED + 'rightx:a2,righty:a3,\n' + custom)
++    def test_local_override_available_to_other_device(self):
++        self.assertEqual(apply_mapping(OTHER, model='Other', override=OTHER + 'rightx:a2,righty:a3,')[1],
++                         OTHER + '\n' + OTHER + 'rightx:a2,righty:a3,')
++    def test_shell_code_not_evaluated(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            sentinel = Path(tmp) / 'do-not-create'
++            result, _ = apply_mapping(override=f'$(touch "{sentinel}")\n')
++            self.assertNotEqual(result.returncode, 0)
++            self.assertFalse(sentinel.exists())
++    def test_crlf_environment_and_idempotence(self):
++        first = apply_mapping(LOGGED + '\r\n')[1]
++        second = apply_mapping(first)[1]
++        self.assertEqual(first, second)
++        self.assertEqual(second.count('rightx:'), 1)
++        self.assertEqual(second.count('righty:'), 1)
++
++
++class SDLGUID(C.Structure):
++    _fields_ = [('data', C.c_uint8 * 16)]
++
++
++class SDLVirtualTests(unittest.TestCase):
++    """Use installed SDL2 directly: prove mappings affect real SDL axis reads."""
++    @classmethod
++    def setUpClass(cls):
++        lib = ctypes.util.find_library('SDL2-2.0') or ctypes.util.find_library('SDL2')
++        if not lib:
++            raise unittest.SkipTest('SDL2 runtime not installed; shell tests still run')
++        cls.sdl = s = C.CDLL(lib)
++        if not hasattr(s, 'SDL_JoystickAttachVirtual'):
++            raise unittest.SkipTest('SDL 2.0.14+ required for virtual-joystick tests')
++        specs = {
++            'SDL_Init': ([C.c_uint32], C.c_int),
++            'SDL_Quit': ([], None),
++            'SDL_JoystickAttachVirtual': ([C.c_int, C.c_int, C.c_int, C.c_int], C.c_int),
++            'SDL_JoystickGetDeviceGUID': ([C.c_int], SDLGUID),
++            'SDL_JoystickGetGUIDString': ([SDLGUID, C.c_char_p, C.c_int], None),
++            'SDL_GameControllerOpen': ([C.c_int], C.c_void_p),
++            'SDL_GameControllerClose': ([C.c_void_p], None),
++            'SDL_GameControllerGetJoystick': ([C.c_void_p], C.c_void_p),
++            'SDL_JoystickSetVirtualAxis': ([C.c_void_p, C.c_int, C.c_int16], C.c_int),
++            'SDL_GameControllerUpdate': ([], None),
++            'SDL_GameControllerGetAxis': ([C.c_void_p, C.c_int], C.c_int16),
++            'SDL_GameControllerGetButton': ([C.c_void_p, C.c_int], C.c_uint8),
++            'SDL_JoystickSetVirtualButton': ([C.c_void_p, C.c_int, C.c_uint8], C.c_int),
++            'SDL_GetError': ([], C.c_char_p),
++        }
++        for name, (args, result) in specs.items():
++            fn = getattr(s, name); fn.argtypes = args; fn.restype = result
++        cls.saved_env = {key: os.environ.get(key) for key in (
++            'SDL_GAMECONTROLLERCONFIG', 'SDL_GAMECONTROLLERCONFIG_FILE',
++            'SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS', 'SDL_VIDEODRIVER')}
++        os.environ['SDL_GAMECONTROLLERCONFIG'] = ''
++        os.environ['SDL_GAMECONTROLLERCONFIG_FILE'] = ''
++        os.environ['SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS'] = '1'
++        os.environ['SDL_VIDEODRIVER'] = 'dummy'
++        if s.SDL_Init(0x200) != 0:
++            raise unittest.SkipTest('SDL joystick subsystem unavailable')
++        try:
++            index = s.SDL_JoystickAttachVirtual(1, 4, 17, 0)
++            if index < 0:
++                raise unittest.SkipTest('SDL virtual joystick driver unavailable')
++            out = C.create_string_buffer(33)
++            s.SDL_JoystickGetGUIDString(s.SDL_JoystickGetDeviceGUID(index), out, len(out))
++            cls.guid = out.value.decode()
++        finally:
++            s.SDL_Quit()
++
++    @classmethod
++    def tearDownClass(cls):
++        cls.sdl.SDL_Quit()
++        for key, value in cls.saved_env.items():
++            if value is None: os.environ.pop(key, None)
++            else: os.environ[key] = value
++
++    def read_axes(self, mapping, db=None):
++        # Only the GUID is changed to target the virtual device. Binding data is
++        # the exact original/fixed shell output, not a new independent mapping.
++        env_mapping = '\n'.join(self.guid + ',' + line.split(',', 1)[1]
++                                for line in mapping.splitlines() if line)
++        s = self.sdl
++        with tempfile.TemporaryDirectory() as tmp:
++            os.environ['SDL_GAMECONTROLLERCONFIG'] = env_mapping
++            os.environ['SDL_GAMECONTROLLERCONFIG_FILE'] = ''
++            if db is not None:
++                p = Path(tmp) / 'gamecontrollerdb.txt'
++                p.write_text(self.guid + ',' + db.split(',', 1)[1] + '\n')
++                os.environ['SDL_GAMECONTROLLERCONFIG_FILE'] = str(p)
++            self.assertEqual(s.SDL_Init(0x2000), 0, s.SDL_GetError())
++            try:
++                index = s.SDL_JoystickAttachVirtual(1, 4, 17, 0)
++                self.assertGreaterEqual(index, 0, s.SDL_GetError())
++                controller = s.SDL_GameControllerOpen(index)
++                self.assertTrue(controller, s.SDL_GetError())
++                try:
++                    joystick = s.SDL_GameControllerGetJoystick(controller)
++                    for axis, value in enumerate((12000, -15000, 26000, -23000)):
++                        self.assertEqual(s.SDL_JoystickSetVirtualAxis(joystick, axis, value), 0)
++                    self.assertEqual(s.SDL_JoystickSetVirtualButton(joystick, 12, 1), 0)
++                    s.SDL_GameControllerUpdate()
++                    return (tuple(s.SDL_GameControllerGetAxis(controller, i) for i in range(4)),
++                            s.SDL_GameControllerGetButton(controller, 8))
++                finally:
++                    s.SDL_GameControllerClose(controller)
++            finally:
++                s.SDL_Quit()
++    def test_missing_mapping_gives_zero_right_axes_but_stick_click_works(self):
++        self.assertEqual(self.read_axes(LOGGED), ((12000, -15000, 0, 0), 1))
++    def test_fixed_mapping_delivers_both_axes(self):
++        fixed = apply_mapping()[1]
++        self.assertEqual(self.read_axes(fixed), ((12000, -15000, 26000, -23000), 1))
++    def test_environment_fix_overrides_incomplete_db_file(self):
++        fixed = apply_mapping()[1]
++        self.assertEqual(self.read_axes(fixed, db=LOGGED), ((12000, -15000, 26000, -23000), 1))
++    def test_last_explicit_override_wins(self):
++        result = apply_mapping(override=LOGGED + 'rightx:a3,righty:a2,')[1]
++        self.assertEqual(self.read_axes(result), ((12000, -15000, -23000, 26000), 1))
++
++
++if __name__ == '__main__':
++    unittest.main()
+--- a/tests/test_tools.py
++++ b/tests/test_tools.py
+@@ -35,6 +35,7 @@
+         (self.port / "saves/memcard-a.raw").write_bytes(b"do not touch")
+         self.launcher = self.root / "Wind Waker R1.sh"
+         shutil.copy(ROOT / "packaging/Wind Waker R1.sh", self.launcher)
++        shutil.copy(ROOT / "packaging/ww-portmaster/controller-support.sh", self.port / "controller-support.sh")
+         self.cfg = (ROOT / "packaging/ww-portmaster/options.conf").read_text()
+         (self.port / "options.conf").write_text(self.cfg)
+         self.control = self.root / "control"; self.control.mkdir()
+@@ -52,7 +53,7 @@
+         for p in self.bin.iterdir(): p.chmod(0o755)
+         for name in ("ww-port.aarch64", "ww-disc-check.aarch64"):
+             p = self.port / name
+-            p.write_text('#!/bin/bash\nprintf "<%s>\\n" "$@" >> "$WW_PORT_DIR/arguments.txt"\nexit "${WW_STUB_STATUS:-0}"\n')
++            p.write_text('#!/bin/bash\nprintf "<%s>\\n" "$@" >> "$WW_PORT_DIR/arguments.txt"\nprintf "%s" "${SDL_GAMECONTROLLERCONFIG:-}" > "$WW_PORT_DIR/controller-environment.txt"\nexit "${WW_STUB_STATUS:-0}"\n')
+             p.chmod(0o755)
+         self.env = dict(os.environ, WW_CONTROL_DIR=str(self.control), WW_PORT_DIR=str(self.port),
+                         PATH=str(self.bin) + os.pathsep + os.environ["PATH"])
+@@ -91,4 +92,27 @@
+         self.assertEqual(result.returncode, 1)  # --version failed; launcher reports load failure
+         self.assertIn("cannot load", result.stdout)
+ 
++    def test_rgds_old_options_helper_order_and_data_preservation(self):
++        from test_controllers import LOGGED
++        (self.port / "gamefiles/My Wind Waker.ISO").write_bytes(b"fixture")
++        (self.port / "cache").mkdir()
++        (self.port / "cache/keep-me").write_bytes(b"existing code cache")
++        # Simulate installation over R1: its options file has no profile setting.
++        (self.port / "options.conf").write_text(self.cfg.replace("WW_CONTROLLER_PROFILE=auto\n", ""))
++        control = (self.control / "control.txt").read_text()
++        control = control.replace("CFW_NAME=UnitTest", "CFW_NAME=BananaOS\nDEVICE_NAME='Anbernic RG DS'")
++        control = control.replace("pm_platform_helper() { :; }", 'pm_platform_helper() { export SDL_GAMECONTROLLERCONFIG="$WW_TEST_MAPPING"; }')
++        (self.control / "control.txt").write_text(control)
++        self.env["WW_TEST_MAPPING"] = LOGGED
++        result = self.run_launcher()
++        self.assertEqual(result.returncode, 0, result.stdout)
++        self.assertEqual((self.port / "controller-environment.txt").read_text(), LOGGED + "rightx:a2,righty:a3,")
++        self.assertEqual((self.port / "saves/memcard-a.raw").read_bytes(), b"do not touch")
++        self.assertEqual((self.port / "cache/keep-me").read_bytes(), b"existing code cache")
++    def test_missing_support_file_fails_before_game(self):
++        (self.port / "controller-support.sh").unlink()
++        result = self.run_launcher()
++        self.assertEqual(result.returncode, 1)
++        self.assertIn("install both hotfix files", result.stdout)
++
+ if __name__ == "__main__": unittest.main()
+--- a/tools/package.py
++++ b/tools/package.py
+@@ -43,14 +43,14 @@
+         shutil.copy2(zstd_notice, licenses / "COPYRIGHT.system-zstd.txt")
+         for name in ("README.md", "TESTING.md", "THIRD_PARTY.md"):
+             shutil.copy2(root / name, port / name)
+-        (port / "VERSION").write_text(f"WW PortMaster 0.1.0-r1 / {build_id}\n")
++        (port / "VERSION").write_text(f"WW PortMaster runtime 0.1.0-r1 / {build_id}\nLauncher/build hotfix r1.1\n")
+         try:
+             packages = subprocess.run(["dpkg-query", "-W", "-f=${Package}\t${Version}\t${Architecture}\n",
+                                        "libc6", "g++", "libsdl2-dev", "libgles2-mesa-dev", "libzstd-dev"],
+                                       check=True, capture_output=True, text=True).stdout
+         except (OSError, subprocess.SubprocessError) as exc:
+             raise ValueError(f"Could not record builder dependency versions: {exc}") from exc
+-        manifest = {"revision": "0.1.0-r1", "build_id": build_id,
++        manifest = {"revision": "0.1.0-r1", "launcher_revision": "r1.1", "build_id": build_id,
+                     "dependencies": json.loads((root / "dependencies.json").read_text()),
+                     "elf_audits": audits, "builder_packages": packages,
+                     "gameplay_tested": False, "minimum_gles": "3.1", "files": {}}
+@@ -59,16 +59,16 @@
+                 manifest["files"][p.relative_to(port).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
+         (port / "BUILD-MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n")
+         minimum = max((a["minimum_glibc"] for a in audits), key=version_tuple)
+-        metadata = {"version": 4, "name": "ww-portmaster-r1.zip",
++        metadata = {"version": 4, "name": "ww-portmaster-r1.1.zip",
+                     "items": ["Wind Waker R1.sh", "ww-portmaster"], "items_opt": [],
+-                    "attr": {"title": "Wind Waker - Experimental R1", "porter": ["WW prototype contributors"],
+-                             "desc": "Experimental Gekko/Starlet WW test build. Requires AArch64 Linux and GLES 3.1. Not gameplay validated.",
++                    "attr": {"title": "Wind Waker - Experimental R1.1", "porter": ["WW prototype contributors"],
++                             "desc": "Experimental Gekko/Starlet WW build; R1.1 launcher fix. Requires AArch64 Linux and GLES 3.1. Current package needs device testing.",
+                              "inst": "Copy your own original USA GZLE01 rev 0 ISO/GCM/RVZ into ww-portmaster/gamefiles; read TESTING.md.",
+                              "genres": ["action", "adventure"], "rtr": False, "exp": True, "runtime": [],
+                              "store": [], "availability": "paid", "reqs": [], "arch": ["aarch64"],
+                              "min_glibc": minimum}}
+         (port / "port.json").write_text(json.dumps(metadata, indent=2) + "\n")
+-        archive = output / "ww-portmaster-r1.zip"
++        archive = output / "ww-portmaster-r1.1.zip"
+         temporary_archive = stage / "output.zip"
+         with zipfile.ZipFile(temporary_archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+             for p in sorted(stage.rglob("*")):

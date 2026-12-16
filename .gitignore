@@ -1,0 +1,10 @@
+build/
+dist/
+__pycache__/
+*.pyc
+*.iso
+*.gcm
+*.rvz
+*.wia
+*.gcbe
+*.raw

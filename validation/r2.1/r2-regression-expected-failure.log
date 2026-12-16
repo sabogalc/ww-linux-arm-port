@@ -1,0 +1,29 @@
+
+Production input integration compiled with test-only public ABI declarations (real SDL2 runtime)
+test_production_generic_crc_repair_and_gamecube_substick (test_input_integration.ProductionInputTests.test_production_generic_crc_repair_and_gamecube_substick) ... FAIL
+
+======================================================================
+FAIL: test_production_generic_crc_repair_and_gamecube_substick (test_input_integration.ProductionInputTests.test_production_generic_crc_repair_and_gamecube_substick)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ww-portmaster-r2.1/tests/test_input_integration.py", line 162, in test_production_generic_crc_repair_and_gamecube_substick
+    self.assertEqual(values[:4],(12000,-15000,26000,-23000))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (12000, -15000, 0, 0) != (12000, -15000, 26000, -23000)
+
+First differing element 2:
+0
+26000
+
+- (12000, -15000, 0, 0)
++ (12000, -15000, 26000, -23000)
+?                 ++++   +++++
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.618s
+
+FAILED (failures=1)
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3

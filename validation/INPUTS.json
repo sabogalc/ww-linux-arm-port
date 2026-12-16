@@ -1,0 +1,17 @@
+{
+  "gekko-recomp-master.zip": {
+    "sha256": "d79a0abbbe9065557979d0ff0fb605cfc0c4c296792da54ad6652ebf6918d687",
+    "size": 321179,
+    "zip_comment": "9b487ec4915cb4ff54101834b9f447209d6c1dbc"
+  },
+  "starlet-master.zip": {
+    "sha256": "457c637e4f823bb234a5d84d41b18782eefb29cbe93296f50c66600b9aa39a11",
+    "size": 1138039,
+    "zip_comment": "96c9ace3cea56646011f64ddef3d9e9fcb9e0e5c"
+  },
+  "lm-linux-arm-port-master.zip": {
+    "sha256": "7207ac3732202ab2cbc65583e3e6a504d2c1d3fe16162289726e00d0cfa7060a",
+    "size": 332028,
+    "zip_comment": "4529552b6af9908eae2fa37879d0a877670b1a5a"
+  }
+}

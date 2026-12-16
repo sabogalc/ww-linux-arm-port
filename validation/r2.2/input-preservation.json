@@ -1,0 +1,26 @@
+{
+  "src/controller_sdl.cpp": {
+    "sha256": "256ec54d534e553ed952489e20ee467a3b3a6b3fd29d02bb52d95060378191fa",
+    "identical_to_r2_1": true
+  },
+  "src/controller_mapping.cpp": {
+    "sha256": "320d082ff3e1a85a9729186f5400fefb2c491d84b226f7b3e0342bae8e4613f6",
+    "identical_to_r2_1": true
+  },
+  "src/controller_mapping.hpp": {
+    "sha256": "bdeb7795e9c04d17f5105b07975e57ae645281786a43cefa5b2bfc83151041e2",
+    "identical_to_r2_1": true
+  },
+  "src/probe.cpp": {
+    "sha256": "b7ec6a901ec9975fd65f303ec86c1196df84320daec5b1a248e983658da08dd3",
+    "identical_to_r2_1": true
+  },
+  "vendor/starlet/src/host/controllers.cpp": {
+    "sha256": "09b5c10ae513f4878ddf5ed3b02ab1464657cec1de39e2be5341ad223ebe59d0",
+    "identical_to_r2_1": true
+  },
+  "vendor/starlet/include/starlet/host/controllers.hpp": {
+    "sha256": "d7ac94c816b7c9083d74c49a854a6829b04cf17fb67377a6e50719e10a66f632",
+    "identical_to_r2_1": true
+  }
+}

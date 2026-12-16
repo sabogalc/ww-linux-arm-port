@@ -1,0 +1,5 @@
+bash -n packaging/Wind Waker R1.sh: PASS
+bash -n tools/build.sh: PASS
+bash -n tools/test-host.sh: PASS
+main.cpp syntax-only (temporary version header, no SDL/GLES link): PASS
+fiber_aarch64.S assembled with clang target aarch64-linux-gnu: PASS (object only)

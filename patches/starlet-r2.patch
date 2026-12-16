@@ -1,0 +1,103 @@
+--- a/include/starlet/host/controllers.hpp
++++ b/include/starlet/host/controllers.hpp
+@@ -4,6 +4,7 @@
+ 
+ #include <functional>
+ #include <memory>
++#include <string>
+ 
+ namespace starlet::host {
+ 
+@@ -20,7 +21,10 @@
+     using Log = std::function<void(const char* line)>;
+ 
+     // slots: how many controllers the game reads, 1 to 4.
+-    explicit Controllers(unsigned slots = 1, Log log = nullptr);
++    // WW r2 (2026-12-15): optional mapping policy, called on attach/reconnect.
++    // Empty return keeps the original; no global firmware database is changed.
++    using Mapping = std::function<std::string(const char* mapping, int raw_axes)>;
++    explicit Controllers(unsigned slots = 1, Log log = nullptr, Mapping mapping = nullptr);
+     ~Controllers();
+     Controllers(const Controllers&) = delete;
+     Controllers& operator=(const Controllers&) = delete;
+--- a/src/disc/CMakeLists.txt
++++ b/src/disc/CMakeLists.txt
+@@ -1,14 +1,26 @@
+-# RVZ groups are Zstandard frames. The pinned decoder is linked statically, since some
+-# handheld firmware ships no libzstd.
+-set(STARLET_ZSTD_DIR "${PROJECT_SOURCE_DIR}/third_party/zstd/lib")
+-if(NOT EXISTS "${STARLET_ZSTD_DIR}/zstd.h")
+-    message(FATAL_ERROR "third_party/zstd is missing; run git submodule update --init third_party/zstd")
++# WW r1 modification: a static decoder from the build sysroot is an explicit option.
++# No libzstd shared object is shipped or required on the handheld.
++option(WW_SYSTEM_ZSTD "Use the sysroot static libzstd instead of the missing submodule" ON)
++if(WW_SYSTEM_ZSTD)
++    find_path(WW_ZSTD_INCLUDE_DIR zstd.h REQUIRED)
++    find_library(WW_ZSTD_STATIC_LIBRARY NAMES libzstd.a REQUIRED)
++    add_library(starlet_zstd STATIC IMPORTED GLOBAL)
++    set_target_properties(starlet_zstd PROPERTIES
++        IMPORTED_LOCATION "${WW_ZSTD_STATIC_LIBRARY}"
++        INTERFACE_INCLUDE_DIRECTORIES "${WW_ZSTD_INCLUDE_DIR}")
++else()
++    # RVZ groups are Zstandard frames. The pinned decoder is linked statically, since some
++    # handheld firmware ships no libzstd.
++    set(STARLET_ZSTD_DIR "${PROJECT_SOURCE_DIR}/third_party/zstd/lib")
++    if(NOT EXISTS "${STARLET_ZSTD_DIR}/zstd.h")
++        message(FATAL_ERROR "third_party/zstd is missing; run git submodule update --init third_party/zstd")
++    endif()
++    file(GLOB starlet_zstd_sources "${STARLET_ZSTD_DIR}/common/*.c" "${STARLET_ZSTD_DIR}/decompress/*.c")
++    add_library(starlet_zstd STATIC ${starlet_zstd_sources})
++    target_include_directories(starlet_zstd SYSTEM PUBLIC "${STARLET_ZSTD_DIR}")
++    target_compile_definitions(starlet_zstd PRIVATE ZSTD_DISABLE_ASM=1 ZSTD_LEGACY_SUPPORT=0)
++    set_target_properties(starlet_zstd PROPERTIES C_STANDARD 99)
+ endif()
+-file(GLOB starlet_zstd_sources "${STARLET_ZSTD_DIR}/common/*.c" "${STARLET_ZSTD_DIR}/decompress/*.c")
+-add_library(starlet_zstd STATIC ${starlet_zstd_sources})
+-target_include_directories(starlet_zstd SYSTEM PUBLIC "${STARLET_ZSTD_DIR}")
+-target_compile_definitions(starlet_zstd PRIVATE ZSTD_DISABLE_ASM=1 ZSTD_LEGACY_SUPPORT=0)
+-set_target_properties(starlet_zstd PROPERTIES C_STANDARD 99)
+ 
+ find_package(Threads REQUIRED)
+ add_library(starlet_disc STATIC
+--- a/src/host/controllers.cpp
++++ b/src/host/controllers.cpp
+@@ -51,6 +51,7 @@
+ struct Controllers::Impl {
+     unsigned slots = 1;
+     Log log;
++    Mapping mapping_policy; // WW r2, 2026-12-15: port-owned controller policy.
+     std::array<SDL_GameController*, max_slots> open{};
+     mutable std::mutex mutex;
+     std::array<Gamepad, max_slots> latest{};
+@@ -100,6 +101,18 @@
+             }
+             open[slot] = controller;
+             char* mapping = SDL_GameControllerMapping(controller);
++            // WW r2, 2026-12-15: apply a capability-based policy after SDL has
++            // resolved environment/database mappings, also on hotplug.
++            if (mapping_policy && mapping) {
++                const int axes = SDL_JoystickNumAxes(SDL_GameControllerGetJoystick(controller));
++                const auto replacement = mapping_policy(mapping, axes);
++                if (!replacement.empty() && replacement != mapping) {
++                    if (SDL_GameControllerAddMapping(replacement.c_str()) < 0)
++                        say(std::string("Controller: mapping update failed: ") + SDL_GetError());
++                    SDL_free(mapping);
++                    mapping = SDL_GameControllerMapping(controller);
++                }
++            }
+             const char* name = SDL_GameControllerName(controller);
+             say("Controller " + std::to_string(slot + 1) + ": " + (mapping ? mapping : name ? name : "unnamed"));
+             SDL_free(mapping);
+@@ -129,10 +142,11 @@
+     }
+ };
+ 
+-Controllers::Controllers(unsigned slots, Log log) : impl_(std::make_unique<Impl>()) {
++Controllers::Controllers(unsigned slots, Log log, Mapping mapping) : impl_(std::make_unique<Impl>()) {
+     if (slots < 1 || slots > max_slots) throw std::invalid_argument("controllers: 1 to 4 slots");
+     impl_->slots = slots;
+     impl_->log = std::move(log);
++    impl_->mapping_policy = std::move(mapping);
+     if (SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER) != 0)
+         throw std::runtime_error(std::string("SDL game controllers: ") + SDL_GetError());
+ }
