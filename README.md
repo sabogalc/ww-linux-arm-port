@@ -47,6 +47,7 @@ On top of the pinned Gekko/Starlet stack, this port adds:
 - WW disc/revision validation and bounded `RELS.arc` discovery, including RARC and Yaz0-contained REL modules, plus synthetic parser tests.
 - PortMaster launch integration, logs, diagnostics, separate saves caches and a Debian Bullseye build baseline. Podman on an x86 Linux host is documented first.
 - **Device-independent camera controls.** Valid SDL right-stick mappings are kept. An incomplete four-axis/two-stick mapping with digital triggers can be repaired from its capabilities, without firmware/model/GUID whitelists. Ambiguous layouts are left alone, with explicit per-axis and full mapping overrides available. R2.1 reopens the same controller after a repair and verifies the effective camera bindings before logging success; diagnostic mode uses the same application path.
+- **Label-oriented face buttons.** SDL A/B/X/Y map to GameCube A/B/X/Y by default; `WW_FACE_BUTTONS=gamecube` restores the previous positional B/X swap. This follows the active SDL mapping, not a guessed device/firmware model.
 - Native-resolution and half-resolution rendering options, without intentionally removing game effects or changing game logic. Default: native resolution.
 - The full game title in the window, PortMaster metadata and gameinfo entry; an installer merges that title into an existing frontend gamelist while preserving other games and the user's files.
 - Local calendar time at game boot for save dates, while retaining the existing monotonic timing clock and tick rate.
@@ -57,9 +58,9 @@ This is **not** a Bluewake or SwitchWaker source-port fork. It does not claim th
 
 ## Status and requirements
 
-**Revision 2.2 / 0.2.2-r2.2 is experimental.** Previous builds on x86 Linux with Podman have confirmed R2.1 gameplay and working camera controls on an Anbernic RG DS / BananaOS 0.7.0. R2.2 retains that input implementation unchanged, initializes the GameCube calendar from the handheld's local clock, and declares local cover artwork in the frontend metadata. See [the clock and cover update](docs/R2_2_CLOCK_AND_COVER.md).
+**Revision 2.3 / 0.2.3-r2.3 is experimental.** Previous builds on x86 Linux with Podman and tested on an RG DS / BananaOS 0.7.0 have succesfully tested the camera controls, clock, and cover behavior. However, on v2.2 the physical X button activated the game's B. R2.3 changes the WW face-button default to SDL A/B/X/Y -> GameCube A/B/X/Y, retaining the prior positional B/X layout as an explicit option. The camera repair, clock, save implementation and artwork metadata remain unchanged.
 
-The new clock regression fails against R2.1 and passes against R2.2 using the actual runtime CPU code on x86-64. All six host CTest cases, six sanitizer CTest cases and 60 Python tests pass; see [validation/r2.2/RESULTS.md](validation/r2.2/RESULTS.md). AArch64 Linux userland, firmware SDL2 and working **OpenGL ES 3.1** are required. A firmware name such as ROCKNIX, ArkOS or BananaOS alone is not a compatibility guarantee. GLES2-only GPUs and 32-bit userland are outside this renderer/build's scope.
+The new all-four-buttons regression fails with R2.2's production layout and passes with R2.3. Seven host CTest cases, seven sanitizer CTest cases and 75 Python tests pass; see [validation/r2.3/RESULTS.md](validation/r2.3/RESULTS.md). These include real SDL virtual controllers, not a physical handheld or full ARM64 game build. Read [the face-button correction](docs/R2_3_FACE_BUTTONS.md), particularly the warning about removing the R2.2 compensating controllerdb override when upgrading. AArch64 Linux userland, firmware SDL2 and working **OpenGL ES 3.1** are required. A firmware name such as ROCKNIX, ArkOS or BananaOS alone is not a compatibility guarantee. GLES2-only GPUs and 32-bit userland are outside this renderer/build's scope.
 
 ## Source layout
 
@@ -75,19 +76,19 @@ The new clock regression fails against R2.1 and passes against R2.2 using the ac
 
 ## Build
 
-Requirements: Linux with Podman or Docker, plus working AArch64 container emulation on an x86 host. Native AArch64 Linux also works as a build host. Extract this source archive and open a terminal in `ww-portmaster-r2.2`. The dependency snapshots are already included; build directly from the extracted tree without fetching submodules.
+Requirements: Linux with Podman or Docker, plus working AArch64 container emulation on an x86 host. Native AArch64 Linux also works as a build host. Extract this source archive and open a terminal in `ww-portmaster-r2.3`. The dependency snapshots are already included; build directly from the extracted tree without fetching submodules.
 
-The user-tested Podman workflow from earlier revisions, with the R2.2 image tag:
+The user-tested Podman workflow from earlier revisions, with the R2.3 image tag:
 
 ```sh
 podman build --platform linux/arm64 \
-  -t localhost/ww-portmaster:r2.2 \
+  -t localhost/ww-portmaster:r2.3 \
   -f docker/Dockerfile .
 
 podman run --rm --pull=never --platform linux/arm64 \
   -e JOBS=2 \
   -v "$PWD:/src" \
-  localhost/ww-portmaster:r2.2
+  localhost/ww-portmaster:r2.3
 ```
 
 Or use the wrapper:
@@ -98,7 +99,7 @@ CONTAINER_ENGINE=podman JOBS=2 tools/build-container.sh
 CONTAINER_ENGINE=docker JOBS=2 tools/build-container.sh
 ```
 
-The build configures `build/arm64`, runs the synthetic C++ tests, audits architecture and imported library versions, and produces `dist/ww-portmaster-r2.2.zip` plus `dist/ww-portmaster-r2.2-source.zip`. The latter contains the project and vendored sources matching the build, not your disc or caches. See [BUILD.md](BUILD.md) for binfmt/QEMU, SELinux, native builds and troubleshooting.
+The build configures `build/arm64`, runs the synthetic C++ tests, audits architecture and imported library versions, and produces `dist/ww-portmaster-r2.3.zip` plus `dist/ww-portmaster-r2.3-source.zip`. The latter contains the project and vendored sources matching the build, not your disc or caches. See [BUILD.md](BUILD.md) for binfmt/QEMU, SELinux, native builds and troubleshooting.
 
 ## Install and update
 
@@ -108,7 +109,7 @@ Back up `ww-portmaster/saves`, exit the handheld frontend, and mount its SD card
 python3 tools/install.py --ports "/path/to/your/mounted/roms/ports"
 ```
 
-The installer uses `dist/ww-portmaster-r2.2.zip`, preserves game files, saves, caches and existing options, backs up the old launcher/gamelist, and merges the exact title
+The installer uses `dist/ww-portmaster-r2.3.zip`, preserves game files, saves, caches and existing options, backs up the old launcher/gamelist, and merges the exact title
 **The Legend of Zelda: The Wind Waker**. It preserves other games' metadata. For firmware storing its gamelist elsewhere, supply `--gamelist /actual/path/gamelist.xml`. Restart/reload the frontend afterward.
 
 The launcher filename is `The Legend of Zelda - The Wind Waker.sh`: a portable filename without a colon. The colon belongs in display metadata. A frontend that ignores metadata will show the hyphenated filename instead; changing that frontend's display entry is separate from renaming a file. Manual ZIP merging is supported, but do not replace the whole port directory or overwrite your options file. See [BUILD.md](BUILD.md).

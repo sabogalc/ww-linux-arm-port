@@ -90,7 +90,7 @@ installer nor normal controller repair edits system drivers or controller databa
 exercise synthetic parsing/discovery/translation, controller policy and Python tools.
 The Python controller suite loads the installed SDL2 library and uses virtual devices.
 It cannot prove real-device stick direction, GPU output, audio or game correctness.
-See validation/r2.2/RESULTS.md for the recorded run and skipped/untested boundaries.
+See validation/r2.3/RESULTS.md for the recorded run and skipped/untested boundaries.
 
 ## R2.2 clock and artwork acceptance
 
@@ -111,4 +111,14 @@ then restart/rescan BananaUI. Check the library cover without launching the game
 A global gamelist artwork override may need manual correction for this entry;
 do not remove other games' metadata or a custom artwork selection unintentionally.
 The host tests verify metadata/path/preservation contracts, not image decoding or
-BananaUI rendering. See docs/R2_2_CLOCK_AND_COVER.md and validation/r2.2/RESULTS.md.
+BananaUI rendering. See docs/R2_2_CLOCK_AND_COVER.md and validation/r2.3/RESULTS.md.
+
+## R2.3 face-button checks
+
+Before testing, remove the specific old-build B/X compensation from controllerdb,
+if used. Verify A does the on-screen A action, B does B (sword/cancel), X uses the
+item assigned to X, and Y uses the item assigned to Y. Equip distinct harmless
+items to X and Y to disambiguate. Check press/release and combined inputs, both
+sticks, target/trigger actions and reconnect. Do not infer this from the mapping
+string alone: it lists SDL bindings, not the later GameCube conversion. The new
+startup face-policy line makes the latter explicit.

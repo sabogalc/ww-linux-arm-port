@@ -53,7 +53,7 @@ pm_platform_helper() { :; }
         for p in self.bin.iterdir(): p.chmod(0o755)
         for name in ("ww-port.aarch64", "ww-disc-check.aarch64"):
             p = self.port / name
-            p.write_text('#!/bin/bash\nprintf "<%s>\\n" "$@" >> "$WW_PORT_DIR/arguments.txt"\nprintf "%s" "${SDL_GAMECONTROLLERCONFIG:-}" > "$WW_PORT_DIR/controller-environment.txt"\nexit "${WW_STUB_STATUS:-0}"\n')
+            p.write_text('#!/bin/bash\nprintf "<%s>\\n" "$@" >> "$WW_PORT_DIR/arguments.txt"\nprintf "%s" "${SDL_GAMECONTROLLERCONFIG:-}" > "$WW_PORT_DIR/controller-environment.txt"\nprintf "%s" "${WW_FACE_BUTTONS:-}" > "$WW_PORT_DIR/face-environment.txt"\nexit "${WW_STUB_STATUS:-0}"\n')
             p.chmod(0o755)
         self.env = dict(os.environ, WW_CONTROL_DIR=str(self.control), WW_PORT_DIR=str(self.port),
                         PATH=str(self.bin) + os.pathsep + os.environ["PATH"])
@@ -140,5 +140,23 @@ pm_platform_helper() { :; }
         result = self.run_launcher()
         self.assertEqual(result.returncode, 1)
         self.assertIn("install the complete r2 package", result.stdout)
+
+    def test_face_default_for_preserved_r22_options(self):
+        (self.port / "gamefiles/game.iso").write_bytes(b"fixture")
+        (self.port / "options.conf").write_text(self.cfg.replace("WW_FACE_BUTTONS=labels\n", ""))
+        result=self.run_launcher();self.assertEqual(result.returncode,0,result.stdout)
+        self.assertEqual((self.port / "face-environment.txt").read_text(),"labels")
+
+    def test_face_legacy_option_exported(self):
+        (self.port / "gamefiles/game.iso").write_bytes(b"fixture")
+        (self.port / "options.conf").write_text(self.cfg.replace("WW_FACE_BUTTONS=labels","WW_FACE_BUTTONS=gamecube"))
+        result=self.run_launcher();self.assertEqual(result.returncode,0,result.stdout)
+        self.assertEqual((self.port / "face-environment.txt").read_text(),"gamecube")
+
+    def test_face_invalid_option_rejected_without_evaluation(self):
+        (self.port / "options.conf").write_text(self.cfg.replace("WW_FACE_BUTTONS=labels","WW_FACE_BUTTONS=$(touch bad-file)"))
+        result=self.run_launcher();self.assertEqual(result.returncode,1,result.stdout)
+        self.assertIn("Bad WW_FACE_BUTTONS",result.stdout)
+        self.assertFalse((self.port / "bad-file").exists())
 
 if __name__ == "__main__": unittest.main()

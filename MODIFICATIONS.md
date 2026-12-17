@@ -1,6 +1,6 @@
 # Modification notices and provenance
 
-Port revision 0.2.2-r2.2, dated 2026-12-16. These changes are this WW integration's
+Port revision 0.2.3-r2.3, dated 2026-12-16. These changes are this WW integration's
 work, not an upstream release by the Gekko/Starlet authors. The retained source
 snapshots have their original license and copyright notices. The port additions
 are offered under GPL-3.0-only; component permissions remain as recorded in
@@ -28,14 +28,20 @@ calendar time, shares that conversion with EXI RTC, logs the host calendar, adds
 cover image/thumbnail metadata, preserves user art on update, and extends tests.
 The R2.1 controller lifecycle implementation is unchanged.
 
+R2.3 (2026-12-16) adds a WW opt-in SDL-name face layout and legacy option,
+extracts the existing Gekko frontend layout into a production helper shared by
+input tests, and tests face buttons end-to-end. No Starlet, clock, rendering or
+translation changes. A standalone old-build SDL override is documentation only.
+
 ## Vendored files differing from the original supplied archives
 
-The lists below are cumulative. The gekko-r2.2 and starlet-r2.1 patches reconstruct the vendored trees exactly.
+The lists below are cumulative. The gekko-r2.3 and starlet-r2.1 patches reconstruct the vendored trees exactly.
 
 ### gekko
 
 - `vendor/gekko/backend/loader.cpp`
 - `vendor/gekko/frontend/include/gcrt/frontend.hpp`
+- `vendor/gekko/frontend/include/gcrt/pad_layout.hpp` (new, extracted Gekko mapping with WW opt-in)
 - `vendor/gekko/frontend/src/frontend.cpp`
 - `vendor/gekko/recompiler/module_archive.hpp`
 - `vendor/gekko/recompiler/module_entries.cpp`

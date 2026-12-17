@@ -1,0 +1,20 @@
+Internal ctest changing into directory: /mnt/data/ww-portmaster-r2.3/build/host-sanitize-r2.3
+Test project /mnt/data/ww-portmaster-r2.3/build/host-sanitize-r2.3
+    Start 1: gamecube_face_buttons
+1/7 Test #1: gamecube_face_buttons ............   Passed    0.01 sec
+    Start 2: gamecube_host_calendar
+2/7 Test #2: gamecube_host_calendar ...........   Passed    0.01 sec
+    Start 3: controller_mapping_policy
+3/7 Test #3: controller_mapping_policy ........   Passed    0.01 sec
+    Start 4: ww_module_archive_tests
+4/7 Test #4: ww_module_archive_tests ..........   Passed    0.08 sec
+    Start 5: upstream_function_discovery
+5/7 Test #5: upstream_function_discovery ......   Passed    0.04 sec
+    Start 6: generate_synthetic_ppc
+6/7 Test #6: generate_synthetic_ppc ...........   Passed    0.01 sec
+    Start 7: emit_synthetic_aarch64
+7/7 Test #7: emit_synthetic_aarch64 ...........   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   0.23 sec

@@ -1,3 +1,4 @@
+#include "gcrt/pad_layout.hpp" // WW r2.3, 2026-12-16
 #include "gcrt/frontend.hpp"
 
 #include "gcrt/devices.hpp"
@@ -415,31 +416,8 @@ struct Pads {
     bool navigating = false;
     std::uint64_t start = now_ns();
 
-    // GameCube places on the handheld: A south, B west, X east, Y north; L the left shoulder or
-    // trigger, R the right trigger, Z the right shoulder; axial stick dead zone of 12%.
-    static starlet::host::GameCubeMapping mapping() {
-        using starlet::host::bit;
-        using starlet::host::Input;
-        starlet::host::GameCubeMapping m;
-        m.a = bit(Input::south);
-        m.b = bit(Input::west);
-        m.x = bit(Input::east);
-        m.y = bit(Input::north);
-        m.start = bit(Input::start);
-        m.z = bit(Input::right_shoulder);
-        m.up = bit(Input::dpad_up);
-        m.down = bit(Input::dpad_down);
-        m.left = bit(Input::dpad_left);
-        m.right = bit(Input::dpad_right);
-        m.l = bit(Input::left_shoulder) | bit(Input::left_trigger);
-        m.r = bit(Input::right_trigger);
-        m.trigger_threshold = 24000;
-        m.trigger_left = {true, true};
-        m.trigger_right = {true, false};
-        m.main_stick = {starlet::host::StickResponse::Shape::axial, 3932, false, 32768.f, false, 100};
-        m.c_stick = m.main_stick;
-        return m;
-    }
+    // WW r2.3: game-specific face-button policy; other controls retain Gekko defaults.
+    starlet::host::GameCubeMapping layout = frontend_pad_mapping();
     std::unique_ptr<starlet::host::Controllers> controllers;
     starlet::host::Controllers::Mapping mapping_policy; // WW r2, 2026-12-15
     // SDL's controller state changes only when events are pumped (once per field, in the
@@ -473,7 +451,6 @@ struct Pads {
         // The menu owns the controller and keyboard while it is open or draining held buttons.
         if (overlay::captured()) return p;
 #endif
-        static const starlet::host::GameCubeMapping layout = mapping();
         const auto pad = starlet::host::to_gamecube(controllers->state(0), layout);
         std::uint16_t b = pad.buttons;
         p.stick_x = static_cast<std::uint8_t>(128 + pad.stick_x);
@@ -673,6 +650,7 @@ int run_frontend(const GameInfo& game, int argc, char** argv) {
     bool no_draw = false;      // --no-draw: decode GX without drawing (measurement)
     unsigned draw_rate = game.draw_rate;
     Pads pads;
+    pads.layout = frontend_pad_mapping(game.face_buttons_by_name); // WW r2.3
     pads.mapping_policy = game.controller_mapping; // WW r2, 2026-12-15
     for (int n = 4; n < argc; ++n) {
         std::string a = argv[n];

@@ -39,7 +39,7 @@ source "$controlfolder/control.txt" || fail "Could not load PortMaster controls.
 [[ ! -f "$controlfolder/mod_${CFW_NAME}.txt" ]] || source "$controlfolder/mod_${CFW_NAME}.txt"
 if declare -F get_controls >/dev/null; then get_controls; fi
 cd -- "$GAMEDIR" || exit 1
-printf 'The Legend of Zelda: The Wind Waker - Linux ARM r2.2\nFirmware: %s %s\nDevice: %s / %s / %s\n' "${CFW_NAME:-unknown}" "${CFW_VERSION:-unknown}" "${DEVICE_NAME:-unknown}" "${DEVICE_CPU:-unknown}" "${DEVICE_ARCH:-unknown}"
+printf 'The Legend of Zelda: The Wind Waker - Linux ARM r2.3\nFirmware: %s %s\nDevice: %s / %s / %s\n' "${CFW_NAME:-unknown}" "${CFW_VERSION:-unknown}" "${DEVICE_NAME:-unknown}" "${DEVICE_CPU:-unknown}" "${DEVICE_ARCH:-unknown}"
 uname -a
 date '+Host local clock: %Y-%m-%d %H:%M:%S %Z (%z)'
 getconf GNU_LIBC_VERSION 2>/dev/null || true
@@ -56,6 +56,7 @@ WW_VERBOSE=0
 WW_SERIAL_GL=0
 WW_WINDOWED=0
 WW_CONTROLLER_PROFILE=auto
+WW_FACE_BUTTONS=labels
 WW_RIGHTX=auto
 WW_RIGHTY=auto
 WW_CONTROLLER_GUID=
@@ -67,6 +68,7 @@ while IFS='=' read -r key value || [[ -n "$key" ]]; do
   case "$key" in
     ''|'#'*) continue;;
     WW_MODE) case "$value" in game|diagnose|check-disc) WW_MODE=$value;; *) fail "Bad WW_MODE";; esac;;
+    WW_FACE_BUTTONS) case "$value" in labels|gamecube) WW_FACE_BUTTONS=$value;; *) fail "Bad WW_FACE_BUTTONS (use labels or gamecube)";; esac;;
     WW_CONTROLLER_PROFILE) case "$value" in auto|system|rgds-banana) WW_CONTROLLER_PROFILE=$value;; *) fail "Bad WW_CONTROLLER_PROFILE";; esac;;
     WW_RIGHTX|WW_RIGHTY)
       [[ "$value" == auto || "$value" =~ ^a[0-9]{1,2}~?$ ]] || fail "Bad $key (use auto, aN, or aN~)"
@@ -85,6 +87,7 @@ while IFS='=' read -r key value || [[ -n "$key" ]]; do
     *) fail "Unknown option: $key";;
   esac
 done < "$GAMEDIR/options.conf"
+export WW_FACE_BUTTONS
 export SDL_GAMECONTROLLERCONFIG="${sdl_controllerconfig:-${SDL_GAMECONTROLLERCONFIG:-}}"
 if [[ "$WW_PROFILE" == 1 && "$WW_SECONDS" == 0 ]]; then
   fail "WW_PROFILE needs WW_SECONDS>0; the sampler reports on timed exit, not the firmware kill chord."

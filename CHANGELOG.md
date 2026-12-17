@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.3-r2.3 (2026-12-16)
+
+- WW now opts in to SDL-name face mapping: A/B/X/Y -> GameCube A/B/X/Y.
+  R2.2's inherited GameCube-position layout interchanged logical B and X.
+- Add WW_FACE_BUTTONS=labels (default) / gamecube (old behavior), startup
+  logging, data-only launcher parsing and preserved-options migration defaults.
+- Extract Gekko's frontend layout into a shared production helper. Other Gekko
+  clients retain their old default unless they explicitly opt in.
+- Test all four buttons, combinations, release, reconnect, custom mappings,
+  triggers and camera simultaneously through real SDL and production code.
+- Provide a separately documented, GUID-scoped R2.2 no-rebuild workaround.
+  It must not be combined with R2.3's default face layout.
+- No camera lifecycle/policy, clock, save, renderer or performance changes.
+
+
 ## 0.2.2-r2.2 - 2026-12-16
 
 - Seed the normal GameCube CPU timebase from host local calendar time at boot.

@@ -104,7 +104,7 @@ def install(package:Path,ports:Path,gamelist=None):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--ports',type=Path,required=True)
-    p.add_argument('--package',type=Path,default=Path(__file__).resolve().parents[1]/'dist/ww-portmaster-r2.2.zip')
+    p.add_argument('--package',type=Path,default=Path(__file__).resolve().parents[1]/'dist/ww-portmaster-r2.3.zip')
     p.add_argument('--gamelist',type=Path)
     a=p.parse_args()
     try:

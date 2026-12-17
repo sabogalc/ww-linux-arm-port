@@ -1,4 +1,4 @@
-# Camera and controller support
+# Controller support
 
 The original GameCube C-stick drives the game's camera. SDL maps the handheld's
 right stick to that C-stick. R2 does not change WW's camera/gameplay rules.
@@ -82,3 +82,27 @@ only after reading back the active mapping and SDL axis bindings. Failure prints
 and `righty` must be bound in the final `Controller 1:` line. Test horizontal/vertical movement, direction, triggers and the stick-click
 button in normal gameplay. A valid mapping alone cannot establish that the physical
 stick moves; a stationary/disabled raw axis needs firmware/device diagnosis.
+
+## Face buttons (R2.3)
+
+`WW_FACE_BUTTONS=labels` is now the default, including with older options.conf
+files lacking this setting. It maps SDL logical A/B/X/Y to GameCube A/B/X/Y. The
+R2.2 frontend instead used SDL A -> GC A, SDL B -> GC X, SDL X -> GC B, SDL Y -> GC Y.
+That is a GameCube-position choice, not an incorrect raw button detection.
+
+`WW_FACE_BUTTONS=gamecube` restores that old layout. Only B and X change; A, Y,
+sticks, triggers, shoulders, D-pad and Start do not. The camera's
+`WW_CONTROLLER_PROFILE=system` opt-out does not select the old face layout: these
+are independent settings. Keyboard and scripted inputs already name GC actions
+and remain unchanged. This setting cannot infer plastic button labels if a
+firmware's SDL mapping names the physical buttons differently.
+
+The supplied R2.2 RG DS log has `a:b1,b:b0,x:b2,y:b3`. Combined with the runtime,
+the raw-to-game path was b1 -> A, b0 -> X, b2 -> B, b3 -> Y. After the R2.3 default
+it is b1 -> A, b0 -> B, b2 -> X, b3 -> Y. No raw numbers or device name are embedded
+in the source correction.
+
+**Remove the R2.2 B/X-compensating override before using R2.3 labels mode.** That
+standalone workaround intentionally changes SDL's b/x assignments to cancel the
+old code. Keeping both changes would swap the actions twice. Do not delete other
+controllers' mappings or camera-only overrides. See R2_3_FACE_BUTTONS.md.

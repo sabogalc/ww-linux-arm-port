@@ -32,8 +32,8 @@ def create_source_archive(root:Path,output:Path)->Path:
     (root/'SOURCE-MANIFEST.sha256').write_text(manifest)
     temporary=output.with_suffix('.tmp')
     with zipfile.ZipFile(temporary,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
-        for p in source_files(root):z.write(p,'ww-portmaster-r2.2/'+p.relative_to(root).as_posix())
+        for p in source_files(root):z.write(p,'ww-portmaster-r2.3/'+p.relative_to(root).as_posix())
     temporary.replace(output);return output
 if __name__=='__main__':
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('output',type=Path,nargs='?',default=Path('dist/ww-portmaster-r2.2-source.zip'))
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('output',type=Path,nargs='?',default=Path('dist/ww-portmaster-r2.3-source.zip'))
     args=ap.parse_args();print(create_source_archive(Path(__file__).resolve().parents[1],args.output))

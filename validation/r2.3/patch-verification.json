@@ -1,0 +1,41 @@
+{
+  "gekko": {
+    "original_archive_sha256": "d79a0abbbe9065557979d0ff0fb605cfc0c4c296792da54ad6652ebf6918d687",
+    "patch": "gekko-r2.3.patch",
+    "changed_files": [
+      "backend/loader.cpp",
+      "frontend/include/gcrt/frontend.hpp",
+      "frontend/include/gcrt/pad_layout.hpp",
+      "frontend/src/frontend.cpp",
+      "recompiler/module_archive.hpp",
+      "recompiler/module_entries.cpp",
+      "recompiler/module_entries.hpp",
+      "runtime/include/gcrt/host_clock.hpp",
+      "runtime/include/gcrt/recomp.h",
+      "runtime/src/cpu.cpp",
+      "runtime/src/exi.cpp"
+    ],
+    "applied_tree_matches": true,
+    "license_unchanged": true
+  },
+  "starlet": {
+    "original_archive_sha256": "457c637e4f823bb234a5d84d41b18782eefb29cbe93296f50c66600b9aa39a11",
+    "patch": "starlet-r2.1.patch",
+    "changed_files": [
+      "include/starlet/host/controllers.hpp",
+      "src/disc/CMakeLists.txt",
+      "src/host/controllers.cpp"
+    ],
+    "applied_tree_matches": true,
+    "license_unchanged": true
+  },
+  "unchanged_from_r2_2": [
+    "vendor/starlet",
+    "vendor/gekko/runtime",
+    "src/controller_mapping.cpp",
+    "src/controller_sdl.cpp",
+    "docker/Dockerfile",
+    "packaging/ww-portmaster/gameinfo.xml",
+    "LICENSE"
+  ]
+}

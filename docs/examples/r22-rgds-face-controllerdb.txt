@@ -1,0 +1,4 @@
+# R2.2 ONLY: compensate its positional B/X swap for the controller in log2.2.txt.
+# Keeps A/Y, both sticks, shoulders, triggers, Start, and D-pad unchanged.
+# Remove this override before using R2.3's default WW_FACE_BUTTONS=labels.
+19009b4d4b4800000111000000010000,retrogame_joypad,a:b1,b:b2,back:b8,dpdown:b14,dpleft:b15,dpright:b16,dpup:b13,leftshoulder:b4,leftstick:b11,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b12,righttrigger:b7,start:b9,x:b0,y:b3,platform:Linux,rightx:a2,righty:a3,crc:4d9b,

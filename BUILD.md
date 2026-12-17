@@ -1,4 +1,4 @@
-# Building and installing revision 2.2
+# Building and installing revision 2.3
 
 ## Podman on x86 Linux
 
@@ -7,16 +7,16 @@ successful workflow, using a local image name and refusing an unintended image p
 when running it:
 
 ```sh
-unzip ww-portmaster-r2.2-source.zip
-cd ww-portmaster-r2.2
+unzip ww-portmaster-r2.3-source.zip
+cd ww-portmaster-r2.3
 podman build --platform linux/arm64 \
-  -t localhost/ww-portmaster:r2.2 -f docker/Dockerfile .
+  -t localhost/ww-portmaster:r2.3 -f docker/Dockerfile .
 podman run --rm --pull=never --platform linux/arm64 \
-  -e JOBS=2 -v "$PWD:/src" localhost/ww-portmaster:r2.2
+  -e JOBS=2 -v "$PWD:/src" localhost/ww-portmaster:r2.3
 ```
 
 `--no-cache` is not required for this change; the Dockerfile is unchanged. The mounted `build/arm64` directory retains compiled object files.
-Start with this clean R2.2 source tree rather than copying an old CMake build directory.
+Start with this clean R2.3 source tree rather than copying an old CMake build directory.
 An existing CMake cache contains absolute paths and may refer to R1.
 
 The Dockerfile keeps the user's working Bullseye archive and security archive
@@ -31,7 +31,7 @@ QEMU user-static/binfmt setup; test an ARM64 shell first:
 
 ```sh
 podman run --rm --pull=never --platform linux/arm64 \
-  localhost/ww-portmaster:r2.2 uname -m
+  localhost/ww-portmaster:r2.3 uname -m
 ```
 
 An exec-format error points to emulation/platform setup, not game source. A package
@@ -57,8 +57,8 @@ and saves outside it even though the packaging tools exclude them.
 
 After a successful build:
 
-- `dist/ww-portmaster-r2.2.zip`: installable local-testing package.
-- `dist/ww-portmaster-r2.2-source.zip`: matching project/vendor source, no game content.
+- `dist/ww-portmaster-r2.3.zip`: installable local-testing package.
+- `dist/ww-portmaster-r2.3-source.zip`: matching project/vendor source, no game content.
 - `build/arm64/ww-port`, `ww-disc-check`: unstripped runtime/checker.
 - `build/arm64/gekko/gcbe`, `gc-headless-gcbe`: developer translation/headless tools.
 - `BUILD-MANIFEST.json` in the install package: source ID, dependencies, binary audit,
@@ -145,7 +145,7 @@ podman run --rm --pull=never --platform linux/arm64 \
 ```
 
 The bind-mounted source determines the application revision; this writes
-`dist/ww-portmaster-r2.2.zip`. Do not reuse an old CMake build directory at a new path.
+`dist/ww-portmaster-r2.3.zip`. Do not reuse an old CMake build directory at a new path.
 
 The new CRC/controller-lifecycle regression fixture needs SDL 2.24+ on the host for
 named virtual controllers. It skips on Bullseye SDL 2.0.14; the production input fix
@@ -166,3 +166,10 @@ is only packaging metadata and can be replaced without a build. See
 [docs/R2_2_CLOCK_AND_COVER.md](docs/R2_2_CLOCK_AND_COVER.md). This revision preserves
 user cover files during installation. Check the device's local date/time before
 starting and save again in-game to refresh a previously written January 2000 date.
+
+## R2.3 face-button upgrade
+
+Remove only the B/X-compensating R2.2 controllerdb entry, if installed, before
+using the new default layout. A pre-existing camera-only mapping is not the same
+workaround. Older options.conf files default to WW_FACE_BUTTONS=labels without
+being overwritten. Read docs/R2_3_FACE_BUTTONS.md for the exact before/after map.

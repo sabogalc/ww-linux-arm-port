@@ -51,23 +51,23 @@ def package(build: Path, output: Path) -> Path:
         for name in ("TESTING.md", "THIRD_PARTY.md", "BUILD.md", "CHANGELOG.md"):
             shutil.copy2(root / name, port / name)
         shutil.copytree(root / "docs", port / "docs")
-        (port / "VERSION").write_text(f"The Legend of Zelda: The Wind Waker - Linux ARM 0.2.2-r2.2 / {build_id}\n")
+        (port / "VERSION").write_text(f"The Legend of Zelda: The Wind Waker - Linux ARM 0.2.3-r2.3 / {build_id}\n")
         try:
             packages = subprocess.run(["dpkg-query", "-W", "-f=${Package}\t${Version}\t${Architecture}\n",
                                        "libc6", "g++", "libsdl2-dev", "libgles2-mesa-dev", "libzstd-dev"],
                                       check=True, capture_output=True, text=True).stdout
         except (OSError, subprocess.SubprocessError) as exc:
             raise ValueError(f"Could not record builder dependency versions: {exc}") from exc
-        manifest = {"revision": "0.2.2-r2.2", "launcher_revision": "r2.2", "build_id": build_id,
+        manifest = {"revision": "0.2.3-r2.3", "launcher_revision": "r2.3", "build_id": build_id,
                     "dependencies": json.loads((root / "dependencies.json").read_text()),
                     "elf_audits": audits, "builder_packages": packages,
-                    "this_build_hardware_tested": False, "prior_r1_hardware_report": "RG DS / BananaOS; user reported working camera after r1.1", "prior_r2_hardware_report": "RG DS / BananaOS; fresh R2 camera mapping activation failed; user confirmed r2.1 camera fix on RG DS / BananaOS", "minimum_gles": "3.1", "license": "GPL-3.0-only (project); retained component licenses in licenses/", "project_source_archive": "ww-portmaster-r2.2-source.zip", "files": {}}
+                    "this_build_hardware_tested": False, "prior_r1_hardware_report": "RG DS / BananaOS; user reported working camera after r1.1", "prior_r2_hardware_report": "RG DS / BananaOS; fresh R2 camera mapping activation failed; user confirmed r2.1 camera fix on RG DS / BananaOS", "minimum_gles": "3.1", "license": "GPL-3.0-only (project); retained component licenses in licenses/", "project_source_archive": "ww-portmaster-r2.3-source.zip", "files": {}}
         for p in sorted(port.rglob("*")):
             if p.is_file():
                 manifest["files"][p.relative_to(port).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
         (port / "BUILD-MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n")
         minimum = max((a["minimum_glibc"] for a in audits), key=version_tuple)
-        metadata = {"version": 4, "name": "ww-portmaster-r2.2.zip",
+        metadata = {"version": 4, "name": "ww-portmaster-r2.3.zip",
                     "items": ["The Legend of Zelda - The Wind Waker.sh", "ww-portmaster"], "items_opt": [],
                     "attr": {"title": "The Legend of Zelda: The Wind Waker", "porter": ["WW prototype contributors"],
                              "desc": "Unofficial Linux ARM Gekko/Starlet port with device-independent controller support. Requires AArch64 Linux and GLES 3.1. This build needs device testing.",
@@ -76,14 +76,14 @@ def package(build: Path, output: Path) -> Path:
                              "store": [], "availability": "paid", "reqs": [], "arch": ["aarch64"],
                              "min_glibc": minimum}}
         (port / "port.json").write_text(json.dumps(metadata, indent=2) + "\n")
-        archive = output / "ww-portmaster-r2.2.zip"
+        archive = output / "ww-portmaster-r2.3.zip"
         temporary_archive = stage / "output.zip"
         with zipfile.ZipFile(temporary_archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
             for p in sorted(stage.rglob("*")):
                 if p.is_file() and p != temporary_archive:
                     z.write(p, p.relative_to(stage).as_posix())
         temporary_archive.replace(archive)
-    create_source_archive(root, output / "ww-portmaster-r2.2-source.zip")
+    create_source_archive(root, output / "ww-portmaster-r2.3-source.zip")
     return archive
 
 if __name__ == "__main__":

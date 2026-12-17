@@ -41,3 +41,7 @@ root. Restart/rescan the library after adding it. A custom image/thumbnail in th
 ports-root gamelist.xml takes precedence in BananaOS; correct only this game's
 entry if it is stale. No artwork is bundled. Installing with tools/install.py
 preserves an existing user cover and custom image/thumbnail choices.
+
+Face buttons now default to SDL A/B/X/Y -> GameCube A/B/X/Y. Set
+WW_FACE_BUTTONS=gamecube for the old B/X swap. Remove the R2.2 B/X compensating
+controllerdb override when using the new default; leave camera-only entries alone.

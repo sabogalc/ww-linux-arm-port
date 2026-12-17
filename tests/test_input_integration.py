@@ -64,7 +64,7 @@ class ProductionInputTests(unittest.TestCase):
         # that the new regression fails before applying the fix.
         controllers = Path(os.environ.get('WW_TEST_CONTROLLER_SOURCE', str(ROOT/'vendor/starlet/src/host/controllers.cpp')))
         command = ['g++','-std=c++17','-shared','-fPIC','-Wall','-Wextra','-Werror','-pthread',
-                   '-I'+str(ROOT/'src'),'-I'+str(ROOT/'vendor/starlet/include'),
+                   '-I'+str(ROOT/'src'),'-I'+os.environ.get('WW_TEST_LAYOUT_INCLUDE',str(ROOT/'vendor/gekko/frontend/include')),'-I'+str(ROOT/'vendor/starlet/include'),
                    str(ROOT/'tests/input_integration_bridge.cpp'),str(ROOT/'src/controller_mapping.cpp'),
                    str(ROOT/'src/controller_sdl.cpp'),str(controllers),str(ROOT/'vendor/starlet/src/host/pad.cpp'),
                    '-o',str(output)] + flags
@@ -83,10 +83,10 @@ class ProductionInputTests(unittest.TestCase):
 
     def setUp(self):
         self.keys = ('SDL_GAMECONTROLLERCONFIG','SDL_GAMECONTROLLERCONFIG_FILE','SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS',
-                     'SDL_VIDEODRIVER','WW_CONTROLLER_PROFILE','WW_RIGHTX','WW_RIGHTY','WW_CONTROLLER_GUID')
+                     'SDL_VIDEODRIVER','WW_CONTROLLER_PROFILE','WW_RIGHTX','WW_RIGHTY','WW_CONTROLLER_GUID','WW_FACE_BUTTONS')
         self.saved = {key:os.environ.get(key) for key in self.keys}
         os.environ.update(SDL_GAMECONTROLLERCONFIG='',SDL_GAMECONTROLLERCONFIG_FILE='',SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS='1',
-                          SDL_VIDEODRIVER='dummy',WW_CONTROLLER_PROFILE='auto',WW_RIGHTX='auto',WW_RIGHTY='auto',WW_CONTROLLER_GUID='')
+                          SDL_VIDEODRIVER='dummy',WW_CONTROLLER_PROFILE='auto',WW_RIGHTX='auto',WW_RIGHTY='auto',WW_CONTROLLER_GUID='',WW_FACE_BUTTONS='labels')
         self.s.SDL_Quit(); self.bridge.ww_test_clear_log()
         self.handle = None; self.joy = None; self.gc = None
 
@@ -104,7 +104,7 @@ class ProductionInputTests(unittest.TestCase):
         desc.vendor_id=0x484b;desc.product_id=0x1101;desc.name=b'retrogame_joypad'
         return desc
 
-    def setup_device(self,axes=4,extra='',specific=False,prepare=True,profile='auto',x='auto',y='auto'):
+    def setup_device(self,axes=4,extra='',specific=False,prepare=True,profile='auto',x='auto',y='auto',fields=FIELDS):
         # Discover the named device's GUID, then start fresh and seed the generic
         # firmware map BEFORE attachment can generate SDL's default virtual map.
         self.desc=self.descriptor(axes)
@@ -115,7 +115,7 @@ class ProductionInputTests(unittest.TestCase):
         raw=buf.value.decode(); self.assertNotEqual(raw[4:8],'0000')
         self.raw=raw;self.s.SDL_Quit()
         generic=raw[:4]+'0000'+raw[8:]
-        self.original=(raw if specific else generic)+FIELDS+extra
+        self.original=(raw if specific else generic)+fields+extra
         os.environ.update(SDL_GAMECONTROLLERCONFIG=self.original,WW_CONTROLLER_PROFILE=profile,WW_RIGHTX=x,WW_RIGHTY=y)
         if prepare: self.assertEqual(self.bridge.ww_test_prepare(),0)
         else: self.assertEqual(self.s.SDL_Init(0x2000),0)
@@ -133,7 +133,7 @@ class ProductionInputTests(unittest.TestCase):
         return self.sample()
 
     def sample(self):
-        values=(C.c_int*9)(); self.assertEqual(self.bridge.ww_test_sample(self.handle,values),0)
+        values=(C.c_int*14)(); self.assertEqual(self.bridge.ww_test_sample(self.handle,values),0)
         return tuple(values)
 
     def log(self): return self.bridge.ww_test_log().decode()
@@ -216,5 +216,85 @@ class ProductionInputTests(unittest.TestCase):
         self.sample();self.joy=self.s.SDL_JoystickOpen(self.index)
         self.s.SDL_JoystickSetVirtualAxis(self.joy,2,-25000);self.s.SDL_JoystickSetVirtualAxis(self.joy,3,24000)
         self.assertEqual(self.sample()[2:4],(-25000,24000));self.assertEqual(self.sample()[5],1)
+
+
+    def press_raw(self, button):
+        for i in range(17):
+            self.assertEqual(self.s.SDL_JoystickSetVirtualButton(self.joy,i,1 if i == button else 0),0)
+        return self.sample()
+
+    def test_face_labels_all_four_and_release(self):
+        self.setup_device();self.create_and_move()
+        # Exact firmware/log mapping: a:b1,b:b0,x:b2,y:b3.
+        for raw,game_bit in ((1,0x100),(0,0x200),(2,0x400),(3,0x800)):
+            with self.subTest(raw=raw):
+                self.assertEqual(self.press_raw(raw)[9],game_bit)
+                self.assertEqual(self.press_raw(-1)[9],0)
+
+    def test_face_labels_works_with_system_camera_policy(self):
+        self.setup_device(profile='system');self.create_and_move()
+        self.assertEqual(self.press_raw(0)[9],0x200)
+        self.assertEqual(self.press_raw(2)[9],0x400)
+
+    def test_face_default_without_new_option(self):
+        self.setup_device();os.environ.pop('WW_FACE_BUTTONS');self.create_and_move()
+        self.assertEqual(self.press_raw(0)[9],0x200)
+        self.assertEqual(self.press_raw(2)[9],0x400)
+
+    def test_face_empty_option_uses_labels(self):
+        self.setup_device();os.environ['WW_FACE_BUTTONS']='';self.create_and_move()
+        self.assertEqual(self.press_raw(0)[9],0x200)
+
+    def test_legacy_layout_reproduces_r22_b_x_swap(self):
+        self.setup_device();os.environ['WW_FACE_BUTTONS']='gamecube';self.create_and_move()
+        for raw,game_bit in ((1,0x100),(0,0x400),(2,0x200),(3,0x800)):
+            self.assertEqual(self.press_raw(raw)[9],game_bit)
+
+    def test_r22_no_rebuild_mapping_compensates_legacy_layout(self):
+        # Full mapping loaded BEFORE open, with the two raw bindings exchanged.
+        example = next(line for line in (ROOT/'docs/examples/r22-rgds-face-controllerdb.txt').read_text().splitlines() if line and not line.startswith('#'))
+        self.setup_device(specific=True,fields=example[example.index(','):])
+        os.environ['WW_FACE_BUTTONS']='gamecube';self.create_and_move()
+        for raw,game_bit in ((1,0x100),(0,0x200),(2,0x400),(3,0x800)):
+            v=self.press_raw(raw);self.assertEqual(v[9],game_bit)
+            self.assertEqual(v[7:9],(79,70))
+
+    def test_face_buttons_do_not_modify_camera_or_movement(self):
+        self.setup_device();baseline=self.create_and_move()
+        for raw in (0,1,2,3):
+            v=self.press_raw(raw)
+            self.assertEqual(v[:4],baseline[:4]);self.assertEqual(v[7:9],baseline[7:9])
+            self.assertEqual(v[12:14],baseline[12:14])
+
+    def test_face_buttons_chords_and_no_other_buttons(self):
+        self.setup_device();self.create_and_move();self.press_raw(-1)
+        for raw in range(4):self.s.SDL_JoystickSetVirtualButton(self.joy,raw,1)
+        self.assertEqual(self.sample()[9],0xF00)
+
+    def test_shoulders_triggers_start_and_dpad_unchanged(self):
+        self.setup_device();self.create_and_move()
+        for raw,gc in ((4,0x40),(5,0x10),(6,0x40),(7,0x20),(9,0x1000),(13,8),(14,4),(15,1),(16,2)):
+            with self.subTest(raw=raw):
+                v=self.press_raw(raw);self.assertEqual(v[9],gc)
+                if raw in (4,6):self.assertEqual(v[10],255)
+                if raw == 7:self.assertEqual(v[11],255)
+
+    def test_faces_preserve_custom_sdl_raw_assignments(self):
+        self.setup_device(specific=True,fields=FIELDS.replace('a:b1','a:b3').replace('b:b0','b:b2').replace('x:b2','x:b1').replace('y:b3','y:b0'));self.create_and_move()
+        for raw,gc in ((3,0x100),(2,0x200),(1,0x400),(0,0x800)):
+            self.assertEqual(self.press_raw(raw)[9],gc)
+
+    def test_face_b_x_after_reconnect(self):
+        self.setup_device();self.create_and_move()
+        self.s.SDL_JoystickClose(self.joy);self.joy=None
+        self.assertEqual(self.s.SDL_JoystickDetachVirtual(self.index),0);self.sample()
+        self.index=self.s.SDL_JoystickAttachVirtualEx(C.byref(self.desc));self.sample()
+        self.joy=self.s.SDL_JoystickOpen(self.index)
+        self.assertEqual(self.press_raw(0)[9],0x200);self.assertEqual(self.press_raw(2)[9],0x400)
+
+    def test_invalid_face_option_is_not_silently_accepted(self):
+        self.setup_device();self.create_and_move();os.environ['WW_FACE_BUTTONS']='guess-device'
+        values=(C.c_int*14)();self.assertEqual(self.bridge.ww_test_sample(self.handle,values),-1)
+        self.assertIn('WW_FACE_BUTTONS must be labels or gamecube',self.log())
 
 if __name__ == '__main__': unittest.main()

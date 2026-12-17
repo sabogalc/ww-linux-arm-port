@@ -23,10 +23,10 @@ class SourceArchiveTests(unittest.TestCase):
             out=Path(tmp)/'source.zip';create_source_archive(root,out)
             with zipfile.ZipFile(out) as z:
                 names=z.namelist()
-                self.assertIn('ww-portmaster-r2.2/src/app.cpp',names)
-                self.assertIn('ww-portmaster-r2.2/dependency-sources/zstd/example.dsc',names)
+                self.assertIn('ww-portmaster-r2.3/src/app.cpp',names)
+                self.assertIn('ww-portmaster-r2.3/dependency-sources/zstd/example.dsc',names)
                 self.assertFalse(any('private' in name or 'saves/' in name or 'build/' in name or 'cache/' in name for name in names))
-                manifest=z.read('ww-portmaster-r2.2/SOURCE-MANIFEST.sha256').decode()
+                manifest=z.read('ww-portmaster-r2.3/SOURCE-MANIFEST.sha256').decode()
                 self.assertIn(hashlib.sha256(b'source').hexdigest()+'  src/app.cpp',manifest)
                 self.assertNotIn('SOURCE-MANIFEST.sha256',manifest)
                 self.assertIsNone(z.testzip())
@@ -62,7 +62,7 @@ class PackageTests(unittest.TestCase):
                 self.assertIn('ww-portmaster/licenses/COPYRIGHT.compiler-runtime.txt',names)
                 self.assertIn('ww-portmaster/docs/CONTROLS.md',names)
                 self.assertNotIn('ww-portmaster/saves/',names)
-            self.assertTrue((d/'dist/ww-portmaster-r2.2-source.zip').is_file())
+            self.assertTrue((d/'dist/ww-portmaster-r2.3-source.zip').is_file())
     def test_missing_build_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(ValueError):packager.package(Path(tmp),Path(tmp)/'out')

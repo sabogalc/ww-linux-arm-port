@@ -33,6 +33,8 @@ struct GameInfo {
     unsigned queued_tasks = 0;
     // WW r2, 2026-12-15: optional port controller policy; empty result keeps SDL.
     std::string (*controller_mapping)(const char*, int) = nullptr;
+    // WW r2.3: opt in to SDL A/B/X/Y -> GC A/B/X/Y. Default preserves other ports.
+    bool face_buttons_by_name = false;
 };
 
 // Command line:

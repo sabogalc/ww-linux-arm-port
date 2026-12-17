@@ -1,0 +1,154 @@
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -4,6 +4,7 @@
+ #include "disc_validation.hpp"
+ #include "probe.hpp"
+ #include "controller_mapping.hpp"
++#include "face_buttons.hpp"
+ #include "ww_build.hpp"
+ #include <cstdio>
+ #include <cstdlib>
+@@ -27,7 +28,7 @@
+     if (argc == 2 && std::strcmp(argv[1], "--version") == 0) { version(); return 0; }
+     if (argc >= 2 && std::strcmp(argv[1], "--diagnose") == 0) {
+         version();
+-        try { ww::prepare_controller_mappings(); return ww_probe(argc == 3 && std::strcmp(argv[2], "--windowed") == 0); }
++        try { std::puts(ww::face_button_description(ww::face_buttons_by_name())); ww::prepare_controller_mappings(); return ww_probe(argc == 3 && std::strcmp(argv[2], "--windowed") == 0); }
+         catch (const std::exception& e) { std::fprintf(stderr, "Input initialization failed: %s\n", e.what()); return 1; }
+     }
+     if (argc < 4) {
+@@ -51,6 +52,8 @@
+         gcrt::GameInfo game{"The Legend of Zelda: The Wind Waker", 480, {},
+                             symbols.empty() ? nullptr : symbols.c_str(), config.empty() ? nullptr : config.c_str()};
+         game.controller_mapping = ww::configure_controller;
++        game.face_buttons_by_name = ww::face_buttons_by_name();
++        std::puts(ww::face_button_description(game.face_buttons_by_name));
+         std::vector<char*> args(argv, argv + argc);
+         args[3] = const_cast<char*>(cache.c_str()); args.push_back(nullptr);
+         ww::prepare_controller_mappings();
+--- /dev/null
++++ b/src/face_buttons.hpp
+@@ -0,0 +1,20 @@
++// SPDX-License-Identifier: GPL-3.0-only
++// WW r2.3, 2026-12-16. Gameplay policy, independent of firmware/raw mappings.
++#pragma once
++#include <cstdlib>
++#include <stdexcept>
++#include <string_view>
++namespace ww {
++inline bool face_buttons_by_name() {
++    const char* value = std::getenv("WW_FACE_BUTTONS");
++    const std::string_view mode = value ? value : "";
++    if (mode.empty() || mode == "labels") return true;
++    if (mode == "gamecube") return false;
++    throw std::invalid_argument("WW_FACE_BUTTONS must be labels or gamecube");
++}
++inline const char* face_button_description(bool by_name) {
++    return by_name
++        ? "WW input: face buttons labels; SDL A->GC A, B->GC B, X->GC X, Y->GC Y"
++        : "WW input: face buttons gamecube (legacy); SDL A->GC A, B->GC X, X->GC B, Y->GC Y";
++}
++} // namespace ww
+--- a/vendor/gekko/frontend/include/gcrt/frontend.hpp
++++ b/vendor/gekko/frontend/include/gcrt/frontend.hpp
+@@ -33,6 +33,8 @@
+     unsigned queued_tasks = 0;
+     // WW r2, 2026-12-15: optional port controller policy; empty result keeps SDL.
+     std::string (*controller_mapping)(const char*, int) = nullptr;
++    // WW r2.3: opt in to SDL A/B/X/Y -> GC A/B/X/Y. Default preserves other ports.
++    bool face_buttons_by_name = false;
+ };
+ 
+ // Command line:
+--- /dev/null
++++ b/vendor/gekko/frontend/include/gcrt/pad_layout.hpp
+@@ -0,0 +1,32 @@
++// SPDX-License-Identifier: GPL-3.0-only
++// WW r2.3 (2026-12-16): extracted from Gekko's frontend Pads::mapping.
++// Keep a single production definition shared by the frontend and input tests.
++#pragma once
++#include "starlet/host/pad.hpp"
++namespace gcrt {
++// false retains Gekko's GameCube-position layout for other applications.
++// true follows SDL logical A/B/X/Y names; it does not guess printed labels.
++inline starlet::host::GameCubeMapping frontend_pad_mapping(bool face_buttons_by_name = false) {
++    using starlet::host::bit;
++    using starlet::host::Input;
++    starlet::host::GameCubeMapping m;
++    m.a = bit(Input::south);
++    m.b = bit(face_buttons_by_name ? Input::east : Input::west);
++    m.x = bit(face_buttons_by_name ? Input::west : Input::east);
++    m.y = bit(Input::north);
++    m.start = bit(Input::start);
++    m.z = bit(Input::right_shoulder);
++    m.up = bit(Input::dpad_up);
++    m.down = bit(Input::dpad_down);
++    m.left = bit(Input::dpad_left);
++    m.right = bit(Input::dpad_right);
++    m.l = bit(Input::left_shoulder) | bit(Input::left_trigger);
++    m.r = bit(Input::right_trigger);
++    m.trigger_threshold = 24000;
++    m.trigger_left = {true, true};
++    m.trigger_right = {true, false};
++    m.main_stick = {starlet::host::StickResponse::Shape::axial, 3932, false, 32768.f, false, 100};
++    m.c_stick = m.main_stick;
++    return m;
++}
++} // namespace gcrt
+--- a/vendor/gekko/frontend/src/frontend.cpp
++++ b/vendor/gekko/frontend/src/frontend.cpp
+@@ -1,3 +1,4 @@
++#include "gcrt/pad_layout.hpp" // WW r2.3, 2026-12-16
+ #include "gcrt/frontend.hpp"
+ 
+ #include "gcrt/devices.hpp"
+@@ -415,31 +416,8 @@
+     bool navigating = false;
+     std::uint64_t start = now_ns();
+ 
+-    // GameCube places on the handheld: A south, B west, X east, Y north; L the left shoulder or
+-    // trigger, R the right trigger, Z the right shoulder; axial stick dead zone of 12%.
+-    static starlet::host::GameCubeMapping mapping() {
+-        using starlet::host::bit;
+-        using starlet::host::Input;
+-        starlet::host::GameCubeMapping m;
+-        m.a = bit(Input::south);
+-        m.b = bit(Input::west);
+-        m.x = bit(Input::east);
+-        m.y = bit(Input::north);
+-        m.start = bit(Input::start);
+-        m.z = bit(Input::right_shoulder);
+-        m.up = bit(Input::dpad_up);
+-        m.down = bit(Input::dpad_down);
+-        m.left = bit(Input::dpad_left);
+-        m.right = bit(Input::dpad_right);
+-        m.l = bit(Input::left_shoulder) | bit(Input::left_trigger);
+-        m.r = bit(Input::right_trigger);
+-        m.trigger_threshold = 24000;
+-        m.trigger_left = {true, true};
+-        m.trigger_right = {true, false};
+-        m.main_stick = {starlet::host::StickResponse::Shape::axial, 3932, false, 32768.f, false, 100};
+-        m.c_stick = m.main_stick;
+-        return m;
+-    }
++    // WW r2.3: game-specific face-button policy; other controls retain Gekko defaults.
++    starlet::host::GameCubeMapping layout = frontend_pad_mapping();
+     std::unique_ptr<starlet::host::Controllers> controllers;
+     starlet::host::Controllers::Mapping mapping_policy; // WW r2, 2026-12-15
+     // SDL's controller state changes only when events are pumped (once per field, in the
+@@ -473,7 +451,6 @@
+         // The menu owns the controller and keyboard while it is open or draining held buttons.
+         if (overlay::captured()) return p;
+ #endif
+-        static const starlet::host::GameCubeMapping layout = mapping();
+         const auto pad = starlet::host::to_gamecube(controllers->state(0), layout);
+         std::uint16_t b = pad.buttons;
+         p.stick_x = static_cast<std::uint8_t>(128 + pad.stick_x);
+@@ -673,6 +650,7 @@
+     bool no_draw = false;      // --no-draw: decode GX without drawing (measurement)
+     unsigned draw_rate = game.draw_rate;
+     Pads pads;
++    pads.layout = frontend_pad_mapping(game.face_buttons_by_name); // WW r2.3
+     pads.mapping_policy = game.controller_mapping; // WW r2, 2026-12-15
+     for (int n = 4; n < argc; ++n) {
+         std::string a = argv[n];

@@ -4,6 +4,7 @@
 #include "disc_validation.hpp"
 #include "probe.hpp"
 #include "controller_mapping.hpp"
+#include "face_buttons.hpp"
 #include "ww_build.hpp"
 #include <cstdio>
 #include <cstdlib>
@@ -27,7 +28,7 @@ int main(int argc, char** argv) {
     if (argc == 2 && std::strcmp(argv[1], "--version") == 0) { version(); return 0; }
     if (argc >= 2 && std::strcmp(argv[1], "--diagnose") == 0) {
         version();
-        try { ww::prepare_controller_mappings(); return ww_probe(argc == 3 && std::strcmp(argv[2], "--windowed") == 0); }
+        try { std::puts(ww::face_button_description(ww::face_buttons_by_name())); ww::prepare_controller_mappings(); return ww_probe(argc == 3 && std::strcmp(argv[2], "--windowed") == 0); }
         catch (const std::exception& e) { std::fprintf(stderr, "Input initialization failed: %s\n", e.what()); return 1; }
     }
     if (argc < 4) {
@@ -51,6 +52,8 @@ int main(int argc, char** argv) {
         gcrt::GameInfo game{"The Legend of Zelda: The Wind Waker", 480, {},
                             symbols.empty() ? nullptr : symbols.c_str(), config.empty() ? nullptr : config.c_str()};
         game.controller_mapping = ww::configure_controller;
+        game.face_buttons_by_name = ww::face_buttons_by_name();
+        std::puts(ww::face_button_description(game.face_buttons_by_name));
         std::vector<char*> args(argv, argv + argc);
         args[3] = const_cast<char*>(cache.c_str()); args.push_back(nullptr);
         ww::prepare_controller_mappings();
