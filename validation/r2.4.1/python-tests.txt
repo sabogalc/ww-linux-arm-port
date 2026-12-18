@@ -1,0 +1,176 @@
+test_artwork_resolves_from_ports_not_metadata_subfolder (test_artwork.ArtworkTests.test_artwork_resolves_from_ports_not_metadata_subfolder) ... ok
+test_custom_global_artwork_preserved (test_artwork.ArtworkTests.test_custom_global_artwork_preserved) ... ok
+test_empty_existing_fields_filled_without_duplicates (test_artwork.ArtworkTests.test_empty_existing_fields_filled_without_duplicates) ... ok
+test_existing_cover_preserved_even_when_package_has_one (test_artwork.ArtworkTests.test_existing_cover_preserved_even_when_package_has_one) ... ok
+test_existing_user_cover_untouched (test_artwork.ArtworkTests.test_existing_user_cover_untouched) ... ok
+test_new_cover_installed_when_absent (test_artwork.ArtworkTests.test_new_cover_installed_when_absent) ... ok
+test_shipped_metadata_links_both_artwork_fields (test_artwork.ArtworkTests.test_shipped_metadata_links_both_artwork_fields) ... ok
+test_thumbnail_only_custom_selection_preserved (test_artwork.ArtworkTests.test_thumbnail_only_custom_selection_preserved) ... ok
+test_ambiguous_six_axes_untouched (test_controllers.SDLTests.test_ambiguous_six_axes_untouched) ... ok
+test_auto_repair_real_sdl (test_controllers.SDLTests.test_auto_repair_real_sdl) ... ok
+test_database_and_environment_priority (test_controllers.SDLTests.test_database_and_environment_priority) ... ok
+test_existing_swapped_axes_retained (test_controllers.SDLTests.test_existing_swapped_axes_retained) ... ok
+test_explicit_six_axis_mapping (test_controllers.SDLTests.test_explicit_six_axis_mapping) ... ok
+test_partial_mapping (test_controllers.SDLTests.test_partial_mapping) ... ok
+test_reconnect_same_policy (test_controllers.SDLTests.test_reconnect_same_policy) ... ok
+test_single_stick_untouched (test_controllers.SDLTests.test_single_stick_untouched) ... ok
+test_system_opt_out (test_controllers.SDLTests.test_system_opt_out) ... ok
+test_user_priority_would_ignore_api_without_import (test_controllers.SDLTests.test_user_priority_would_ignore_api_without_import) ... ok
+
+Production input integration compiled with test-only public ABI declarations (real SDL2 runtime)
+test_ambiguous_six_axes_untouched (test_input_integration.ProductionInputTests.test_ambiguous_six_axes_untouched) ... ok
+test_complete_mapping_before_open_workaround (test_input_integration.ProductionInputTests.test_complete_mapping_before_open_workaround) ... ok
+test_existing_mapping_preserved_without_reopen (test_input_integration.ProductionInputTests.test_existing_mapping_preserved_without_reopen) ... ok
+test_explicit_six_axis_override (test_input_integration.ProductionInputTests.test_explicit_six_axis_override) ... ok
+test_face_b_x_after_reconnect (test_input_integration.ProductionInputTests.test_face_b_x_after_reconnect) ... ok
+test_face_buttons_chords_and_no_other_buttons (test_input_integration.ProductionInputTests.test_face_buttons_chords_and_no_other_buttons) ... ok
+test_face_buttons_do_not_modify_camera_or_movement (test_input_integration.ProductionInputTests.test_face_buttons_do_not_modify_camera_or_movement) ... ok
+test_face_default_without_new_option (test_input_integration.ProductionInputTests.test_face_default_without_new_option) ... ok
+test_face_empty_option_uses_labels (test_input_integration.ProductionInputTests.test_face_empty_option_uses_labels) ... ok
+test_face_labels_all_four_and_release (test_input_integration.ProductionInputTests.test_face_labels_all_four_and_release) ... ok
+test_face_labels_works_with_system_camera_policy (test_input_integration.ProductionInputTests.test_face_labels_works_with_system_camera_policy) ... ok
+test_faces_preserve_custom_sdl_raw_assignments (test_input_integration.ProductionInputTests.test_faces_preserve_custom_sdl_raw_assignments) ... ok
+test_invalid_face_option_is_not_silently_accepted (test_input_integration.ProductionInputTests.test_invalid_face_option_is_not_silently_accepted) ... ok
+test_legacy_layout_reproduces_r22_b_x_swap (test_input_integration.ProductionInputTests.test_legacy_layout_reproduces_r22_b_x_swap) ... ok
+test_partial_mapping_preserves_x_inversion (test_input_integration.ProductionInputTests.test_partial_mapping_preserves_x_inversion) ... ok
+test_production_generic_crc_repair_and_gamecube_substick (test_input_integration.ProductionInputTests.test_production_generic_crc_repair_and_gamecube_substick) ... ok
+test_production_specific_record_update (test_input_integration.ProductionInputTests.test_production_specific_record_update) ... WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 6 raw axes; right-stick mapping incomplete; ambiguous layout left unchanged (set WW_RIGHTX/WW_RIGHTY or controllerdb.txt)
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; existing right-stick bindings retained
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; existing right-stick bindings retained
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 6 raw axes; proposed explicit camera mapping: rightx=a4, righty=a5~
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3
+WW input: 4 raw axes; existing right-stick bindings retained
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; system mapping retained; local repair disabled
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2~, righty=a3
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trok
+test_r22_no_rebuild_mapping_compensates_legacy_layout (test_input_integration.ProductionInputTests.test_r22_no_rebuild_mapping_compensates_legacy_layout) ... ok
+test_reconnect_and_repeated_samples (test_input_integration.ProductionInputTests.test_reconnect_and_repeated_samples) ... ok
+test_reproduces_r2_silent_add_without_reopen (test_input_integration.ProductionInputTests.test_reproduces_r2_silent_add_without_reopen) ... ok
+test_shoulders_triggers_start_and_dpad_unchanged (test_input_integration.ProductionInputTests.test_shoulders_triggers_start_and_dpad_unchanged) ... ok
+test_single_stick_untouched (test_input_integration.ProductionInputTests.test_single_stick_untouched) ... ok
+test_success_is_not_claimed_when_sdl_priority_blocks (test_input_integration.ProductionInputTests.test_success_is_not_claimed_when_sdl_priority_blocks) ... ok
+test_system_profile_retained (test_input_integration.ProductionInputTests.test_system_profile_retained) ... ok
+test_actual_shaders_and_menu_pixels (test_menu_gl.MenuGLTests.test_actual_shaders_and_menu_pixels) ... ok
+test_disabled_does_not_draw_or_capture (test_menu_gl.MenuGLTests.test_disabled_does_not_draw_or_capture) ... ok
+test_state_restored (test_menu_gl.MenuGLTests.test_state_restored) ... ok
+test_bom_crlf_and_wrong_header_rejected (test_packaging.LauncherSourceTests.test_bom_crlf_and_wrong_header_rejected) ... ok
+test_boot_output_rejected_even_when_syntax_valid (test_packaging.LauncherSourceTests.test_boot_output_rejected_even_when_syntax_valid) ... ok
+test_exact_source_header_and_syntax (test_packaging.LauncherSourceTests.test_exact_source_header_and_syntax) ... ok
+test_missing_build_fails (test_packaging.PackageTests.test_missing_build_fails) ... ok
+test_mock_build_outputs_package_and_source (test_packaging.PackageTests.test_mock_build_outputs_package_and_source) ... ok
+test_manifest_and_exclusion (test_packaging.SourceArchiveTests.test_manifest_and_exclusion) ... ok
+test_reject_file_symlink (test_packaging.SourceArchiveTests.test_reject_file_symlink) ... ok
+test_invalid_engine (test_revision_tools.ContainerTests.test_invalid_engine) ... ok
+test_podman_commands (test_revision_tools.ContainerTests.test_podman_commands) ... ok
+test_bad_xml_changes_nothing (test_revision_tools.InstallTests.test_bad_xml_changes_nothing) ... ok
+test_gamelist_alternate_location (test_revision_tools.InstallTests.test_gamelist_alternate_location) ... ok
+test_install_preserves_data_and_merges_title (test_revision_tools.InstallTests.test_install_preserves_data_and_merges_title) ... ok
+test_no_old_metadata_creates_entry (test_revision_tools.InstallTests.test_no_old_metadata_creates_entry) ... ok
+test_reinstall_no_duplicate_entry (test_revision_tools.InstallTests.test_reinstall_no_duplicate_entry) ... ok
+test_reject_game_content (test_revision_tools.InstallTests.test_reject_game_content) ... ok
+test_reject_save_content (test_revision_tools.InstallTests.test_reject_save_content) ... ok
+test_reject_traversal (test_revision_tools.InstallTests.test_reject_traversal) ... ok
+test_symlink_destination_rejected (test_revision_tools.InstallTests.test_symlink_destination_rejected) ... ok
+test_xml_entity_rejected (test_revision_tools.InstallTests.test_xml_entity_rejected) ... ok
+test_aarch64_header (test_tools.ELFTests.test_aarch64_header) ... ok
+test_versions_not_lexical (test_tools.ELFTests.test_versions_not_lexical) ... ok
+test_arm_builder_builds_all_new_ctest_targets (test_tools.LauncherTests.test_arm_builder_builds_all_new_ctest_targets) ... ok
+test_diagnose_without_disc (test_tools.LauncherTests.test_diagnose_without_disc) ... ok
+test_exit_status_not_swallowed (test_tools.LauncherTests.test_exit_status_not_swallowed) ... ok
+test_face_default_for_preserved_r22_options (test_tools.LauncherTests.test_face_default_for_preserved_r22_options) ... ok
+test_face_invalid_option_rejected_without_evaluation (test_tools.LauncherTests.test_face_invalid_option_rejected_without_evaluation) ... ok
+test_face_legacy_option_exported (test_tools.LauncherTests.test_face_legacy_option_exported) ... ok
+test_generic_full_mapping_override (test_tools.LauncherTests.test_generic_full_mapping_override) ... ok
+test_invalid_config_not_evaluated (test_tools.LauncherTests.test_invalid_config_not_evaluated) ... ok
+test_menu_disabled_does_not_restart_on_75 (test_tools.LauncherTests.test_menu_disabled_does_not_restart_on_75) ... ok
+test_menu_enabled_clean_restart (test_tools.LauncherTests.test_menu_enabled_clean_restart) ... ok
+test_menu_guide_select_export_and_quit (test_tools.LauncherTests.test_menu_guide_select_export_and_quit) ... ok
+test_menu_invalid_values_not_executed (test_tools.LauncherTests.test_menu_invalid_values_not_executed) ... ok
+test_migration_refuses_symlink_options (test_tools.LauncherTests.test_migration_refuses_symlink_options) ... ok
+test_missing_disc_fails (test_tools.LauncherTests.test_missing_disc_fails) ... ok
+test_missing_support_file_fails_before_game (test_tools.LauncherTests.test_missing_support_file_fails_before_game) ... ok
+test_multiple_discs_fail (test_tools.LauncherTests.test_multiple_discs_fail) ... ok
+test_non_elf_text_game_is_rejected_not_executed (test_tools.LauncherTests.test_non_elf_text_game_is_rejected_not_executed) ... ok
+test_old_disabled_menu_and_chord_migrated_once_with_backup (test_tools.LauncherTests.test_old_disabled_menu_and_chord_migrated_once_with_backup) ... ok
+test_preserved_options_default_menu_enabled (test_tools.LauncherTests.test_preserved_options_default_menu_enabled) ... ok
+test_profile_after_exit_rejected (test_tools.LauncherTests.test_profile_after_exit_rejected) ... ok
+test_profile_without_timer_rejected (test_tools.LauncherTests.test_profile_without_timer_rejected) ... ok
+test_rgds_old_options_helper_order_and_data_preservation (test_tools.LauncherTests.test_rgds_old_options_helper_order_and_data_preservation) ... ok
+test_source_phases_logged_before_helpers (test_tools.LauncherTests.test_source_phases_logged_before_helpers) ... ok
+test_spaces_and_uppercase_disc (test_tools.LauncherTests.test_spaces_and_uppercase_disc) ... ok
+test_timed_profile_arguments (test_tools.LauncherTests.test_timed_profile_arguments) ... ok
+test_truncated_binary_rejected (test_tools.LauncherTests.test_truncated_binary_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 92 tests in 5.472s
+
+OK
+igger layout; proposed missing camera axes: rightx=a2, righty=a3
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; existing right-stick bindings retained
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3
+WW input: 4 raw axes; existing right-stick bindings retained
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 2 raw axes; right-stick mapping incomplete; ambiguous layout left unchanged (set WW_RIGHTX/WW_RIGHTY or controllerdb.txt)
+WW input: 4 raw axes; four-axis digital-trigger layout; proposed missing camera axes: rightx=a2, righty=a3
+WW input: SDL runtime 2.32.4; controller reopen/verification r2.1
+WW input: imported 1 supplied mapping(s) at editable process-local priority
+WW input: 4 raw axes; system mapping retained; local repair disabled
+WW menu: enabled; hotkey select / F1; gameplay is NOT paused by this experimental menu
+WW menu: enabled; hotkey select / F1; gameplay is NOT paused by this experimental menu
+WW menu: disabled; hotkey select / F1; gameplay is NOT paused by this experimental menu
+WW menu: enabled; hotkey select / F1; gameplay is NOT paused by this experimental menu
+Menu GL smoke renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+Menu GL smoke version: OpenGL ES 3.2 Mesa 25.0.7-2

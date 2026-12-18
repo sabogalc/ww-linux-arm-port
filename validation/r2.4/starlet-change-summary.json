@@ -1,0 +1,106 @@
+{
+  "baseline": "96c9ace3cea56646011f64ddef3d9e9fcb9e0e5c",
+  "new": "9235dd0307e2fc8b15b2158cf40b4738e4c00417",
+  "release": "0.5.0",
+  "archive_sha256": "02801d651751df07f591cba4dd237bd78fac7cce68c5fd7de737283a436cbd73",
+  "changed_count": 19,
+  "added": [],
+  "deleted": [],
+  "changed_files": [
+    {
+      "path": "README.md",
+      "before": "5756d0a726c95f386cde269651a6b14db53a533e1a44d956ad6031583b7e223d",
+      "after": "b8c9b161337a12edb1c2581d712cfdcdc99ce5978676bdf828da3839ea8ebbd2"
+    },
+    {
+      "path": "docs/Discs-and-memory-cards.md",
+      "before": "5eb9716807aa84b4d0a6b91359d9a42e43853c7068b6baf51fac22a4e93e8f30",
+      "after": "693d1fd48cfa02f8e3e565882a3f1f19700643ef30444e2a7cc8042c24eb9337"
+    },
+    {
+      "path": "docs/GLES-renderer.md",
+      "before": "9287bda2d54ede9cd6aa5034ea11423c116b8304baaa049592471ff07b976942",
+      "after": "d5a137f06b5d1c680c13092507ef552b44266ef37a4ff511d821dabb1a401cd5"
+    },
+    {
+      "path": "include/starlet/gx/gles/direct.hpp",
+      "before": "05a3d4f8c97dcab9a086f0f301c6069c8e9e2e2d59652c2f707b7e2e3d2b5932",
+      "after": "54454c66c975fd0b11139035b146dd1fe75e0a45ca63aad02db77b488e29fa1e"
+    },
+    {
+      "path": "include/starlet/gx/gles/program_builder.hpp",
+      "before": "12065fb2d109b5bf1a82f4094eaa49ddc2cd4575e825883454884f239afb80eb",
+      "after": "9558795bd5b1f6ab6934d9ccd011207dad4144874fb7c609c5b07354ad73221f"
+    },
+    {
+      "path": "include/starlet/gx/gles/program_cache.hpp",
+      "before": "e81663c083b8afb3bc37e1a6837ded8c2162848f8c96968d71faa510ff18fd7d",
+      "after": "582103df11f6f07144d1576b6f028b2e261e10f62cb10164f62375e83938d2e5"
+    },
+    {
+      "path": "src/card/card.cpp",
+      "before": "4c0aed2fc9334fdb66c8ea67f06865a36a5d351c5478892eba1f1c6b4b8ecbb5",
+      "after": "8b77c88ea455e05086d311937b6a5133967140cdbc08b86aa67f40e0be9c8792"
+    },
+    {
+      "path": "src/gx/gles/direct.cpp",
+      "before": "8d2c4562cc549c3aecc44398f9cc4c000876fcd82c680818d1bdef865a04d094",
+      "after": "c568668615efbb661fb5a5c511cef0a212a3fd9402e5c915e3601c31e437cf09"
+    },
+    {
+      "path": "src/gx/gles/program_builder.cpp",
+      "before": "f08e48d65efeff879a4dc114ce91cbcd27477d7a8aa5761529dfba92620b6adb",
+      "after": "d7c3cb8a1aeff70fbb9fa2057db87d9d21479bdcff365a9cff627a0233dfdbae"
+    },
+    {
+      "path": "src/gx/gles/program_cache.cpp",
+      "before": "d60da12bff771888869c01bdcc86f56df4e3b3cce55e8cb9997a3240221c0d26",
+      "after": "e0abb9af4b6b4401dbc0b2f415a1c24cdec24014ef09a38c6259a20d1eb9f757"
+    },
+    {
+      "path": "src/gx/gles/renderer.cpp",
+      "before": "ae8471feaf5619f70800220d18c6a6764882bc21d555f7aebd6c5213b03f8844",
+      "after": "b9c51f7e357ca751999e736f93ff3f870060babaed4277a877fddb02b1b2929c"
+    },
+    {
+      "path": "src/gx/transform.cpp",
+      "before": "ebefa42f7246c78460e36962ae5bedd8e3b7d035509e7591d2c6331e6e7afd2a",
+      "after": "2ac4133228d3c2e4dfda079574617b1f9864affe095c64f83fcad6980755a212"
+    },
+    {
+      "path": "tests/card/card_tests.cpp",
+      "before": "bcf03d9999d49225023557151a097f556630ce8ef4d9ff5b1b0d314154e8e87e",
+      "after": "a172b6316351dd7ee9da722d99afd155d6725b41575c665e01f023548882878d"
+    },
+    {
+      "path": "tests/gx/draw_fixture.hpp",
+      "before": "e84950671609dcdb6c990f776562847195708c181b5622f7e83c41f32b638a52",
+      "after": "2432c52174ec379a86097c769748f699afd8794dc92d6540c54e75b469da3f22"
+    },
+    {
+      "path": "tests/gx/gles/program_cache_tests.cpp",
+      "before": "136dc3f2a3361ae9f6c56cc83fb6ba28fb606e2a6b41f93fd98373a701701a32",
+      "after": "0e28a800dfe017b967f517d1d50ba04f86c2e99591649d1b407a9739b0b18486"
+    },
+    {
+      "path": "tests/gx/gles/renderer_tests.cpp",
+      "before": "143672c29882a829f00498e4a79bf8be27922c1b715ffbbe2bc4fe70d928f409",
+      "after": "930528dd9d70c79aa3f10201bce3bd865174950e385232d4705fee74faa8bc97"
+    },
+    {
+      "path": "tests/gx/transform_tests.cpp",
+      "before": "7138230ffd3b299ca53d2cba090d161c8fdc28a5a6c93adb1d5d3699373ccbf0",
+      "after": "feaa8e8884c6c1d5403ef4bca6bf9201d1c407627c5de68afb14fc6d1d86d12f"
+    },
+    {
+      "path": "tools/replay/CMakeLists.txt",
+      "before": "33a1ae2ced2b768d0decfbaac1122d4b468f71569c9ff6b3a66c41d62eccfa68",
+      "after": "f72b9f27e7bce5f9b90e418685add86c9dec39f85902c542f013a183393e1f72"
+    },
+    {
+      "path": "tools/replay/shaders.cpp",
+      "before": "802936ac7903a8b61727e60b926c91508236b42dd13b8df2a1b60bd99228a143",
+      "after": "08bcc597fa85a116e7e5ad0ed7419b5f096ec140e56e8d0f923de1355f1c0245"
+    }
+  ]
+}

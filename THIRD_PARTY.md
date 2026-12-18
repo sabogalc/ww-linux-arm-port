@@ -1,6 +1,6 @@
 # Third-party components and source provenance
 
-Inventory for revision 2.1, 2026-12-16. This describes the included source and default
+Inventory for revision 2.4, 2026-12-17. This describes the included source and default
 build, not every optional feature in every upstream repository. The application is
 independent and not endorsed by Nintendo, PortMaster or the credited projects.
 
@@ -9,7 +9,7 @@ independent and not endorsed by Nintendo, PortMaster or the credited projects.
 | Component | Pin/source | Role and license |
 | --- | --- | --- |
 | Gekko | `9b487ec4915cb4ff54101834b9f447209d6c1dbc`, `vendor/gekko` | Translator, runtime and shared frontend. Upstream GPLv3; original LICENSE retained. |
-| Starlet | `96c9ace3cea56646011f64ddef3d9e9fcb9e0e5c`, `vendor/starlet` | Compatibility/rendering/disc/DSP/host services. Upstream GPLv3; original LICENSE retained. |
+| Starlet | 0.5.0 / `9235dd0307e2fc8b15b2158cf40b4738e4c00417`, `vendor/starlet` | Compatibility/rendering/disc/DSP/host services. Upstream GPLv3; original LICENSE retained. |
 | WW port additions | Root src/tools/tests/packaging and the documented upstream changes | GPL-3.0-only. Full text in LICENSE. Modified-file inventory/date in MODIFICATIONS.md. |
 | Zstandard | Debian builder's installed `libzstd-dev`; exact package version in BUILD-MANIFEST.json | Statically linked decoder. Select the BSD license option; the package copies the exact Debian copyright/license record. |
 | GNU compiler runtime | Builder's GCC/libstdc++ | Static `-static-libstdc++ -static-libgcc`. GPLv3 with applicable GCC Runtime Library Exception; builder copyright/exception notice copied into the package. This does not relicense GCC or the compiler. |
@@ -83,3 +83,16 @@ no Nintendo/decompilation implementation or BananaUI code was imported. Referenc
 URLs and exact inspected paths are in docs/R2_2_CLOCK_AND_COVER.md. The production
 controller files are unchanged from R2.1, and the original vendor license texts
 are retained byte for byte.
+
+## R2.4 optional host menu
+
+The small ww_menu implementation and geometric glyphs are original port additions,
+GPL-3.0-only. They do not import Dusklight/RmlUi, sbc-port-overlay, external font
+files, images or Nintendo assets. No new linked library is introduced. Starlet
+0.5.0 retains its original license text and the same component notices.
+
+`tests/support/gles_abi/GLES3/gl31.h` is only a test declaration subset; the GL
+smoke test links the host's real GL/EGL/Mesa runtime. The game build instead uses
+its builder's GLES development headers/library. Neither test ABI header is an
+alternative platform implementation or bundled driver. Software-rendered menu
+previews in validation contain only this port's UI, not game content.

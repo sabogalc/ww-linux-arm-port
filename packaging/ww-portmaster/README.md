@@ -21,7 +21,7 @@ A proposal alone is not a successful repair. See docs/R2_1_INPUT_FIX.md.
 
 `WW_MODE=diagnose` checks graphics and reports controllers without a disc.
 `WW_MODE=check-disc` validates the disc/module archive. Restore `WW_MODE=game` to play.
-Keep native resolution for the first R2.1 test. First launch can rebuild caches.
+Keep native resolution for the first upgrade test. First launch can rebuild caches.
 
 Read TESTING.md, BUILD.md and THIRD_PARTY.md for testing, updates and licenses.
 The project is GPLv3 with retained component notices in licenses/. The game itself
@@ -45,3 +45,14 @@ preserves an existing user cover and custom image/thumbnail choices.
 Face buttons now default to SDL A/B/X/Y -> GameCube A/B/X/Y. Set
 WW_FACE_BUTTONS=gamecube for the old B/X swap. Remove the R2.2 B/X compensating
 controllerdb override when using the new default; leave camera-only entries alone.
+
+## Starlet 0.5.0 and Select menu (R2.4.1)
+
+The runtime uses the pinned Starlet 0.5.0 renderer/save services. Save location and
+format stay the same. New build caches can be cold; no manual cache deletion needed.
+The menu is ON by default. Select alone opens it. The first R2.4.1 launch enables
+WW_MENU=1 and WW_MENU_HOTKEY=select once, preserving a backup of old options first.
+Later WW_MENU=0 disables the menu without being changed back. Pause with Start BEFORE opening with Select: the menu
+itself does not pause gameplay. Settings, confirmed Restart and Quit are available.
+Neither reset nor quit saves new progress; save normally in-game first. Settings
+are kept in conf/menu.cfg. Full instructions: docs/R2_4_1_LAUNCHER_AND_MENU.md.

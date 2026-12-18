@@ -1,19 +1,9 @@
 # The Legend of Zelda: The Wind Waker - Linux ARM
 
-An unofficial Linux AArch64 port of The Legend of Zelda: The Wind Waker for GameCube,
-for handhelds that run [PortMaster](https://portmaster.games). It uses
-[Gekko](https://github.com/Producdevity/gekko-recomp) to translate the executable on
-**your own disc** into native AArch64 code, and
-[Starlet](https://github.com/Producdevity/starlet) to provide GameCube compatibility
-services and draw through OpenGL ES 3.1. SDL2 connects the port to the handheld's
-controllers, display and audio. This project is not affiliated with Nintendo.
+An unofficial Linux AArch64 port of The Legend of Zelda: The Wind Waker for GameCube, for handhelds that run [PortMaster](https://portmaster.games). It uses [Gekko](https://github.com/Producdevity/gekko-recomp) to translate the executable on **your own disc** into native AArch64 code, and [Starlet](https://github.com/Producdevity/starlet) to provide GameCube compatibility
+services and draw through OpenGL ES 3.1. SDL2 connects the port to the handheld's controllers, display and audio. This project is not affiliated with Nintendo.
 
-No game data or translated game code is distributed. You need your own unmodified
-USA disc, game ID **GZLE01**, disc 0, revision 0, as an **ISO or GCM**. RVZ works only
-with the compression methods supported by this Starlet snapshot; ISO/GCM is the
-recommended starting point. CISO, NKit, other regions and revisions are not supported
-by this application's validation. Player notes are in
-[packaging/ww-portmaster/README.md](packaging/ww-portmaster/README.md).
+No game data or translated game code is distributed. You need your own unmodified USA disc, game ID **GZLE01**, disc 0, revision 0, as an **ISO or GCM**. RVZ works only with the compression methods supported by this Starlet snapshot; ISO/GCM is the recommended starting point. CISO, NKit, other regions and revisions are not supported by this application's validation. Player notes are in [packaging/ww-portmaster/README.md](packaging/ww-portmaster/README.md).
 
 ## Attributions
 
@@ -49,24 +39,28 @@ On top of the pinned Gekko/Starlet stack, this port adds:
 - **Device-independent camera controls.** Valid SDL right-stick mappings are kept. An incomplete four-axis/two-stick mapping with digital triggers can be repaired from its capabilities, without firmware/model/GUID whitelists. Ambiguous layouts are left alone, with explicit per-axis and full mapping overrides available. R2.1 reopens the same controller after a repair and verifies the effective camera bindings before logging success; diagnostic mode uses the same application path.
 - **Label-oriented face buttons.** SDL A/B/X/Y map to GameCube A/B/X/Y by default; `WW_FACE_BUTTONS=gamecube` restores the previous positional B/X swap. This follows the active SDL mapping, not a guessed device/firmware model.
 - Native-resolution and half-resolution rendering options, without intentionally removing game effects or changing game logic. Default: native resolution.
-- The full game title in the window, PortMaster metadata and gameinfo entry; an installer merges that title into an existing frontend gamelist while preserving other games and the user's files.
 - Local calendar time at game boot for save dates, while retaining the existing monotonic timing clock and tick rate.
-
+- Local `ww-portmaster/cover.png` artwork through `gameinfo.xml` image/thumbnail metadata. Updates preserve existing user artwork and custom gamelist choices.
+- **Starlet 0.5.0**, including interrupted-write recovery and internal renderer shader caching. See [the R2.4 upgrade notes](docs/R2_4_STARLET_AND_MENU.md).
+- An **experimental Settings / Restart / Quit menu**, enabled by default on Select. It does not pause gameplay: pause with Start first. It needs no extra UI dependency.
 - A timed guest-thread profiler switch and a whole-session peak-memory diagnostic for investigating the remaining performance drops.
 
 This is **not** a Bluewake or SwitchWaker source-port fork. It does not claim their quality-of-life features, widescreen patches, gyro aiming, in-game overlay, dual-screen map, HD textures, translations, or a complete playthrough.
 
 ## Status and requirements
 
-**Revision 2.3 / 0.2.3-r2.3 is experimental.** Previous builds on x86 Linux with Podman and tested on an RG DS / BananaOS 0.7.0 have succesfully tested the camera controls, clock, and cover behavior. However, on v2.2 the physical X button activated the game's B. R2.3 changes the WW face-button default to SDL A/B/X/Y -> GameCube A/B/X/Y, retaining the prior positional B/X layout as an explicit option. The camera repair, clock, save implementation and artwork metadata remain unchanged.
+**Revision 2.4.1 / 0.2.4-r2.4.1 is experimental.** Previous builds on x86 Linux with Podman and tested on an RG DS / BananaOS 0.7.0. R2.4 updates Starlet from the previous development snapshot to the supplied 0.5.0 release, preserves the controller/clock/title/cover work, and adds a small menu. R2.4.1 enables the Select menu by default and provides a checked replacement launcher.
 
-The new all-four-buttons regression fails with R2.2's production layout and passes with R2.3. Seven host CTest cases, seven sanitizer CTest cases and 75 Python tests pass; see [validation/r2.3/RESULTS.md](validation/r2.3/RESULTS.md). These include real SDL virtual controllers, not a physical handheld or full ARM64 game build. Read [the face-button correction](docs/R2_3_FACE_BUTTONS.md), particularly the warning about removing the R2.2 compensating controllerdb override when upgrading. AArch64 Linux userland, firmware SDL2 and working **OpenGL ES 3.1** are required. A firmware name such as ROCKNIX, ArkOS or BananaOS alone is not a compatibility guarantee. GLES2-only GPUs and 32-bit userland are outside this renderer/build's scope.
+Ten host CTest cases and 92 Python tests pass for R2.4.1. Sanitizers were not rerun for this launcher/default-only patch; earlier R2.4 results remain archived. The Python tests
+include real SDL virtual-controller checks and three actual software-GLES menu checks. The menu rendered on x86-64 Mesa llvmpipe, not on the handheld. The full ARM64 game/frontend was not compiled or run here. See [validation/r2.4.1/RESULTS.md](validation/r2.4.1/RESULTS.md) and [the launcher/menu notes](docs/R2_4_1_LAUNCHER_AND_MENU.md) for exact boundaries.
+
+AArch64 Linux userland, firmware SDL2 and working **OpenGL ES 3.1** are required. A firmware name such as ROCKNIX, ArkOS or BananaOS alone is not a compatibility guarantee. GLES2-only GPUs and 32-bit userland are outside this renderer/build's scope.
 
 ## Source layout
 
 - `vendor/gekko`, `vendor/starlet`: included pinned source snapshots. They already contain our patches; **do not apply the patch files a second time**.
 - `dependencies.json`: upstream revisions. `patches/`: cumulative reviewable diffs against those snapshots. `MODIFICATIONS.md`: change inventory and dates.
-- `src`: WW startup, disc validation, controller policy/SDL setup and diagnostics.
+- `src`: WW startup, disc validation, controller policy/SDL setup, diagnostics and the original lightweight menu (`ww_menu*`).
 - `packaging`: launcher, defaults, player notes and game metadata.
 - `docker/Dockerfile`: the working archived-Bullseye recipe. No game data is copied into the image. `tools/build-container.sh`: Podman/Docker wrapper.
 - `tools/build.sh`, `tools/package.py`, `tools/source_archive.py`: compilation, binary audit, install package and matching project-source archive.
@@ -76,19 +70,19 @@ The new all-four-buttons regression fails with R2.2's production layout and pass
 
 ## Build
 
-Requirements: Linux with Podman or Docker, plus working AArch64 container emulation on an x86 host. Native AArch64 Linux also works as a build host. Extract this source archive and open a terminal in `ww-portmaster-r2.3`. The dependency snapshots are already included; build directly from the extracted tree without fetching submodules.
+Requirements: Linux with Podman or Docker, plus working AArch64 container emulation on an x86 host. Native AArch64 Linux also works as a build host. Extract this source archive and open a terminal in `ww-portmaster-r2.4.1`. The dependency snapshots are already included; build directly from the extracted tree without fetching submodules.
 
-The user-tested Podman workflow from earlier revisions, with the R2.3 image tag:
+The user-tested Podman workflow from earlier revisions, with the R2.4 image tag:
 
 ```sh
 podman build --platform linux/arm64 \
-  -t localhost/ww-portmaster:r2.3 \
+  -t localhost/ww-portmaster:r2.4.1 \
   -f docker/Dockerfile .
 
 podman run --rm --pull=never --platform linux/arm64 \
   -e JOBS=2 \
   -v "$PWD:/src" \
-  localhost/ww-portmaster:r2.3
+  localhost/ww-portmaster:r2.4.1
 ```
 
 Or use the wrapper:
@@ -99,7 +93,7 @@ CONTAINER_ENGINE=podman JOBS=2 tools/build-container.sh
 CONTAINER_ENGINE=docker JOBS=2 tools/build-container.sh
 ```
 
-The build configures `build/arm64`, runs the synthetic C++ tests, audits architecture and imported library versions, and produces `dist/ww-portmaster-r2.3.zip` plus `dist/ww-portmaster-r2.3-source.zip`. The latter contains the project and vendored sources matching the build, not your disc or caches. See [BUILD.md](BUILD.md) for binfmt/QEMU, SELinux, native builds and troubleshooting.
+The build configures `build/arm64`, runs the synthetic C++ tests, audits architecture and imported library versions, and produces `dist/ww-portmaster-r2.4.1.zip` plus `dist/ww-portmaster-r2.4.1-source.zip`. The latter contains the project and vendored sources matching the build, not your disc or caches. See [BUILD.md](BUILD.md) for binfmt/QEMU, SELinux, native builds and troubleshooting.
 
 ## Install and update
 
@@ -109,8 +103,7 @@ Back up `ww-portmaster/saves`, exit the handheld frontend, and mount its SD card
 python3 tools/install.py --ports "/path/to/your/mounted/roms/ports"
 ```
 
-The installer uses `dist/ww-portmaster-r2.3.zip`, preserves game files, saves, caches and existing options, backs up the old launcher/gamelist, and merges the exact title
-**The Legend of Zelda: The Wind Waker**. It preserves other games' metadata. For firmware storing its gamelist elsewhere, supply `--gamelist /actual/path/gamelist.xml`. Restart/reload the frontend afterward.
+The installer uses `dist/ww-portmaster-r2.4.1.zip`, preserves game files, saves, caches and existing options, backs up the old launcher/gamelist, and merges the exact title **The Legend of Zelda: The Wind Waker**. It preserves other games' metadata. For firmware storing its gamelist elsewhere, supply `--gamelist /actual/path/gamelist.xml`. Restart/reload the frontend afterward.
 
 The launcher filename is `The Legend of Zelda - The Wind Waker.sh`: a portable filename without a colon. The colon belongs in display metadata. A frontend that ignores metadata will show the hyphenated filename instead; changing that frontend's display entry is separate from renaming a file. Manual ZIP merging is supported, but do not replace the whole port directory or overwrite your options file. See [BUILD.md](BUILD.md).
 
@@ -124,10 +117,22 @@ Put your own PNG at `ww-portmaster/cover.png`. The supplied `gameinfo.xml` point
 
 ## Controls and testing
 
-The right stick feeds the original GameCube C-stick; this is a mapping repair, not a rewrite of the game's camera. Existing game restrictions during cutscenes/dialogue still apply. Normal controllers with complete SDL mappings require no special setting. [docs/CONTROLS.md](docs/CONTROLS.md) explains auto repair, explicit raw axes, inversions,
-GUID scoping, full `controllerdb.txt` overrides and rollback.
+The right stick feeds the original GameCube C-stick; this is a mapping repair, not a rewrite of the game's camera. Existing game restrictions during cutscenes/dialogue still apply. Normal controllers with complete SDL mappings require no special setting. [docs/CONTROLS.md](docs/CONTROLS.md) explains auto repair, explicit raw axes, inversions, GUID scoping, full `controllerdb.txt` overrides and rollback.
 
 [TESTING.md](TESTING.md) gives the hardware checklist, diagnostic modes and a short profiling run. [docs/LOG_REVIEW.md](docs/LOG_REVIEW.md) separates the supplied logs' observations from hypotheses. The camera/title changes do not claim to solve the CPU-side slowdowns.
+
+## Select menu (enabled by default)
+
+The defaults are Select and menu enabled. The R2.4.1 launcher enables these once on an existing installation too, backing up options.conf before changing only these two entries:
+
+```ini
+WW_MENU=1
+WW_MENU_HOTKEY=select
+```
+
+**Pause in-game with Start, then press Select. The menu itself does not pause gameplay.** It offers Resume, Settings (volume, C-stick inversion, face layout, next-launch resolution), confirmed Restart Game, and confirmed Quit to Ports. Reset/quit flush existing memory-card writes, but do not save new gameplay progress. Settings live in `conf/menu.cfg`, separate from saves and options.conf.
+
+The RG DS uses Select alone; no Anbernic/Home button is needed. F1 is an alternative. After the first upgraded launch, `WW_MENU=0` disables the menu; that later choice is respected. Select+R3 and mapped Guide+Select remain optional alternatives. [Launcher repair and current menu instructions](docs/R2_4_1_LAUNCHER_AND_MENU.md).
 
 ## Contributing and AI use
 

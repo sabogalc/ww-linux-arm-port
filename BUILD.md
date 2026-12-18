@@ -1,4 +1,4 @@
-# Building and installing revision 2.3
+# Building and installing revision 2.4
 
 ## Podman on x86 Linux
 
@@ -7,16 +7,16 @@ successful workflow, using a local image name and refusing an unintended image p
 when running it:
 
 ```sh
-unzip ww-portmaster-r2.3-source.zip
-cd ww-portmaster-r2.3
+unzip ww-portmaster-r2.4.1-source.zip
+cd ww-portmaster-r2.4.1
 podman build --platform linux/arm64 \
-  -t localhost/ww-portmaster:r2.3 -f docker/Dockerfile .
+  -t localhost/ww-portmaster:r2.4.1 -f docker/Dockerfile .
 podman run --rm --pull=never --platform linux/arm64 \
-  -e JOBS=2 -v "$PWD:/src" localhost/ww-portmaster:r2.3
+  -e JOBS=2 -v "$PWD:/src" localhost/ww-portmaster:r2.4.1
 ```
 
 `--no-cache` is not required for this change; the Dockerfile is unchanged. The mounted `build/arm64` directory retains compiled object files.
-Start with this clean R2.3 source tree rather than copying an old CMake build directory.
+Start with this clean R2.4 source tree rather than copying an old CMake build directory.
 An existing CMake cache contains absolute paths and may refer to R1.
 
 The Dockerfile keeps the user's working Bullseye archive and security archive
@@ -31,7 +31,7 @@ QEMU user-static/binfmt setup; test an ARM64 shell first:
 
 ```sh
 podman run --rm --pull=never --platform linux/arm64 \
-  localhost/ww-portmaster:r2.3 uname -m
+  localhost/ww-portmaster:r2.4.1 uname -m
 ```
 
 An exec-format error points to emulation/platform setup, not game source. A package
@@ -57,8 +57,8 @@ and saves outside it even though the packaging tools exclude them.
 
 After a successful build:
 
-- `dist/ww-portmaster-r2.3.zip`: installable local-testing package.
-- `dist/ww-portmaster-r2.3-source.zip`: matching project/vendor source, no game content.
+- `dist/ww-portmaster-r2.4.1.zip`: installable local-testing package.
+- `dist/ww-portmaster-r2.4.1-source.zip`: matching project/vendor source, no game content.
 - `build/arm64/ww-port`, `ww-disc-check`: unstripped runtime/checker.
 - `build/arm64/gekko/gcbe`, `gc-headless-gcbe`: developer translation/headless tools.
 - `BUILD-MANIFEST.json` in the install package: source ID, dependencies, binary audit,
@@ -145,7 +145,7 @@ podman run --rm --pull=never --platform linux/arm64 \
 ```
 
 The bind-mounted source determines the application revision; this writes
-`dist/ww-portmaster-r2.3.zip`. Do not reuse an old CMake build directory at a new path.
+`dist/ww-portmaster-r2.4.1.zip`. Do not reuse an old CMake build directory at a new path.
 
 The new CRC/controller-lifecycle regression fixture needs SDL 2.24+ on the host for
 named virtual controllers. It skips on Bullseye SDL 2.0.14; the production input fix
@@ -173,3 +173,20 @@ Remove only the B/X-compensating R2.2 controllerdb entry, if installed, before
 using the new default layout. A pre-existing camera-only mapping is not the same
 workaround. Older options.conf files default to WW_FACE_BUTTONS=labels without
 being overwritten. Read docs/R2_3_FACE_BUTTONS.md for the exact before/after map.
+
+## R2.4 upgrade and menu
+
+Starlet 0.5.0 is vendored and already patched. No submodule fetch, new font or UI
+library is required. The full game build now builds the new menu, card recovery and
+texgen test executables before CTest. R2.4.1 enables the menu on Select by default,
+including a one-time, backed-up migration of old menu options on first launch.
+Pause the game with Start first; the host menu itself does not pause gameplay.
+See [upgrade/menu notes](docs/R2_4_STARLET_AND_MENU.md).
+
+## R2.4.1 launcher-only update
+
+An already built R2.4 executable supports the Select menu. Replacing the launcher
+with the R2.4.1 launcher enables it, adds startup-stage logs and rejects text files
+masquerading as the executable, with no rebuild. Rebuild only to incorporate the
+changed native no-environment default and version label. The Dockerfile, Gekko and
+Starlet sources are unchanged. See docs/R2_4_1_LAUNCHER_AND_MENU.md.

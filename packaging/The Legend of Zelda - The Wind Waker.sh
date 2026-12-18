@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Experimental WW application. Uses PortMaster's per-firmware helpers, not NextOS.
+# WW launcher r2.4.1; compatible with the r2.4 game executable. Select opens the menu.
 # SPDX-License-Identifier: GPL-3.0-only
 # Do not enable nounset/errexit across control.txt: firmware scripts may use unset vars.
 scriptdir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
@@ -12,6 +12,10 @@ GAMEDIR=$(cd -- "$GAMEDIR" && pwd)
 mkdir -p "$GAMEDIR/logs" || exit 1
 runlog="$GAMEDIR/logs/run-$(date -u +%Y%m%dT%H%M%SZ)-$$.txt"
 exec > >(tee "$runlog" "$GAMEDIR/log.txt") 2>&1
+printf 'WW launcher r2.4.1: starting
+Launcher file: %s
+Port directory: %s
+' "${BASH_SOURCE[0]}" "$GAMEDIR"
 export XDG_DATA_HOME=${XDG_DATA_HOME:-"$HOME/.local/share"}
 controlfolder=""
 for candidate in "${WW_CONTROL_DIR:-}" /opt/system/Tools/PortMaster /opt/tools/PortMaster \
@@ -35,11 +39,17 @@ fail() {
 [[ -n "$controlfolder" ]] || fail "PortMaster control.txt not found. Install/update PortMaster, or set WW_CONTROL_DIR."
 export controlfolder
 # shellcheck disable=SC1090
+printf 'Launcher stage: loading %s/control.txt
+' "$controlfolder"
 source "$controlfolder/control.txt" || fail "Could not load PortMaster controls."
-[[ ! -f "$controlfolder/mod_${CFW_NAME}.txt" ]] || source "$controlfolder/mod_${CFW_NAME}.txt"
+if [[ -f "$controlfolder/mod_${CFW_NAME}.txt" ]]; then
+  printf 'Launcher stage: loading %s/mod_%s.txt
+' "$controlfolder" "$CFW_NAME"
+  source "$controlfolder/mod_${CFW_NAME}.txt"
+fi
 if declare -F get_controls >/dev/null; then get_controls; fi
 cd -- "$GAMEDIR" || exit 1
-printf 'The Legend of Zelda: The Wind Waker - Linux ARM r2.3\nFirmware: %s %s\nDevice: %s / %s / %s\n' "${CFW_NAME:-unknown}" "${CFW_VERSION:-unknown}" "${DEVICE_NAME:-unknown}" "${DEVICE_CPU:-unknown}" "${DEVICE_ARCH:-unknown}"
+printf 'The Legend of Zelda: The Wind Waker - Linux ARM r2.4.1\nFirmware: %s %s\nDevice: %s / %s / %s\n' "${CFW_NAME:-unknown}" "${CFW_VERSION:-unknown}" "${DEVICE_NAME:-unknown}" "${DEVICE_CPU:-unknown}" "${DEVICE_ARCH:-unknown}"
 uname -a
 date '+Host local clock: %Y-%m-%d %H:%M:%S %Z (%z)'
 getconf GNU_LIBC_VERSION 2>/dev/null || true
@@ -50,6 +60,8 @@ bits=$(getconf LONG_BIT 2>/dev/null)
 
 # Parse only known settings. This file is data, not executable shell code.
 WW_MODE=game
+WW_MENU=1
+WW_MENU_HOTKEY=select
 WW_RENDER_DIVISOR=1
 WW_SECONDS=0
 WW_VERBOSE=0
@@ -67,6 +79,8 @@ while IFS='=' read -r key value || [[ -n "$key" ]]; do
   value=${value%$'\r'}
   case "$key" in
     ''|'#'*) continue;;
+    WW_MENU) case "$value" in 0|1) WW_MENU=$value;; *) fail "Bad WW_MENU";; esac;;
+    WW_MENU_HOTKEY) case "$value" in select|select-r3|guide-select|f1) WW_MENU_HOTKEY=$value;; *) fail "Bad WW_MENU_HOTKEY";; esac;;
     WW_MODE) case "$value" in game|diagnose|check-disc) WW_MODE=$value;; *) fail "Bad WW_MODE";; esac;;
     WW_FACE_BUTTONS) case "$value" in labels|gamecube) WW_FACE_BUTTONS=$value;; *) fail "Bad WW_FACE_BUTTONS (use labels or gamecube)";; esac;;
     WW_CONTROLLER_PROFILE) case "$value" in auto|system|rgds-banana) WW_CONTROLLER_PROFILE=$value;; *) fail "Bad WW_CONTROLLER_PROFILE";; esac;;
@@ -87,7 +101,50 @@ while IFS='=' read -r key value || [[ -n "$key" ]]; do
     *) fail "Unknown option: $key";;
   esac
 done < "$GAMEDIR/options.conf"
-export WW_FACE_BUTTONS
+
+# This release intentionally enables Select once on existing installations too.
+# Keep every unrelated option, and allow WW_MENU=0 again after the migration.
+# The marker and configuration are plain data, never sourced as shell code.
+ww_enable_select_once() {
+  local marker="$GAMEDIR/conf/menu-defaults-r2.4.1.applied"
+  local temp backup marktemp
+  [[ ! -L "$GAMEDIR/conf" && ! -L "$marker" && ! -L "$GAMEDIR/options.conf" ]] ||
+    fail "Menu migration refuses symlinked conf/options; use real files in the port directory."
+  [[ ! -e "$marker" ]] || return 0
+  mkdir -p "$GAMEDIR/conf" || fail "Cannot create menu configuration directory."
+  if [[ "$WW_MENU" != 1 || "$WW_MENU_HOTKEY" != select ]]; then
+    temp=$(mktemp "$GAMEDIR/.options-r2.4.1.XXXXXX") || fail "Cannot prepare menu option update."
+    if ! awk '
+      /^WW_MENU=/ { print "WW_MENU=1"; menu=1; next }
+      /^WW_MENU_HOTKEY=/ { print "WW_MENU_HOTKEY=select"; hotkey=1; next }
+      { print }
+      END { if (!menu) print "WW_MENU=1"; if (!hotkey) print "WW_MENU_HOTKEY=select" }
+    ' "$GAMEDIR/options.conf" > "$temp"; then
+      rm -f "$temp"; fail "Cannot update menu options."
+    fi
+    backup=$(mktemp "$GAMEDIR/options.conf.pre-r2.4.1.XXXXXX") || {
+      rm -f "$temp"; fail "Cannot create options backup."
+    }
+    if ! cp "$GAMEDIR/options.conf" "$backup"; then
+      rm -f "$temp" "$backup"; fail "Cannot back up options.conf; no settings changed."
+    fi
+    if ! mv -f "$temp" "$GAMEDIR/options.conf"; then
+      rm -f "$temp"; fail "Cannot install updated options; backup is $backup"
+    fi
+    printf 'WW menu: enabled Select for this upgrade; previous options: %s\n' "$backup"
+  fi
+  marktemp=$(mktemp "$GAMEDIR/conf/.menu-defaults-r2.4.1.XXXXXX") || fail "Cannot prepare menu migration marker."
+  if ! printf 'Menu enabled with Select once by launcher r2.4.1.\nLater options.conf changes are respected.\n' > "$marktemp" ||
+     ! mv -f "$marktemp" "$marker"; then
+    rm -f "$marktemp"; fail "Cannot record menu defaults migration."
+  fi
+  WW_MENU=1
+  WW_MENU_HOTKEY=select
+}
+ww_enable_select_once
+printf 'Launcher menu: WW_MENU=%s; WW_MENU_HOTKEY=%s\n' "$WW_MENU" "$WW_MENU_HOTKEY"
+
+export WW_FACE_BUTTONS WW_MENU WW_MENU_HOTKEY
 export SDL_GAMECONTROLLERCONFIG="${sdl_controllerconfig:-${SDL_GAMECONTROLLERCONFIG:-}}"
 if [[ "$WW_PROFILE" == 1 && "$WW_SECONDS" == 0 ]]; then
   fail "WW_PROFILE needs WW_SECONDS>0; the sampler reports on timed exit, not the firmware kill chord."
@@ -102,6 +159,13 @@ if [[ "$WW_SERIAL_GL" == 1 ]]; then export GCRT_GL_INLINE=1 GCRT_GX_INLINE=1; fi
 binary="$GAMEDIR/ww-port.aarch64"
 if [[ "$WW_MODE" == check-disc ]]; then binary="$GAMEDIR/ww-disc-check.aarch64"; fi
 [[ -f "$binary" ]] || fail "Missing executable; build/package the source before installing."
+# A downloaded/copied text file must never fall back to shell execution as a game.
+# Packager audits AArch64/ABI; this lightweight device check rejects non-ELF files.
+ww_magic=""
+LC_ALL=C IFS= read -r -N 4 ww_magic < "$binary" || true
+[[ "$ww_magic" == $'\177ELF' ]] ||
+  fail "$binary is not an ELF executable (possibly text, an error page, or an incomplete copy). Recopy it from your built dist ZIP."
+printf 'Launcher stage: executable header verified: %s\n' "$binary"
 chmod +x "$binary" "$GAMEDIR/ww-disc-check.aarch64" 2>/dev/null || true
 if declare -F pm_platform_helper >/dev/null; then pm_platform_helper "$binary"; fi
 # Apply local controller corrections after any firmware helper changes the environment.
@@ -135,14 +199,27 @@ else
   [[ "$WW_SECONDS" == 0 ]] || args+=(--seconds "$WW_SECONDS")
   [[ "$WW_WINDOWED" == 0 ]] || args+=(--windowed)
 fi
-if [[ -n "${GPTOKEYB:-}" ]]; then
-  # PortMaster may include command arguments in GPTOKEYB; intentional splitting, as in its template.
-  $GPTOKEYB "ww-port.aarch64" &
-  helper_pid=$!
-fi
-"$binary" "${args[@]}"
-status=$?
-echo "Exit status: $status"
+while :; do
+  if [[ -n "${GPTOKEYB:-}" ]]; then
+    # Start a fresh helper after an explicit menu restart; the previous process ended.
+    $GPTOKEYB "ww-port.aarch64" &
+    helper_pid=$!
+  fi
+  printf 'Launcher stage: starting game executable (%s)\n' "$WW_MODE"
+  "$binary" "${args[@]}"
+  status=$?
+  if [[ -n "$helper_pid" ]]; then
+    kill "$helper_pid" 2>/dev/null || true
+    wait "$helper_pid" 2>/dev/null || true
+    helper_pid=""
+  fi
+  echo "Exit status: $status"
+  if [[ "$status" == 75 && "$WW_MODE" == game && "$WW_MENU" == 1 ]]; then
+    echo "WW menu: restarting application after clean memory-card flush."
+    continue
+  fi
+  break
+done
 if [[ "$status" != 0 && "$status" != 143 ]]; then
   if declare -F pm_message >/dev/null; then pm_message "WW exited ($status). See ww-portmaster/log.txt"; sleep 4; fi
 fi

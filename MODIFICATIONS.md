@@ -1,6 +1,6 @@
 # Modification notices and provenance
 
-Port revision 0.2.3-r2.3, dated 2026-12-16. These changes are this WW integration's
+Port revision 0.2.4-r2.4, dated 2026-12-17. These changes are this WW integration's
 work, not an upstream release by the Gekko/Starlet authors. The retained source
 snapshots have their original license and copyright notices. The port additions
 are offered under GPL-3.0-only; component permissions remain as recorded in
@@ -33,9 +33,15 @@ extracts the existing Gekko frontend layout into a production helper shared by
 input tests, and tests face buttons end-to-end. No Starlet, clock, rendering or
 translation changes. A standalone old-build SDL override is documentation only.
 
+R2.4 (2026-12-17) updates Starlet to the exact supplied 0.5.0 release at 9235dd0,
+rebases the three local Starlet changes, and adds an optional original host menu
+and frontend lifecycle/audio/input hooks. The menu does not pause guest clocks
+or gameplay and is off by default. It introduces no external UI/font dependency.
+Gekko translation, calendar and controller-policy implementations are retained.
+
 ## Vendored files differing from the original supplied archives
 
-The lists below are cumulative. The gekko-r2.3 and starlet-r2.1 patches reconstruct the vendored trees exactly.
+The lists below are cumulative against Gekko 9b487ec and Starlet 0.5.0/9235dd0. The gekko-r2.4 and starlet-v0.5.0-ww patches reconstruct the vendored trees exactly.
 
 ### gekko
 
@@ -69,3 +75,9 @@ reviewed and hardware-tested; no claim of an exhaustive human review is made.
 `SOURCE-MANIFEST.sha256` records the final supplied source files. Build IDs are
 computed by CMake from relevant runtime inputs; a changed build ID keeps generated
 code/shader caches separate. This does not delete saves or old caches.
+
+## R2.4.1
+
+Launcher diagnostics, non-ELF guard, menu-on/Select default and one-time backed-up
+menu-options migration. `src/ww_menu.cpp` changes only its absent-environment
+default. No Gekko/Starlet vendor file changes in this revision.

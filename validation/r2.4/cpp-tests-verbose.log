@@ -1,0 +1,107 @@
+Internal ctest changing into directory: /mnt/data/ww-portmaster-r2.4/build/host-tests
+UpdateCTestConfiguration  from :/mnt/data/ww-portmaster-r2.4/build/host-tests/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/mnt/data/ww-portmaster-r2.4/build/host-tests/DartConfiguration.tcl
+Test project /mnt/data/ww-portmaster-r2.4/build/host-tests
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+      Start  1: optional_host_menu
+
+1: Test command: /mnt/data/ww-portmaster-r2.4/build/host-tests/ww-menu-tests "/mnt/data/ww-portmaster-r2.4/build/host-tests/menu-tests-work"
+1: Working Directory: /mnt/data/ww-portmaster-r2.4/build/host-tests
+1: Test timeout computed to be: 10000000
+1: WW menu: invalid settings file; using options.conf defaults
+1: menu-tests: 46 checks passed (production menu/settings/audio policy)
+ 1/10 Test  #1: optional_host_menu ...............   Passed    0.00 sec
+test 2
+      Start  2: starlet_save_recovery
+
+2: Test command: /mnt/data/ww-portmaster-r2.4/build/host-tests/ww-starlet-card-tests "/mnt/data/ww-portmaster-r2.4/build/host-tests/card-tests-work"
+2: Working Directory: /mnt/data/ww-portmaster-r2.4/build/host-tests
+2: Test timeout computed to be: 10000000
+2: starlet: card: /mnt/data/ww-portmaster-r2.4/build/host-tests/card-tests-work/sdk/USA/Card A/card.txt is damaged; the card gets a new identity
+2: starlet: card: skipping /mnt/data/ww-portmaster-r2.4/build/host-tests/card-tests-work/sdk/USA/Card A/broken.gci: not a GCI file (directory entry and its blocks)
+2: starlet: card: skipping /mnt/data/ww-portmaster-r2.4/build/host-tests/card-tests-work/sdk/USA/Card A/broken.gci: not a GCI file (directory entry and its blocks)
+2: starlet: card: no card: cannot create /proc/no/such/dir: No such file or directory
+2: card tests passed
+ 2/10 Test  #2: starlet_save_recovery ............   Passed    0.09 sec
+test 3
+      Start  3: starlet_texgen_transform
+
+3: Test command: /mnt/data/ww-portmaster-r2.4/build/host-tests/ww-starlet-transform-tests
+3: Working Directory: /mnt/data/ww-portmaster-r2.4/build/host-tests
+3: Test timeout computed to be: 10000000
+3: GX transform tests passed
+ 3/10 Test  #3: starlet_texgen_transform .........   Passed    0.00 sec
+test 4
+      Start  4: gamecube_face_buttons
+
+4: Test command: /mnt/data/ww-portmaster-r2.4/build/host-tests/ww-face-button-tests
+4: Working Directory: /mnt/data/ww-portmaster-r2.4/build/host-tests
+4: Test timeout computed to be: 10000000
+4: Face-button mapping: 78 checks, 0 failures
+ 4/10 Test  #4: gamecube_face_buttons ............   Passed    0.00 sec
+test 5
+      Start  5: gamecube_host_calendar
+
+5: Test command: /mnt/data/ww-portmaster-r2.4/build/host-tests/ww-clock-tests
+5: Working Directory: /mnt/data/ww-portmaster-r2.4/build/host-tests
+5: Test timeout computed to be: 10000000
+5: clock: GameCube timebase seeded from host local time 2026-12-16 13:45:12 UTC (+0000); RTC 850743912 seconds; 40500000 Hz
+5: clock: GameCube timebase seeded from host local time 2026-12-15 13:45:12 UTC (+0000); RTC 850657512 seconds; 40500000 Hz
+5: clock: WARNING: host local time is outside the GameCube RTC range (2000-2136); using 2000-01-01. Correct the handheld clock/timezone and relaunch.
+5: clock: WARNING: host clock unavailable; using 2000-01-01. Correct the handheld clock/timezone and relaunch.
+5: clock: GameCube timebase seeded from host local time 2026-12-18 00:08:12 UTC (+0000); RTC 850867692 seconds; 40500000 Hz
+5: clock-tests: 37 checks passed (production cpu.cpp, mock-clock and real-clock runs)
+ 5/10 Test  #5: gamecube_host_calendar ...........   Passed    0.00 sec
+test 6
+      Start  6: controller_mapping_policy
+
+6: Test command: /mnt/data/ww-portmaster-r2.4/build/host-tests/ww-controller-tests
+6: Working Directory: /mnt/data/ww-portmaster-r2.4/build/host-tests
+6: Test timeout computed to be: 10000000
+6: controller mapping: 27 checks passed
+ 6/10 Test  #6: controller_mapping_policy ........   Passed    0.00 sec
+test 7
+      Start  7: ww_module_archive_tests
+
+7: Test command: /mnt/data/ww-portmaster-r2.4/build/host-tests/ww-module-tests
+7: Working Directory: /mnt/data/ww-portmaster-r2.4/build/host-tests
+7: Test timeout computed to be: 10000000
+7: modules: RARC scanned 2 REL members, 2 references
+7: modules: RARC scanned 2 REL members, 2 references
+7: modules: RARC scanned 1 REL members, 1 references
+7: modules: RARC scanned 2 REL members, 2 references
+7: PASS: 924 assertions; 2000 deterministic malformed-input probes. All data synthetic.
+ 7/10 Test  #7: ww_module_archive_tests ..........   Passed    0.03 sec
+test 8
+      Start  8: upstream_function_discovery
+
+8: Test command: /mnt/data/ww-portmaster-r2.4/build/host-tests/ww-upstream-discovery-tests
+8: Working Directory: /mnt/data/ww-portmaster-r2.4/build/host-tests
+8: Test timeout computed to be: 10000000
+8: discover: 10 functions, 3 register save entries
+ 8/10 Test  #8: upstream_function_discovery ......   Passed    0.01 sec
+test 9
+      Start  9: generate_synthetic_ppc
+
+9: Test command: /mnt/data/ww-portmaster-r2.4/build/host-tests/ww-ppc-gen "/mnt/data/ww-portmaster-r2.4/build/host-tests/synthetic/tests.dol" "/mnt/data/ww-portmaster-r2.4/build/host-tests/synthetic/tests.symbols"
+9: Working Directory: /mnt/data/ww-portmaster-r2.4/build/host-tests
+9: Test timeout computed to be: 10000000
+ 9/10 Test  #9: generate_synthetic_ppc ...........   Passed    0.00 sec
+test 10
+      Start 10: emit_synthetic_aarch64
+
+10: Test command: /mnt/data/ww-portmaster-r2.4/build/host-tests/ww-gcbe "--dol" "/mnt/data/ww-portmaster-r2.4/build/host-tests/synthetic/tests.dol" "--symbols" "/mnt/data/ww-portmaster-r2.4/build/host-tests/synthetic/tests.symbols" "--exact" "--out" "/mnt/data/ww-portmaster-r2.4/build/host-tests/synthetic/tests.gcbe"
+10: Working Directory: /mnt/data/ww-portmaster-r2.4/build/host-tests
+10: Test timeout computed to be: 10000000
+10: functions 21, instructions 121, code 5056 bytes, spilled values 14, invalid 0, spin loops 0, 0.00 s, peak RSS 2308 KB
+10/10 Test #10: emit_synthetic_aarch64 ...........   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =   0.16 sec

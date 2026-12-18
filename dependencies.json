@@ -1,19 +1,22 @@
 {
-  "revision": "0.2.3-r2.3",
+  "revision": "0.2.4-r2.4.1",
   "gekko": {
     "commit": "9b487ec4915cb4ff54101834b9f447209d6c1dbc",
     "url": "https://github.com/Producdevity/gekko-recomp",
     "source": "user-uploaded gekko-recomp-master.zip"
   },
   "starlet": {
-    "commit": "96c9ace3cea56646011f64ddef3d9e9fcb9e0e5c",
+    "commit": "9235dd0307e2fc8b15b2158cf40b4738e4c00417",
     "url": "https://github.com/Producdevity/starlet",
-    "source": "user-uploaded starlet-master.zip"
+    "source": "user-uploaded starlet-master(1).zip",
+    "version": "0.5.0",
+    "archive_sha256": "02801d651751df07f591cba4dd237bd78fac7cce68c5fd7de737283a436cbd73"
   },
   "reference_app": {
     "commit": "4529552b6af9908eae2fa37879d0a877670b1a5a",
     "url": "https://github.com/Producdevity/lm-linux-arm-port"
   },
   "zstd": "system static libzstd.a; version recorded in build/package manifest",
-  "sbc_port_overlay": "disabled; no submodule checkout required"
+  "sbc_port_overlay": "disabled; no submodule checkout required",
+  "host_menu": "original GPL-3.0-only src/ww_menu*; enabled by default, Select / F1, no extra dependency"
 }

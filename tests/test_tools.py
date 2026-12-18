@@ -2,6 +2,7 @@
 from pathlib import Path
 import importlib.util
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -26,6 +27,20 @@ class ELFTests(unittest.TestCase):
         self.assertGreater(elf.version_tuple("2.31"), elf.version_tuple("2.9"))
 
 class LauncherTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # A real host ELF dispatcher keeps the production non-ELF guard enabled.
+        # It delegates to a test-only script; it does NOT run an ARM game.
+        cls.proxy_tmp = tempfile.TemporaryDirectory()
+        cls.proxy = Path(cls.proxy_tmp.name) / "test-dispatcher"
+        source = ROOT / "tests/support/launcher_proxy.c"
+        subprocess.run(["cc", str(source), "-o", str(cls.proxy)], check=True)
+    @classmethod
+    def tearDownClass(cls):
+        cls.proxy_tmp.cleanup()
+    def mark_menu_migrated(self):
+        (self.port / "conf").mkdir(exist_ok=True)
+        (self.port / "conf/menu-defaults-r2.4.1.applied").write_text("fixture: prior launch\n")
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name) / "ports with spaces"; self.root.mkdir()
@@ -53,7 +68,8 @@ pm_platform_helper() { :; }
         for p in self.bin.iterdir(): p.chmod(0o755)
         for name in ("ww-port.aarch64", "ww-disc-check.aarch64"):
             p = self.port / name
-            p.write_text('#!/bin/bash\nprintf "<%s>\\n" "$@" >> "$WW_PORT_DIR/arguments.txt"\nprintf "%s" "${SDL_GAMECONTROLLERCONFIG:-}" > "$WW_PORT_DIR/controller-environment.txt"\nprintf "%s" "${WW_FACE_BUTTONS:-}" > "$WW_PORT_DIR/face-environment.txt"\nexit "${WW_STUB_STATUS:-0}"\n')
+            shutil.copy2(self.proxy, p)
+            Path(str(p)+".stub").write_text('#!/bin/bash\nprintf "<%s>\\n" "$@" >> "$WW_PORT_DIR/arguments.txt"\nprintf "%s" "${SDL_GAMECONTROLLERCONFIG:-}" > "$WW_PORT_DIR/controller-environment.txt"\nprintf "%s" "${WW_FACE_BUTTONS:-}" > "$WW_PORT_DIR/face-environment.txt"\nexit "${WW_STUB_STATUS:-0}"\n')
             p.chmod(0o755)
         self.env = dict(os.environ, WW_CONTROL_DIR=str(self.control), WW_PORT_DIR=str(self.port),
                         PATH=str(self.bin) + os.pathsep + os.environ["PATH"])
@@ -158,5 +174,108 @@ pm_platform_helper() { :; }
         result=self.run_launcher();self.assertEqual(result.returncode,1,result.stdout)
         self.assertIn("Bad WW_FACE_BUTTONS",result.stdout)
         self.assertFalse((self.port / "bad-file").exists())
+
+    def _menu_stub(self):
+        (self.port / "gamefiles/game.iso").write_bytes(b"fixture")
+        script = self.port / "ww-port.aarch64.stub"
+        script.write_text("""#!/bin/bash
+if [[ ${1:-} == --version ]]; then exit 0; fi
+printf '%s|%s\\n' "$WW_MENU" "$WW_MENU_HOTKEY" >> "$WW_PORT_DIR/menu-runs.txt"
+count=$(wc -l < "$WW_PORT_DIR/menu-runs.txt")
+if [[ $count -eq 1 ]]; then exit "${WW_TEST_FIRST_STATUS:-75}"; fi
+exit 0
+""")
+        script.chmod(0o755)
+
+    def test_menu_enabled_clean_restart(self):
+        self._menu_stub()
+        (self.port / "options.conf").write_text(self.cfg)
+        result=self.run_launcher();self.assertEqual(result.returncode,0,result.stdout)
+        self.assertEqual((self.port / "menu-runs.txt").read_text().splitlines(),["1|select","1|select"])
+        self.assertEqual((self.port / "saves/memcard-a.raw").read_bytes(),b"do not touch")
+        self.assertTrue((self.port / "cleanup.txt").exists())
+        self.assertIn("restarting application", (self.port / "log.txt").read_text())
+
+    def test_menu_disabled_does_not_restart_on_75(self):
+        self._menu_stub()
+        self.mark_menu_migrated()
+        (self.port / "options.conf").write_text(self.cfg.replace("WW_MENU=1", "WW_MENU=0"))
+        result=self.run_launcher();self.assertEqual(result.returncode,75,result.stdout)
+        self.assertEqual((self.port / "menu-runs.txt").read_text().splitlines(),["0|select"])
+
+    def test_preserved_options_default_menu_enabled(self):
+        self._menu_stub();self.env["WW_TEST_FIRST_STATUS"]="0"
+        (self.port / "options.conf").write_text(self.cfg.replace("WW_MENU=1\n", "").replace("WW_MENU_HOTKEY=select\n", ""))
+        result=self.run_launcher();self.assertEqual(result.returncode,0,result.stdout)
+        self.assertEqual((self.port / "menu-runs.txt").read_text().splitlines(),["1|select"])
+
+    def test_menu_guide_select_export_and_quit(self):
+        self.mark_menu_migrated()
+        self._menu_stub();self.env["WW_TEST_FIRST_STATUS"]="0"
+        (self.port / "options.conf").write_text(self.cfg.replace("WW_MENU_HOTKEY=select", "WW_MENU_HOTKEY=guide-select"))
+        result=self.run_launcher();self.assertEqual(result.returncode,0,result.stdout)
+        self.assertEqual((self.port / "menu-runs.txt").read_text().splitlines(),["1|guide-select"])
+
+    def test_menu_invalid_values_not_executed(self):
+        for option in ("WW_MENU", "WW_MENU_HOTKEY"):
+            with self.subTest(option=option):
+                (self.port / "options.conf").write_text(option+"=$(touch should-not-exist)\n")
+                result=self.run_launcher();self.assertEqual(result.returncode,1,result.stdout)
+                self.assertIn("Bad "+option,result.stdout)
+                self.assertFalse((self.port / "should-not-exist").exists())
+
+    def test_old_disabled_menu_and_chord_migrated_once_with_backup(self):
+        self._menu_stub(); self.env["WW_TEST_FIRST_STATUS"]="0"
+        old = self.cfg.replace("WW_MENU=1", "WW_MENU=0").replace("WW_MENU_HOTKEY=select", "WW_MENU_HOTKEY=guide-select").replace("WW_RENDER_DIVISOR=1", "WW_RENDER_DIVISOR=2")
+        (self.port / "options.conf").write_text(old)
+        (self.port / "cache").mkdir(); (self.port / "cache/keep").write_bytes(b"CACHE")
+        (self.port / "cover.png").write_bytes(b"COVER")
+        result=self.run_launcher(); self.assertEqual(result.returncode,0,result.stdout)
+        backups=list(self.port.glob("options.conf.pre-r2.4.1.*")); self.assertEqual(len(backups),1)
+        self.assertEqual(backups[0].read_text(),old)
+        self.assertEqual((self.port / "options.conf").read_text(),re.sub(r"(?m)^WW_MENU=0$", "WW_MENU=1", old).replace("WW_MENU_HOTKEY=guide-select","WW_MENU_HOTKEY=select"))
+        self.assertEqual((self.port / "menu-runs.txt").read_text().splitlines(),["1|select"])
+        self.assertEqual((self.port / "cache/keep").read_bytes(),b"CACHE")
+        self.assertEqual((self.port / "cover.png").read_bytes(),b"COVER")
+        self.assertEqual((self.port / "saves/memcard-a.raw").read_bytes(),b"do not touch")
+        # A later deliberate opt-out must remain off, even with the new launcher.
+        (self.port / "options.conf").write_text((self.port / "options.conf").read_text().replace("WW_MENU=1","WW_MENU=0"))
+        result=self.run_launcher(); self.assertEqual(result.returncode,0,result.stdout)
+        self.assertEqual((self.port / "menu-runs.txt").read_text().splitlines(),["1|select","0|select"])
+        self.assertEqual(len(list(self.port.glob("options.conf.pre-r2.4.1.*"))),1)
+
+    def test_non_elf_text_game_is_rejected_not_executed(self):
+        self._menu_stub()
+        sentinel=self.port/"must-not-execute"
+        (self.port/"ww-port.aarch64").write_text('#!/bin/bash\nrcS: simulated boot log\ntouch "'+str(sentinel)+'"\n')
+        result=self.run_launcher();self.assertEqual(result.returncode,1,result.stdout)
+        self.assertIn("not an ELF executable",result.stdout)
+        self.assertNotIn("command not found",result.stdout)
+        self.assertFalse(sentinel.exists());self.assertFalse((self.port/"menu-runs.txt").exists())
+
+    def test_truncated_binary_rejected(self):
+        (self.port/"ww-port.aarch64").write_bytes(b"\x7fEL")
+        result=self.run_launcher();self.assertEqual(result.returncode,1,result.stdout)
+        self.assertIn("not an ELF executable",result.stdout)
+
+    def test_source_phases_logged_before_helpers(self):
+        self._menu_stub();self.env["WW_TEST_FIRST_STATUS"]="0"
+        result=self.run_launcher();self.assertEqual(result.returncode,0,result.stdout)
+        self.assertIn("WW launcher r2.4.1: starting",result.stdout)
+        self.assertIn(str(self.launcher),result.stdout)
+        self.assertIn("Launcher stage: loading "+str(self.control)+"/control.txt",result.stdout)
+        self.assertIn("executable header verified",result.stdout)
+        self.assertIn("Launcher menu: WW_MENU=1; WW_MENU_HOTKEY=select",result.stdout)
+
+    def test_migration_refuses_symlink_options(self):
+        outside=self.root/"outside-options";outside.write_text(self.cfg)
+        (self.port/"options.conf").unlink();(self.port/"options.conf").symlink_to(outside)
+        result=self.run_launcher();self.assertEqual(result.returncode,1,result.stdout)
+        self.assertIn("refuses symlinked",result.stdout);self.assertEqual(outside.read_text(),self.cfg)
+
+    def test_arm_builder_builds_all_new_ctest_targets(self):
+        script=(ROOT / "tools/build.sh").read_text()
+        for target in ("ww-menu-tests","ww-starlet-card-tests","ww-starlet-transform-tests"):
+            self.assertIn(target,script)
 
 if __name__ == "__main__": unittest.main()

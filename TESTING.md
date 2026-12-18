@@ -1,4 +1,4 @@
-# Revision 2.2 testing
+# Revision 2.4 testing
 
 Use the complete rebuilt R2.2 package, not the old executable with the new launcher.
 Keep your disc, settings, saves and cache. The source/build fingerprint changes, so
@@ -90,7 +90,7 @@ installer nor normal controller repair edits system drivers or controller databa
 exercise synthetic parsing/discovery/translation, controller policy and Python tools.
 The Python controller suite loads the installed SDL2 library and uses virtual devices.
 It cannot prove real-device stick direction, GPU output, audio or game correctness.
-See validation/r2.3/RESULTS.md for the recorded run and skipped/untested boundaries.
+See validation/r2.4.1/RESULTS.md for the recorded run and skipped/untested boundaries.
 
 ## R2.2 clock and artwork acceptance
 
@@ -111,7 +111,7 @@ then restart/rescan BananaUI. Check the library cover without launching the game
 A global gamelist artwork override may need manual correction for this entry;
 do not remove other games' metadata or a custom artwork selection unintentionally.
 The host tests verify metadata/path/preservation contracts, not image decoding or
-BananaUI rendering. See docs/R2_2_CLOCK_AND_COVER.md and validation/r2.3/RESULTS.md.
+BananaUI rendering. See docs/R2_2_CLOCK_AND_COVER.md and validation/r2.4.1/RESULTS.md.
 
 ## R2.3 face-button checks
 
@@ -122,3 +122,23 @@ items to X and Y to disambiguate. Check press/release and combined inputs, both
 sticks, target/trigger actions and reconnect. Do not infer this from the mapping
 string alone: it lists SDL bindings, not the later GameCube conversion. The new
 startup face-policy line makes the latter explicit.
+
+## R2.4 hardware acceptance checks
+
+1. Back up saves. R2.4.1 enables Select on the first launch. After that migration,
+   WW_MENU=0 may be used for a separate Starlet-only test. Verify all four
+   face buttons, both camera axes, trigger actions, a save/reload with correct date,
+   and the cover. Compare a warmed identical route, not startup averages.
+2. Check sea/indoor transitions, transparency, effects, arrows and Picto Box behavior.
+   This upgrade is not a claim that those paths are exhaustively validated.
+3. Enable the menu, pause the game with Start, then press Select. Check readable
+   navigation, volume/inversion settings, close/reopen and persistence across exit.
+   Resume the game's own pause screen separately afterward.
+4. Use a disposable test run with no unsaved progress to cancel and then confirm
+   Restart; verify a fresh launch, same saves and effective settings. Confirm Quit
+   returns to the ports library. Neither action is an automatic save.
+5. Native-menu reset/quit tests here are model/helper tests; physical key handling,
+   SDL display restoration and integration timing still need handheld confirmation.
+
+The existing card recovery tests simulate complete and partial temporary writes
+without game data. Do not intentionally cut power while writing your real save.

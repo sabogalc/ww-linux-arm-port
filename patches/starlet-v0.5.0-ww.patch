@@ -1,0 +1,205 @@
+--- a/include/starlet/host/controllers.hpp
++++ b/include/starlet/host/controllers.hpp
+@@ -4,6 +4,9 @@
+ 
+ #include <functional>
+ #include <memory>
++#include <string>
++
++struct _SDL_GameController;
+ 
+ namespace starlet::host {
+ 
+@@ -20,7 +23,10 @@
+     using Log = std::function<void(const char* line)>;
+ 
+     // slots: how many controllers the game reads, 1 to 4.
+-    explicit Controllers(unsigned slots = 1, Log log = nullptr);
++    // WW r2 (2026-12-15): optional mapping policy, called on attach/reconnect.
++    // Empty return keeps the original; no global firmware database is changed.
++    using Mapping = std::function<std::string(const char* mapping, int raw_axes)>;
++    explicit Controllers(unsigned slots = 1, Log log = nullptr, Mapping mapping = nullptr);
+     ~Controllers();
+     Controllers(const Controllers&) = delete;
+     Controllers& operator=(const Controllers&) = delete;
+@@ -37,4 +43,13 @@
+     std::unique_ptr<Impl> impl_;
+ };
+ 
++// WW r2.1 (2026-12-16): apply a per-device mapping, then reopen the controller
++// by instance ID. SDL may add a CRC-specific mapping without remapping an already
++// open generic handle. On a reopen failure controller becomes null. The caller
++// owns the returned handle. Call on the SDL input/event thread, before sampling.
++// True means both requested camera bindings were read back and verified; it does
++// not certify that the physical stick produces events.
++bool apply_controller_mapping(_SDL_GameController*& controller, const std::string& mapping,
++                              Controllers::Log log = nullptr);
++
+ }
+--- a/src/disc/CMakeLists.txt
++++ b/src/disc/CMakeLists.txt
+@@ -1,14 +1,26 @@
+-# RVZ groups are Zstandard frames. The pinned decoder is linked statically, since some
+-# handheld firmware ships no libzstd.
+-set(STARLET_ZSTD_DIR "${PROJECT_SOURCE_DIR}/third_party/zstd/lib")
+-if(NOT EXISTS "${STARLET_ZSTD_DIR}/zstd.h")
+-    message(FATAL_ERROR "third_party/zstd is missing; run git submodule update --init third_party/zstd")
++# WW r1 modification: a static decoder from the build sysroot is an explicit option.
++# No libzstd shared object is shipped or required on the handheld.
++option(WW_SYSTEM_ZSTD "Use the sysroot static libzstd instead of the missing submodule" ON)
++if(WW_SYSTEM_ZSTD)
++    find_path(WW_ZSTD_INCLUDE_DIR zstd.h REQUIRED)
++    find_library(WW_ZSTD_STATIC_LIBRARY NAMES libzstd.a REQUIRED)
++    add_library(starlet_zstd STATIC IMPORTED GLOBAL)
++    set_target_properties(starlet_zstd PROPERTIES
++        IMPORTED_LOCATION "${WW_ZSTD_STATIC_LIBRARY}"
++        INTERFACE_INCLUDE_DIRECTORIES "${WW_ZSTD_INCLUDE_DIR}")
++else()
++    # RVZ groups are Zstandard frames. The pinned decoder is linked statically, since some
++    # handheld firmware ships no libzstd.
++    set(STARLET_ZSTD_DIR "${PROJECT_SOURCE_DIR}/third_party/zstd/lib")
++    if(NOT EXISTS "${STARLET_ZSTD_DIR}/zstd.h")
++        message(FATAL_ERROR "third_party/zstd is missing; run git submodule update --init third_party/zstd")
++    endif()
++    file(GLOB starlet_zstd_sources "${STARLET_ZSTD_DIR}/common/*.c" "${STARLET_ZSTD_DIR}/decompress/*.c")
++    add_library(starlet_zstd STATIC ${starlet_zstd_sources})
++    target_include_directories(starlet_zstd SYSTEM PUBLIC "${STARLET_ZSTD_DIR}")
++    target_compile_definitions(starlet_zstd PRIVATE ZSTD_DISABLE_ASM=1 ZSTD_LEGACY_SUPPORT=0)
++    set_target_properties(starlet_zstd PROPERTIES C_STANDARD 99)
+ endif()
+-file(GLOB starlet_zstd_sources "${STARLET_ZSTD_DIR}/common/*.c" "${STARLET_ZSTD_DIR}/decompress/*.c")
+-add_library(starlet_zstd STATIC ${starlet_zstd_sources})
+-target_include_directories(starlet_zstd SYSTEM PUBLIC "${STARLET_ZSTD_DIR}")
+-target_compile_definitions(starlet_zstd PRIVATE ZSTD_DISABLE_ASM=1 ZSTD_LEGACY_SUPPORT=0)
+-set_target_properties(starlet_zstd PROPERTIES C_STANDARD 99)
+ 
+ find_package(Threads REQUIRED)
+ add_library(starlet_disc STATIC
+--- a/src/host/controllers.cpp
++++ b/src/host/controllers.cpp
+@@ -24,6 +24,32 @@
+ }
+ 
+ constexpr unsigned max_slots = 4;
++
++// SDL's mapping text may reorder metadata or append a CRC field. Compare camera
++// bindings by name rather than comparing the complete mapping string.
++std::string mapping_field(const std::string& text, const std::string& key) {
++    const auto first = text.find(',');
++    const auto second = first == std::string::npos ? first : text.find(',', first + 1);
++    if (second == std::string::npos) return {};
++    std::string value;
++    for (std::size_t pos = second + 1; pos < text.size();) {
++        const auto end = text.find(',', pos);
++        const auto item = text.substr(pos, end == std::string::npos ? end : end - pos);
++        const auto colon = item.find(':');
++        if (colon != std::string::npos && item.substr(0, colon) == key)
++            value = item.substr(colon + 1);
++        if (end == std::string::npos) break;
++        pos = end + 1;
++    }
++    return value;
++}
++
++struct JoystickLock {
++    JoystickLock() { SDL_LockJoysticks(); }
++    ~JoystickLock() { SDL_UnlockJoysticks(); }
++    JoystickLock(const JoystickLock&) = delete;
++    JoystickLock& operator=(const JoystickLock&) = delete;
++};
+ 
+ bool bound(SDL_GameController* controller, SDL_GameControllerAxis axis) {
+     return SDL_GameControllerGetBindForAxis(controller, axis).bindType != SDL_CONTROLLER_BINDTYPE_NONE;
+@@ -48,9 +74,57 @@
+ 
+ }
+ 
++// WW r2.1 (2026-12-16): SDL AddMapping may succeed without changing the
++// current handle: adding a CRC-specific entry does not refresh a generic entry's
++// users. Reopening resolves the new entry. Never report success from its return
++// code alone, and never substitute another device if this one disappears.
++bool apply_controller_mapping(SDL_GameController*& controller, const std::string& requested,
++                              Controllers::Log log) {
++    const auto say = [&](const std::string& message) { if (log) log(message.c_str()); };
++    if (!controller || requested.empty()) return false;
++    const JoystickLock lock;
++    SDL_Joystick* joystick = SDL_GameControllerGetJoystick(controller);
++    const SDL_JoystickID instance = SDL_JoystickInstanceID(joystick);
++    const int added = SDL_GameControllerAddMapping(requested.c_str());
++    if (added < 0) {
++        say(std::string("WARNING: controller mapping update failed: ") + SDL_GetError());
++        return false;
++    }
++    SDL_GameControllerClose(controller);
++    controller = nullptr;
++    for (int index = 0; index < SDL_NumJoysticks(); ++index) {
++        if (SDL_JoystickGetDeviceInstanceID(index) == instance) {
++            controller = SDL_GameControllerOpen(index);
++            break;
++        }
++    }
++    if (!controller) {
++        say(std::string("WARNING: controller disappeared or could not reopen after mapping update: ") + SDL_GetError());
++        return false;
++    }
++    char* text = SDL_GameControllerMapping(controller);
++    const std::string effective = text ? text : "";
++    SDL_free(text);
++    const std::string x = mapping_field(effective, "rightx");
++    const std::string y = mapping_field(effective, "righty");
++    const bool verified = !x.empty() && !y.empty() &&
++        x == mapping_field(requested, "rightx") && y == mapping_field(requested, "righty") &&
++        bound(controller, SDL_CONTROLLER_AXIS_RIGHTX) && bound(controller, SDL_CONTROLLER_AXIS_RIGHTY);
++    if (verified) {
++        say("Controller: camera bindings verified after reopen: rightx=" + x + ", righty=" + y);
++    } else {
++        say("WARNING: camera mapping NOT verified after reopen; requested rightx=" +
++            mapping_field(requested, "rightx") + ", righty=" + mapping_field(requested, "righty") +
++            "; active rightx=" + x + ", righty=" + y +
++            ". Check mapping priority and raw-axis availability; no camera success is assumed.");
++    }
++    return verified;
++}
++
+ struct Controllers::Impl {
+     unsigned slots = 1;
+     Log log;
++    Mapping mapping_policy; // WW r2, 2026-12-15: port-owned controller policy.
+     std::array<SDL_GameController*, max_slots> open{};
+     mutable std::mutex mutex;
+     std::array<Gamepad, max_slots> latest{};
+@@ -100,6 +174,21 @@
+             }
+             open[slot] = controller;
+             char* mapping = SDL_GameControllerMapping(controller);
++            // WW r2, 2026-12-15: apply a capability-based policy after SDL has
++            // resolved environment/database mappings, also on hotplug.
++            if (mapping_policy && mapping) {
++                const int axes = SDL_JoystickNumAxes(SDL_GameControllerGetJoystick(controller));
++                const auto replacement = mapping_policy(mapping, axes);
++                if (!replacement.empty() && replacement != mapping) {
++                    // Replacing the handle is essential for generic -> CRC-specific
++                    // mappings. Both the slot and local pointer must follow it.
++                    apply_controller_mapping(controller, replacement, log);
++                    open[slot] = controller;
++                    SDL_free(mapping);
++                    mapping = controller ? SDL_GameControllerMapping(controller) : nullptr;
++                }
++            }
++            if (!controller) { SDL_free(mapping); continue; }
+             const char* name = SDL_GameControllerName(controller);
+             say("Controller " + std::to_string(slot + 1) + ": " + (mapping ? mapping : name ? name : "unnamed"));
+             SDL_free(mapping);
+@@ -129,10 +218,11 @@
+     }
+ };
+ 
+-Controllers::Controllers(unsigned slots, Log log) : impl_(std::make_unique<Impl>()) {
++Controllers::Controllers(unsigned slots, Log log, Mapping mapping) : impl_(std::make_unique<Impl>()) {
+     if (slots < 1 || slots > max_slots) throw std::invalid_argument("controllers: 1 to 4 slots");
+     impl_->slots = slots;
+     impl_->log = std::move(log);
++    impl_->mapping_policy = std::move(mapping);
+     if (SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER) != 0)
+         throw std::runtime_error(std::string("SDL game controllers: ") + SDL_GetError());
+ }

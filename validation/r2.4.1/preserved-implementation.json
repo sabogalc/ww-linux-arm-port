@@ -1,0 +1,1814 @@
+{
+  "vendor/gekko/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "7aec77af3789e6a821bd20aaf82f9fbe9d30c7e19657a185c3a031d3ced63e1a"
+  },
+  "vendor/gekko/.gitmodules": {
+    "unchanged_from_r24": true,
+    "sha256": "589ebf5f26407f98e9ffbdd26aea5dccaf48950500fd31bec894bff153e39508"
+  },
+  "vendor/gekko/README.md": {
+    "unchanged_from_r24": true,
+    "sha256": "99a54d24864c1406c4943ce2a3e0fd9a13fba2989d7b13e357182af2d80e249a"
+  },
+  "vendor/gekko/.gitignore": {
+    "unchanged_from_r24": true,
+    "sha256": "2959d2d7be310ffe3f3c885373cefd2f960fdc5e7282d7f0ddd17287b46d644f"
+  },
+  "vendor/gekko/LICENSE": {
+    "unchanged_from_r24": true,
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  "vendor/gekko/CONTRIBUTING.md": {
+    "unchanged_from_r24": true,
+    "sha256": "2515d0c8c5b4ae460d025a94e35b92967c6d8c1a808a7e2be1df6d16b77024f3"
+  },
+  "vendor/starlet/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "3f57e2caf08ab2bd4aa8a5bfe3b9aac21e6379babe45503ea4c84a966870bd02"
+  },
+  "vendor/starlet/.gitmodules": {
+    "unchanged_from_r24": true,
+    "sha256": "359a4197127e69bcaeff3d9899b0272c99d48c59abb51ed281a8691d6dcf6585"
+  },
+  "vendor/starlet/README.md": {
+    "unchanged_from_r24": true,
+    "sha256": "b8c9b161337a12edb1c2581d712cfdcdc99ce5978676bdf828da3839ea8ebbd2"
+  },
+  "vendor/starlet/.gitignore": {
+    "unchanged_from_r24": true,
+    "sha256": "020c2606e8ed484089c2083e0be438b9d0736bee1558a6b76af0d58bd23f69cf"
+  },
+  "vendor/starlet/LICENSE": {
+    "unchanged_from_r24": true,
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  "vendor/starlet/CONTRIBUTING.md": {
+    "unchanged_from_r24": true,
+    "sha256": "4dc1c2dcee2b9996f82351e9bedb2c90cca1c00b1a2cab8e6f23511142d09100"
+  },
+  "vendor/starlet/tools/replay-all.sh": {
+    "unchanged_from_r24": true,
+    "sha256": "5d24d8bf9db4f3f49c2ae53130b07f0ca39640def2e5e45de0b7e0d79c2db5a5"
+  },
+  "vendor/starlet/docs/Discs-and-memory-cards.md": {
+    "unchanged_from_r24": true,
+    "sha256": "693d1fd48cfa02f8e3e565882a3f1f19700643ef30444e2a7cc8042c24eb9337"
+  },
+  "vendor/starlet/docs/OS-and-GX-FIFO.md": {
+    "unchanged_from_r24": true,
+    "sha256": "a018eeef064cb2c3cf229f800fb87f13d4ba3a167cc47c7da5f5a16407d1d12c"
+  },
+  "vendor/starlet/docs/_Sidebar.md": {
+    "unchanged_from_r24": true,
+    "sha256": "463ef53e6c52bc891a4415c3e69aeb88db9baf3cc73f61160675cd09e9040470"
+  },
+  "vendor/starlet/docs/GLES-renderer.md": {
+    "unchanged_from_r24": true,
+    "sha256": "d5a137f06b5d1c680c13092507ef552b44266ef37a4ff511d821dabb1a401cd5"
+  },
+  "vendor/starlet/docs/Replay-traces.md": {
+    "unchanged_from_r24": true,
+    "sha256": "949e432914b01d1d5263ba7a03d7b21e315c7767abbe7ce98ec4de65df20a216"
+  },
+  "vendor/starlet/docs/DSP-microcode.md": {
+    "unchanged_from_r24": true,
+    "sha256": "c595b1aaa5cb8fbfde34f208c66f7d97ff219dd3ff6ed93b616e91fd57a7f545"
+  },
+  "vendor/starlet/docs/GX-model.md": {
+    "unchanged_from_r24": true,
+    "sha256": "fb3097b01bc108e99edf46ccb61c605a234dc78ce7acbac2c975b5eaa654ae09"
+  },
+  "vendor/starlet/docs/Aurora-integration.md": {
+    "unchanged_from_r24": true,
+    "sha256": "65e63d305310574ed1a1a5b30ac74c6161dca7cd1d85731d5dec10432fb2429b"
+  },
+  "vendor/starlet/docs/Host-services.md": {
+    "unchanged_from_r24": true,
+    "sha256": "bbb51037a1a5d74e549f2bf7f4073ed30f05d7415d187e2aa46f6533e4c816f5"
+  },
+  "vendor/starlet/docs/Home.md": {
+    "unchanged_from_r24": true,
+    "sha256": "d42211d015701f54fa3d316f127585c3760a2caf0083b3307d661a1052d9ea35"
+  },
+  "vendor/starlet/docs/DSP-replay.md": {
+    "unchanged_from_r24": true,
+    "sha256": "47dcbcb71f5e640acc65a34837a406eb08d37a0b3b13e96888e96353c8e65264"
+  },
+  "vendor/starlet/docs/SDK-services.md": {
+    "unchanged_from_r24": true,
+    "sha256": "5326d49cc6c97959fcdae9f1aa9731216f8a74725ea74bb86dfc84cf78e96d1c"
+  },
+  "vendor/starlet/assets/starlet-transparent.svg": {
+    "unchanged_from_r24": true,
+    "sha256": "b3d9c01337b59da531ff5cc07aa2f6881a9bfa3509ce6295fe2eaee16753a1dc"
+  },
+  "vendor/starlet/assets/starlet-light.svg": {
+    "unchanged_from_r24": true,
+    "sha256": "ea256b735210b85dd881a73a6119f06adeb2f94f53d9b97b9c57d779a5828e53"
+  },
+  "vendor/starlet/integrations/aurora/aurora-hooks-gles-fork.patch": {
+    "unchanged_from_r24": true,
+    "sha256": "d17206ffbfa36a753d93cd4d4b69382e496332fe481010988063876b461ef7b5"
+  },
+  "vendor/starlet/integrations/aurora/README.md": {
+    "unchanged_from_r24": true,
+    "sha256": "fd88118e21320b6d54515cfbf103bfd417b9952e605a73ddb26264061f2246f7"
+  },
+  "vendor/starlet/integrations/aurora/aurora-hooks-upstream-5179721.patch": {
+    "unchanged_from_r24": true,
+    "sha256": "0f79c4851e597f0fcb8e312ddd8024c36c878bde4608fd45b4296a67a386b013"
+  },
+  "vendor/starlet/integrations/aurora/aurora-hooks-upstream.patch": {
+    "unchanged_from_r24": true,
+    "sha256": "83dc5f8f2ed21d961bbd04fc105e23e9fee5942dfcd6fc3c01c3fe2c99006ee0"
+  },
+  "vendor/starlet/integrations/aurora/aurora-hooks-upstream-3227d76.patch": {
+    "unchanged_from_r24": true,
+    "sha256": "5636bc4a43c242c1e5fa45f6e7380049ff26f4682f5d73f81cbadf8468f3b9a2"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/rmlui.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d5dd44fb0ba76e0eb8ec4aec8c2b36bcb88d4287844d2ee39e4e9c3a671a6c14"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/rmlui_recording.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "e5dec1600642de4f2792cfb2b52e137b4d959cee0ae2a139ba2a69c405383997"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/texture_convert.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "2dc291df78a101b390b0f7ff7baaea21f9a579ee1fc9dd0492143680c0721732"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/issues.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "b70f9f86b9d03ea00f52f169b2d6e870665be06c37f7d7c0ab16db3c2239b03f"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/overlay.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "544fb673d03f66b48de27fabfaa7eeba212b2712fed6c9b84cfedd7704c55855"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/rmlui_gl.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "6bd283d71787c883e5ee17cd45a2dbeae773c723b61e6d450dc28794f2d5439d"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/aurora_stream.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "89044f5bbf9dc70ac8a6f1c8229c3f6f58d600b9c15c58119e44c06dbd664465"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/rmlui_recording.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "66eeeb187744c7c9b8867721b3abc1aa6e43366b9fbea50f92dcdfcf1d96b531"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/aurora_stream.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "4e12213404b48594bcef99ce8569c3b13c670eefbfc223fa420cbb3975412065"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/aurora_commands.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "690ba4d47d8943d67d244572c75eff71da5b07c540a51ff20d3410e7fa378909"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/texture_writes.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d7c57a1165e99b96b4ef9663834c27f6c5833a35d5c9e7233218f6a074dbab6c"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/rmlui.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "7289db1d939fff73d262212d06d61d328f24d53c1dd0d769420b4680821c1740"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/aurora_host.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "a696b0f1b1429e51bd0d4c6dfc82df46ae8b60f3537a6a03a466253bfb8e039c"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/host_memory.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "817facb28698e621d281419ec3029c695a1ad9cdca977ed9fbe3f3f35633f904"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/host_memory.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "8b3ea80deff2618ba190b25f7589c3f8fcfe6d65ef518e3a1d406c03189d02c4"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/rmlui_resources.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "5e63e718c1972d25c1a2ca2dac32ff903fb0c0ced82b8b48bba907a46bd77ade"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/ui_blur.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d2bebb7e53467a65a3e2c8e50474a7c7e898b45eb10a448e78f972fec28d3f7e"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/issues.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "4306f098dd2cc7636055acc67116250ddc3d3920b3facde94959c25cc4240056"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/direct_limits.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "1e9643f908eaecd1c6aa901f857f84b2a2b2193ceae2783ae369dc5cfcb30be3"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/texture_convert.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "df104c645e6796b94416a16415d206a5ee4a08f3312f0d4b7318ac7af25ca36d"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/overlay.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "a13364f059c2b82a68bcfe3a2ce35efc0a936e4c9576b1f72e39be9063b648e1"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/backend.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "4647c51a411d7019177acd03c2322e01f863414502b3ea47f5ed1bc73528e136"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/rmlui_shaders.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "5e44e8040e5b15c58aef38733ee7fe4ca4232f0c2e5e1e54da0449516218c991"
+  },
+  "vendor/starlet/integrations/aurora/starlet_backend/backend.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "3364f63ec65c3aa5cc17b9fd929dcea90d93fc3289ca7a79818242485f5c411e"
+  },
+  "vendor/starlet/.github/workflows/wiki.yml": {
+    "unchanged_from_r24": true,
+    "sha256": "8daca6ae378db0af2515c2931d8ed91db2f6a238b9714bf46730ad07e08a3cf4"
+  },
+  "vendor/starlet/.github/workflows/tests.yml": {
+    "unchanged_from_r24": true,
+    "sha256": "dbe98b7b4a6be92b8df81dfe06583592db0934712957e7bbdbbc40bc08893890"
+  },
+  "vendor/starlet/include/starlet/disc/sha1.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "37b9a16ddd989862b912c503be33c4b36ec55d8885895328f12dbb4d0b0f6541"
+  },
+  "vendor/starlet/include/starlet/disc/install.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "23f6956d2ce27425e9184c9078906eeec58afdae905154a96efcb7a9cb720d87"
+  },
+  "vendor/starlet/include/starlet/disc/fst.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "27de76b20067c21ba79d9bdcb63f98562d79deef6ce3df3565f9922705f776e4"
+  },
+  "vendor/starlet/include/starlet/disc/image.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "353a51a16d5b31d174c41171ee6b9509d02d4ca5846e269190296e3872800c10"
+  },
+  "vendor/starlet/include/starlet/os/profiler.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "41d7df6bcff4c9d132c1de89c9a23639cb85ce225bd76a786c3fddc4ef11d4e3"
+  },
+  "vendor/starlet/include/starlet/os/crash_report.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "9bac920d6d8094f64742ce9f8d6aaa3bf17429b913e5eda05ac2eca869828456"
+  },
+  "vendor/starlet/include/starlet/os/guest_cpu.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "8e73fc6a8c03ee36ff7a94b657b3bd9af06c9fb3ea3df588c5b2cf7dd06f8298"
+  },
+  "vendor/starlet/include/starlet/os/game_memory.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "6569356ba1d4fbf40304fae09da010d0e8f2b5acae6bbefd15e96b1ab446b0ff"
+  },
+  "vendor/starlet/include/starlet/os/host_allocation.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ce6df280b8d404d9da9351dc406c74e210fc4d8be3e28b3e3aa837b6f1dca6c3"
+  },
+  "vendor/starlet/include/starlet/os/thread_name.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "77005de1e0b2f5145744a9cc51ce297a213afab74d41db5db81361dbd645a546"
+  },
+  "vendor/starlet/include/starlet/os/os_core.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "f6a32fe15975d8020657645b88ee486c88d4ad5fee7258dfd9a10cc53e5e27cd"
+  },
+  "vendor/starlet/include/starlet/gx/efb_clear.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "7cfac8e8e7432ee40a306d94004194751f0fbb2cfa6d2171e03ad7658b56d175"
+  },
+  "vendor/starlet/include/starlet/gx/gpu_completion.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "bd50dc504267f56d0af188b89017c6f2a5897c716a7057daa438eb503ab4567f"
+  },
+  "vendor/starlet/include/starlet/gx/transform.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "592cb460c16adf31bf69ad62a025f739af115f9d5de090986263befe97d66ff2"
+  },
+  "vendor/starlet/include/starlet/gx/efb_format.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "b9645d2c64ae0f995659f85bcd19ae45eede9a871976afddc9b35c0888c37dd8"
+  },
+  "vendor/starlet/include/starlet/gx/sampling.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "f3b99befda751de8dfa9628d5b7eca7b9e7fe58ec5707ef0a8b1887b330add39"
+  },
+  "vendor/starlet/include/starlet/gx/texture.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "b33b98f636f87c161158325a81011e7aebf2cd1882be54c4efb52f2ed5a7cd12"
+  },
+  "vendor/starlet/include/starlet/gx/pixel.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ee43fcd6ac6aa5fac047ee31d4750f5ee33e9e8c667ece47fa8510177d3d5c2f"
+  },
+  "vendor/starlet/include/starlet/gx/efb_bloom.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "c000db4b93b51194cedb875a78a852c061926dbc7c5c1e47373e57233fa0f81e"
+  },
+  "vendor/starlet/include/starlet/gx/decoder.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "28e9cfc57b1ecef78c15de23ef25ba99869e57be0da19bd688d00101a3df7346"
+  },
+  "vendor/starlet/include/starlet/gx/raster.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "4816b7725fa761f79d324a3835ece3f2f25fe2fe7964c109ab6bdac0aa3a23ca"
+  },
+  "vendor/starlet/include/starlet/gx/texture_copy.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d0e651a69fa5e9e62665bd9fddf3600ace9ea19252e15fceec03796877053f75"
+  },
+  "vendor/starlet/include/starlet/gx/draw.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ad97c6ec91d7830957e72d37633628e1274b523ffff178d1945d0d42e74c9b21"
+  },
+  "vendor/starlet/include/starlet/gx/state.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "aca8aed517a79f76704c9ed31b6241b5d695b3c64028ac3360fad40a2ac73e42"
+  },
+  "vendor/starlet/include/starlet/gx/indirect.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "0b508c028a3fc433c572498976973ebda2251f535a2b6674f5191ca464a774f7"
+  },
+  "vendor/starlet/include/starlet/gx/vertex.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "e6249d71ee47c6ffec3ed839e71546884ccb986dd8f47163caf18ac1528539f8"
+  },
+  "vendor/starlet/include/starlet/gx/tev.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "319c1999982eafbe4e5022178ee306cdf8c758df06457e862e17d9c1a33fdb35"
+  },
+  "vendor/starlet/include/starlet/gx/efb_peek.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d7192bdbad4e8ae3ffbc50c972b378f68396cc7110f8c7683ab29eb65303da33"
+  },
+  "vendor/starlet/include/starlet/gx/fast_shader.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "36ad236b705bd2396e1e5997bb86eceb8cd738e0722d3dba4741677f7232b32d"
+  },
+  "vendor/starlet/include/starlet/gx/vertex_stream.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "5866916c087e4a84aaa755fc4453e384bc69cbde3a2e154df7bf728b4db97b1b"
+  },
+  "vendor/starlet/include/starlet/gx/sync_stats.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d88aa00108647a5df157f0aa126ac001eceae111c2a680becd1424f714c75f32"
+  },
+  "vendor/starlet/include/starlet/gx/display_copy.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ce150406244f239d7e5620a07d0d3cdab75d7e64a4608ecef0e24a27dfb9b7bc"
+  },
+  "vendor/starlet/include/starlet/gx/line_point.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "239ca5ceb34bb7d83ce1aabbe32062b9f9da4706b03422a718860bf8e8914c92"
+  },
+  "vendor/starlet/include/starlet/gx/depth.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "85202c90f9c5a6a90a9e5f89fc4f4f13a614dd41d85a32658119feb91c71b808"
+  },
+  "vendor/starlet/include/starlet/gx/direct.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "64fd1ad59fa9efb34804193afd113c0265a3322133fc3a6a1944e4bfab9a0027"
+  },
+  "vendor/starlet/include/starlet/ios/ios.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "3403d36e9fa9685591a3c5938d34576b3338ed8eb0bc9a793ded4fbf1ea2b5e5"
+  },
+  "vendor/starlet/include/starlet/dsp/coef_rom.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "e06cda9823ccde7aca7593ccae99f2efa24c94ec26c746968069609d2f414162"
+  },
+  "vendor/starlet/include/starlet/dsp/microcode.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "24e039ec68ce2f6566c459b8f2c43224c214c7da49ab7459e0f7bddbcddf36aa"
+  },
+  "vendor/starlet/include/starlet/dsp/recording.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "84bbef35725099fc236076a08e77320830eea9535a44d382076b2343a72c1a6a"
+  },
+  "vendor/starlet/include/starlet/compat/ppc_intrinsics.h": {
+    "unchanged_from_r24": true,
+    "sha256": "97473e950472dc42c376e9acfabe6996d84d424e5f9f6006aa840ffb31f2cf34"
+  },
+  "vendor/starlet/include/starlet/compat/ppc_paired.h": {
+    "unchanged_from_r24": true,
+    "sha256": "b12ad5e1121e73e2cacc88e0d522b8e82659003680a98beadcc3f08a9578a381"
+  },
+  "vendor/starlet/include/starlet/compat/big_endian.h": {
+    "unchanged_from_r24": true,
+    "sha256": "620cd57054e22071cd51e2f0f2802c5d345b2a7ce4243a1624a5a953e368c847"
+  },
+  "vendor/starlet/include/starlet/compat/gqr.h": {
+    "unchanged_from_r24": true,
+    "sha256": "2cb4ce37715660b88d9f2fe578ea52534c8d013651702505cdbdafd9d84ac371"
+  },
+  "vendor/starlet/include/starlet/compat/gx_fifo.h": {
+    "unchanged_from_r24": true,
+    "sha256": "be3d3345b5b3865077e757128df1f6bfa4005729026595a76f92ead6aef4fd63"
+  },
+  "vendor/starlet/include/starlet/compat/ppc_float.h": {
+    "unchanged_from_r24": true,
+    "sha256": "6e1eb47f9c165bfd5f8013b573405cee2e1e398925bab17bad9e2b75353cdaff"
+  },
+  "vendor/starlet/include/starlet/host/controllers.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d7ac94c816b7c9083d74c49a854a6829b04cf17fb67377a6e50719e10a66f632"
+  },
+  "vendor/starlet/include/starlet/host/quit.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "975343fdefeab2a23a9bdf71aafaf6ef4d7dffb659f0e2a0e066cab4e00af169"
+  },
+  "vendor/starlet/include/starlet/host/audio_output.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "79a6f6a01f844d8debca7c15aff16c7f65045d875d5244cbff456a410e14bffa"
+  },
+  "vendor/starlet/include/starlet/host/pad.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "f33aed4055a036d8a23f57cca0c64670883e53c255be49806315210e2945156d"
+  },
+  "vendor/starlet/include/starlet/dvd/dvd.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "a7b61d0191e17b004a658d1dbc3e5dadf3ca7cc835b475f9f0665bdf829df939"
+  },
+  "vendor/starlet/include/starlet/pad/pad.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "3b5e6262bcc16f130ae7b2ed72021e312a4fce9ccb6f96c3178ac7b55ce5855e"
+  },
+  "vendor/starlet/include/starlet/ar/ar.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "6a06327e99d1bcf695ccbd53a109f54099f4742a7f63b459bc5634bf007de056"
+  },
+  "vendor/starlet/include/starlet/card/card.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "eba7175e3c970217f4e04c7d862efb56cfaa4a5b66bd7556fcd68d6234477afc"
+  },
+  "vendor/starlet/include/starlet/card/sdk.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d8209cf5f7dee5c9eea289f2b0e4b35eea8d535124ecc784b198c921bf0ca63c"
+  },
+  "vendor/starlet/include/starlet/card/format.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "91c8b9fabf4652e112747d38e468c6a3d46a6fff25415b9c6fa73d311e0d10e5"
+  },
+  "vendor/starlet/include/starlet/gx_fifo/gpu.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "e0c25d004405a917fc63c9c4120402548b6ed6fd342fc2c6e7450e9531a95a25"
+  },
+  "vendor/starlet/include/starlet/gx_fifo/gles_renderer.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "7b27aa85bcdac9dca83e0bc65246ee79271bb752777bf6a347dea94783f1d98c"
+  },
+  "vendor/starlet/include/starlet/gx_fifo/video.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ee54aaa757d430d62019da7aaf39ad136b48ce142ff328eb2db3cbaad54ffc3e"
+  },
+  "vendor/starlet/include/starlet/gx_fifo/frame_trace.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "4b085164ee8948bd59d36dfb2b5560250dae2200327a9cfa6425f9e08d0dfa33"
+  },
+  "vendor/starlet/include/starlet/gx_fifo/renderer.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "21972170bacce021b4f914d2d5304687fb247ab7173844a317ce87f9eeb90941"
+  },
+  "vendor/starlet/include/starlet/sdk/ar.h": {
+    "unchanged_from_r24": true,
+    "sha256": "cfa195fb948766b0eef2e5333341d8cdf837d42b76e3de6d55a8841db42d79c1"
+  },
+  "vendor/starlet/include/starlet/sdk/thp.h": {
+    "unchanged_from_r24": true,
+    "sha256": "ecc0593e1fb2bf31084a1a12f8dee974b8d07ae74abb8aaf828c4388f3c93430"
+  },
+  "vendor/starlet/include/starlet/sdk/pad.h": {
+    "unchanged_from_r24": true,
+    "sha256": "f59365d278bf9cadf95c5acf45f5f1cec432534fc9d18bdb18a16ccb121890aa"
+  },
+  "vendor/starlet/include/starlet/sdk/gx.h": {
+    "unchanged_from_r24": true,
+    "sha256": "5def4b2957cf04a5074b47df394fdc295fbecb7dd381b62c95a4a2964408ca8f"
+  },
+  "vendor/starlet/include/starlet/sdk/card.h": {
+    "unchanged_from_r24": true,
+    "sha256": "33d45905ca24a39663a95ace2ae3a7fa6615e9e463e78f01c5664a81892cb5c1"
+  },
+  "vendor/starlet/include/starlet/sdk/ai.h": {
+    "unchanged_from_r24": true,
+    "sha256": "f707e29bf849be968e16d66235f6cbeccaa0d8e4a9d0f803a041159a5b8f7f5b"
+  },
+  "vendor/starlet/include/starlet/sdk/os.h": {
+    "unchanged_from_r24": true,
+    "sha256": "bd25da379e848427f16efa3ae7b4af0642c5f78b4630e2446361b55bcacb97d5"
+  },
+  "vendor/starlet/include/starlet/sdk/dvd.h": {
+    "unchanged_from_r24": true,
+    "sha256": "e97b6e75117e06981b82d4a33ca5c1a7b18673b1ff5c751890f4115f7be8e4e6"
+  },
+  "vendor/starlet/include/starlet/sdk/nand.h": {
+    "unchanged_from_r24": true,
+    "sha256": "3ac4ff380dd32f764cae989f835d4b282128b113b7bb37c7fe61b715b054501a"
+  },
+  "vendor/starlet/include/starlet/sdk/vi.h": {
+    "unchanged_from_r24": true,
+    "sha256": "9d38c7033635bdbbd32c1939d89ec5446070ae9eabbab8a0e7604ea79c3740d4"
+  },
+  "vendor/starlet/include/starlet/sdk/ax.h": {
+    "unchanged_from_r24": true,
+    "sha256": "6ac72c455dce510fa504bb053b089e418bb4dce4ba5e6bd33e74bb2878a7e58f"
+  },
+  "vendor/starlet/include/starlet/nand/nand.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "86f295cff5fab80059279aa8faaf56fca43fea3717fe73e345e5c2a8b9c868e8"
+  },
+  "vendor/starlet/include/starlet/thp/thp.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "b1506a86ccddd68eccc554f9724cbe3d453926a025021fc832d282a0014d1a26"
+  },
+  "vendor/starlet/include/starlet/ax/diagnostics.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "f3e98d89f3bb09650cf65a928363faad738833900412e907ed9cbe312e6d9e18"
+  },
+  "vendor/starlet/include/starlet/ax/diagnostics_feed.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "28905ffed19804c50f95386d992a7f97206817704b84b33581d7cd20534d6163"
+  },
+  "vendor/starlet/include/starlet/ai/ai.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d541da4ff215deb15f69cef3df08f27afeb1ead73624c1e3e826c1ebc0a15e27"
+  },
+  "vendor/starlet/include/starlet/ai/platform.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "f3b1df837f3912ba97470a3dd67f1be3e1084634f68c3e53d41a94127ecebfbc"
+  },
+  "vendor/starlet/include/starlet/gx/gles/program_list.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "fe6f20196332a42cd2c9277b2810e434a1db5ca4aefca6c6e138d381b49783f1"
+  },
+  "vendor/starlet/include/starlet/gx/gles/program_cache.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "582103df11f6f07144d1576b6f028b2e261e10f62cb10164f62375e83938d2e5"
+  },
+  "vendor/starlet/include/starlet/gx/gles/program_builder.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "9558795bd5b1f6ab6934d9ccd011207dad4144874fb7c609c5b07354ad73221f"
+  },
+  "vendor/starlet/include/starlet/gx/gles/renderer.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "32ddfec90238b8cd5519bee5aebbcba23a6b80116e3d5e2460f3d202516dc2b1"
+  },
+  "vendor/starlet/include/starlet/gx/gles/direct.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "54454c66c975fd0b11139035b146dd1fe75e0a45ca63aad02db77b488e29fa1e"
+  },
+  "vendor/starlet/docs/adr/0001-gpu-resident-texture-copies.md": {
+    "unchanged_from_r24": true,
+    "sha256": "170194ab18f9f5ae839359890899b0252cdf74e964c4dda75486e797175b2b36"
+  },
+  "vendor/starlet/src/disc/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "45d7c164cfc778030c66bdfc9787abdb8ce01f3b4c2fcd8a1ded4436ddd10ac8"
+  },
+  "vendor/starlet/src/disc/image.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "05599d304897acde494bc960d905981ac66c0f5e9965e69435f3fdc50800f0c6"
+  },
+  "vendor/starlet/src/disc/install.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "fd7d3531d3b53379cb20e62e4357c21ff3810b4e191edb0a818f02d9e12ecbff"
+  },
+  "vendor/starlet/src/disc/fst.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "8fffcd3643cee0a60b35cba60c5e16670122a2e8fbd6ab04471a2089cfcf249e"
+  },
+  "vendor/starlet/src/disc/sha1.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ff526a8c98cc050f9f294c52a9f494fb19106fb65433d4f068121ec193523586"
+  },
+  "vendor/starlet/src/os/os_misc.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "14d5c16d155ff1d3be4d23e981a5b729fa0e47937e9a3b38ad48bb5b1e23c6d8"
+  },
+  "vendor/starlet/src/os/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "91c74cae7bd3ca45689dc37c05bea977d435490a7a9fa44d98966bd82f938026"
+  },
+  "vendor/starlet/src/os/fiber.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "4026a537f49bc98e887106dd1e78848f07575ade7442f9897863b220b2cdc1cf"
+  },
+  "vendor/starlet/src/os/guest_cpu.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "5a30e1fe7aa300d0f3a874af86e0147e348db4b389ca5fbea9fbb0e59a893de9"
+  },
+  "vendor/starlet/src/os/async_interrupts.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "aec37455b41658ff4982d94faf4be26559d6609b262f8766168516d736c1ecc2"
+  },
+  "vendor/starlet/src/os/game_memory.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "f987f9c6913de844219b9a3cf555e616908372a376c850a79096095ba95708d4"
+  },
+  "vendor/starlet/src/os/profiler.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "179975c0cd6169196e1e28baa7212e72644621c4728714bc3646c94335891e89"
+  },
+  "vendor/starlet/src/os/async_interrupts.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "6a0f04c97db255643dd36254e1420fe045ae01a77fad1105833d54e93d29bf3f"
+  },
+  "vendor/starlet/src/os/fiber.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "a75b900044a12e4a09ae832b77d3762e54e4617f1beb29524923a53228c885c9"
+  },
+  "vendor/starlet/src/os/host_allocation.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "aaafa51a15bde44d3b6c1551668d8d010f71d6d9ea7a37d31a17f21ca4d05bfd"
+  },
+  "vendor/starlet/src/os/os_core.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "7220d877745476b07292e24da6c261be0272dbc94743054ce4dec17ee9f1da06"
+  },
+  "vendor/starlet/src/os/crash_report.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ce38cdadaf6649275e9722e2315ba7fab40df3c49cd15225f6337625111284ea"
+  },
+  "vendor/starlet/src/gx/depth.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "73282cda59f187e87551770759b510528fd8f186c33b03d581cc04a3b37beba1"
+  },
+  "vendor/starlet/src/gx/tev.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "e752437819694bf8fba9635f997975f06cc3591e469aae94d3c703e410b296ae"
+  },
+  "vendor/starlet/src/gx/pixel.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "579358c47f5d2b20cad241508f874bbfd6d3cdb3539a7124dee51c6f22eb5586"
+  },
+  "vendor/starlet/src/gx/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "64bab8ac99764e2cbdcc20f585479e691d429461f951c27a1c9e46c5f4947d7c"
+  },
+  "vendor/starlet/src/gx/direct.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "7c157733660287c6bded2b2f6ade508067db1d70f37e3ca234ec447352574919"
+  },
+  "vendor/starlet/src/gx/sampling.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "31d4de875fe95e91f7dbed0dfb07a34d24b0477aaa7494307a28222ff9dddb89"
+  },
+  "vendor/starlet/src/gx/draw.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ebd9419e2ffbcc134fda4b7bed732b8037ed15655b69b86648e64feb1dc84653"
+  },
+  "vendor/starlet/src/gx/state.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "df7cafe7022ac6a8266fc0d42a607016942151607e0c614f095c46b5b388d3bc"
+  },
+  "vendor/starlet/src/gx/transform.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "2ac4133228d3c2e4dfda079574617b1f9864affe095c64f83fcad6980755a212"
+  },
+  "vendor/starlet/src/gx/decoder.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "296f3f9d9e6b4510114b7ef069a6fe45ecf57055b4eb1949e084a000b3e4685a"
+  },
+  "vendor/starlet/src/gx/efb_format.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "4e060b37425374385ce0a8b468f34999cbf5f265ad78880a4cff55a8f0e73872"
+  },
+  "vendor/starlet/src/gx/sync_stats.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "742085ae58beceae7635b6ad0529168fd0e062921340ca645dca97fff3f82195"
+  },
+  "vendor/starlet/src/gx/vertex_stream.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "c70eb1f2e19a1f64fce2bebebf615d60448af661e8b56ae204edee77a9476dc6"
+  },
+  "vendor/starlet/src/gx/efb_clear.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "8e11a20637b404e6b0ea88199675c436b47ed5649060217717ae2848072cf3a8"
+  },
+  "vendor/starlet/src/gx/texture.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "60d91b8e8ab8a3fc9d6628f32950f212883da310e829b0e98286b2564206a5aa"
+  },
+  "vendor/starlet/src/gx/display_copy.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "e160d369a32aa1ad37d10d0a652266da56df7da3853000fd391f32c4a68df103"
+  },
+  "vendor/starlet/src/gx/vertex.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "81dcdfb31e215fe89db4a3568d351cc5076343784816119fccd56ae72f2d2079"
+  },
+  "vendor/starlet/src/gx/raster.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "e7c962bf8c0a8c045ee9319c90fe153618fbd635196644aa6a6ffb0cbb85e87d"
+  },
+  "vendor/starlet/src/gx/indirect.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "b244cb55cfc9af4369d0113ed596739ad2de23f6bc00bd1fbea9d5e039e1b263"
+  },
+  "vendor/starlet/src/gx/fast_shader.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "f086abcd80591fa346eeb17e50e2e7790791d228992889d2d8fbd54b7be5e93a"
+  },
+  "vendor/starlet/src/gx/texture_copy.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d8793a5fa368570c7749b58cfd1e6df393c73279215c7d909c0677c237d89016"
+  },
+  "vendor/starlet/src/gx/line_point.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "42efb9fc5ee00ed4d133eb9a48185f8bfe9fdee5719bee05c66308e0fb3511d3"
+  },
+  "vendor/starlet/src/ios/title.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "fbe3fb21f3483fff99b9fe79378ce4fafb351cd74ff44471dc3b9dffd3abddfd"
+  },
+  "vendor/starlet/src/ios/di.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "2c43964a217fdb10f263191293ecb0b832d8c1ba201660aa39de613d70949e26"
+  },
+  "vendor/starlet/src/ios/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "1b78bc08b0a2944467cc4bbd932e644db7f3a4d2cec5dc09035b0c7370bd34e5"
+  },
+  "vendor/starlet/src/ios/kernel.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "c764177591d1151e8eefccfb4e0bf35398d26ced213172fe9c7e46de44620866"
+  },
+  "vendor/starlet/src/ios/stm.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "b2b458792b1db621a29ae9f68659a50d258efcefa12e8697aefabe4f0a1164c6"
+  },
+  "vendor/starlet/src/ios/fs.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "61899fb496f6faa48d5d34e9e4afe041738b235fca2f064fdd6591f429480282"
+  },
+  "vendor/starlet/src/ios/es.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "0345498ae6d86e546d941a63396b2924f625b3b8aad885f422cb02c370451bfa"
+  },
+  "vendor/starlet/src/ios/kernel.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "4dfdf0271bb3a1fc2060311bec3edfced221a54377764811af20d839e57c273c"
+  },
+  "vendor/starlet/src/ios/bluetooth.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "a5704d6a41511163f552960ac9d459b0e819aac8b9a63b9425c17b96e68f93e2"
+  },
+  "vendor/starlet/src/dsp/jasystem_later.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "22cd2b2f8b605d95851c689904d10c9e930994bb5b06168ef5d4b65f19e782d5"
+  },
+  "vendor/starlet/src/dsp/accelerator.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "c61d290e1e1c6693eb28f721d6e52166f5b1ffb1aa1c43d86c36730af0b8a2cd"
+  },
+  "vendor/starlet/src/dsp/jaudio_dsp.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "68b55584872b7b09c74fd6e70623a5bd6663b787bff6477d4027e83efcf1e824"
+  },
+  "vendor/starlet/src/dsp/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "97c92c538bce03b919480f548a1b3ca2ef9422c1813069d0744467d1fd5f448f"
+  },
+  "vendor/starlet/src/dsp/jasystem.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d2b31702e99e4cffcf438ef95b1952e7a4599dea30157b903707262233c00268"
+  },
+  "vendor/starlet/src/dsp/ax_wii.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "e351eb2c7ef893e4e684fd4ee6aef205cb4d46cc71f31f2f2f6e0a30615a29e1"
+  },
+  "vendor/starlet/src/dsp/microcode.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "21b9f5e4c8ba4dfcf154d4ebb53fbf1496aa00412c8751739b658596ecff7fd5"
+  },
+  "vendor/starlet/src/dsp/jaudio_dsp.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d48c69b79c4d107b1595a215853fa418ca47efbf2fdba6bcb620a044f4f5d88a"
+  },
+  "vendor/starlet/src/dsp/ax.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "719e4aef2b9a54ab7843f9a39db0594a9b74b873b3003634795c2c779ca3d352"
+  },
+  "vendor/starlet/src/dsp/recording.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "b2d4dab970dea734c4c824cd1b84fb911c69f0249b8b30354275cc74214512f5"
+  },
+  "vendor/starlet/src/dsp/coef_rom.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "93264c224a5a71b3936a62ed2f3dac8d19d7c76d4fc2cc4459480fdccbfe905d"
+  },
+  "vendor/starlet/src/dsp/jaudio.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "20b8956f01787265f2f58306439bc3eb7c819b6cb017c7af2cad7fdc2258941b"
+  },
+  "vendor/starlet/src/dsp/jaudio_early.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "14c6cc81b9d14b82818db7772d131ac4fe450bc4257da612fb94418d0902b3db"
+  },
+  "vendor/starlet/src/dsp/render_wait.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "01027a65e37af925abc16de13f35e2bc8fcdc63ea3f7dd36cc287ff0bab0a3f8"
+  },
+  "vendor/starlet/src/host/pad.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "056cbcee395b94a06dc922a28dab17e07de4287351fc028554b98b580bfd825d"
+  },
+  "vendor/starlet/src/host/audio_ring.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "eb184f7e5730a24e15c3aeba54d8d07d2fe8f68fca5809d1c20643968975b9c8"
+  },
+  "vendor/starlet/src/host/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "62c935c83781c4f60d1a8eb0b1fca1b880b16ebccd9191990da107be34a9f22e"
+  },
+  "vendor/starlet/src/host/audio_output.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "9976a4b187846e6f0be79eefa0fb07df2b9aea7f7d80bdb60bc417219d9a0f57"
+  },
+  "vendor/starlet/src/host/controllers.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "09b5c10ae513f4878ddf5ed3b02ab1464657cec1de39e2be5341ad223ebe59d0"
+  },
+  "vendor/starlet/src/host/quit.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "b151538f5440b04c65cc194ff59ea564c14bb481f1b80b45a2a0600549d0cb5e"
+  },
+  "vendor/starlet/src/dvd/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "2edfe7ad2b6b4c633aea3d15d33b4f43869ff3fadf9feaceb3c22f41ee94cbac"
+  },
+  "vendor/starlet/src/dvd/dvd.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d14b5092669588a8b3766aef162a735fd5d33e5bee2bc69477fe6ef3c1fb94d4"
+  },
+  "vendor/starlet/src/pad/pad.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "df7ca2a795a63ddfaf3a06f0fe5619ce029d636865a0731805b0c8ec9bc1c63a"
+  },
+  "vendor/starlet/src/pad/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "bd3f5f32297a26ab7c4071a84041ffd1f14237d378c0d97a6d6067ac5ca38601"
+  },
+  "vendor/starlet/src/ar/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "bd29ab99ef5cb336511536371e9a4e9657b6dceec426b02345184b0a533d9809"
+  },
+  "vendor/starlet/src/ar/ar.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ed353b27ed3ecb6f1d621acf3c40a16df0f300089ece59afcb5526e90d7e209c"
+  },
+  "vendor/starlet/src/card/card.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "8b77c88ea455e05086d311937b6a5133967140cdbc08b86aa67f40e0be9c8792"
+  },
+  "vendor/starlet/src/card/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "8941c399804f85c1ce9d9d2277515adebaa95d471518108ab90970b486052c3d"
+  },
+  "vendor/starlet/src/card/sdk_card.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ec546f50c62a1acc1220cdf67bf100895f8bb8212e0e9211b2ff7afc2b4b8463"
+  },
+  "vendor/starlet/src/card/format.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "f1e5ba5db7e3acebc93a8a3f0a9d9264a61b1535bb29e318f29cbb07e8ba95bd"
+  },
+  "vendor/starlet/src/gx_fifo/gx_sdk.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "e56384a13f9255f0f743ffeeebdf2eff2225ce9929563174a5473b1d1bf20549"
+  },
+  "vendor/starlet/src/gx_fifo/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "2f2cbf84224314088afdd46c21523dbf7f19f1e80326ebdbf640022f279496c3"
+  },
+  "vendor/starlet/src/gx_fifo/video.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "51f99da3570f56bbeab603e997c434bc77a6b7b27f14373884a1081c43d01db4"
+  },
+  "vendor/starlet/src/gx_fifo/gles_renderer.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "58ad28ce4e3ccfc83a72817f55b75d558a399d2a765fc8029219a37a6b2e16db"
+  },
+  "vendor/starlet/src/gx_fifo/frame_trace.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "5223e4bcaea156197ca0c7c3e3c962a164e59e178afc399635f4601e67ba1b65"
+  },
+  "vendor/starlet/src/gx_fifo/gpu_internal.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "27437b04802d84fc20b07847d5062eaad254da03b756fdab561c7e7f508477d1"
+  },
+  "vendor/starlet/src/gx_fifo/gpu.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "34f31c4fc9d4b3fd8af11b91cc4690791e0ff86e2a3ce2a75fa8eee7164479f1"
+  },
+  "vendor/starlet/src/nand/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "2e8908b7de62eb899f84d38446419e089a1ad87b7a7f547b4d8ed3c7a905215f"
+  },
+  "vendor/starlet/src/nand/nand.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d4a06491ffb9b34518f0c59c991aeb8fcf09e6dc850b09909bea00b7840543fb"
+  },
+  "vendor/starlet/src/thp/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "3dd15ddbbfe4e98afcc3a0d8c225ca64e015cef9bd7d9f2acc54bfe9f22d7c84"
+  },
+  "vendor/starlet/src/thp/sdk_thp.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "4e1892032231c64c955466f51c0e7d87767745de813ff16a26c29c0e18b711d9"
+  },
+  "vendor/starlet/src/thp/video.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "781af8baca0664b740162bada0cb36a036fd5e72e2d4b3bd59b141370988b54b"
+  },
+  "vendor/starlet/src/thp/resources.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "e0949a1456e8f43f8bb00d7e65ab3520b1eb0facbb4f408b5aded9ee1b799651"
+  },
+  "vendor/starlet/src/thp/view.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ab2ea4d1b0f8b11c7517e0b4f85379338fcd48a78719f7385872c8fecbca8383"
+  },
+  "vendor/starlet/src/ax/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "9839b543f1f152eea0af561770703498392d55207aa260d747848ac4b5ac35a9"
+  },
+  "vendor/starlet/src/ax/diagnostics.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "8fe3bda36a679bf95124327c164d03eec955a812a150e21c983b5b06c6bdac1c"
+  },
+  "vendor/starlet/src/ax/diagnostics.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "01ff44901947b4e6afa8db097f696cfad99b80ef89458fca777e3f28e7c042ec"
+  },
+  "vendor/starlet/src/ai/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "bc9ff25fa0e47f887f8a67b3379e4d9b16edd9838a9b52f210d3bfd01f9e67c6"
+  },
+  "vendor/starlet/src/ai/ai.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "5f59803f46f81154fa0b42611c193095ca10cc37811700fb648e98b75dbaf1f9"
+  },
+  "vendor/starlet/src/ai/platform_starlet.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "2a5e68818d588d1905541dc764a3ad2500882f79525cbba5aaab0e10b8acd763"
+  },
+  "vendor/starlet/src/ai/ai_sdk.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "20d92cf23e63b19844b67e0c9ec494f8b39e46e7bb04ae6665143421a19a348b"
+  },
+  "vendor/starlet/src/gx/trace/recorder.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "5b2cc391f2c4fe56ce1c6dc6f22a21f457f3028bf15395befbcd01c07fdf1a2b"
+  },
+  "vendor/starlet/src/gx/trace/recorder.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "2b3c92ae6426640bb1f55c6affcce0a4388b2b6d46baba144694d00af9c5cde8"
+  },
+  "vendor/starlet/src/gx/trace/format.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "9a95710ff926b33410c1d72a1a3b340b39233cbc4e58c5773fd176acf6968770"
+  },
+  "vendor/starlet/src/gx/trace/access.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "95289e59b36b1b0c57322be6b36a23fc6e7498e838b7328ea0f60151f3f3261a"
+  },
+  "vendor/starlet/src/gx/gles/direct.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "c568668615efbb661fb5a5c511cef0a212a3fd9402e5c915e3601c31e437cf09"
+  },
+  "vendor/starlet/src/gx/gles/program_cache.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "e0abb9af4b6b4401dbc0b2f415a1c24cdec24014ef09a38c6259a20d1eb9f757"
+  },
+  "vendor/starlet/src/gx/gles/program_builder.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d7c3cb8a1aeff70fbb9fa2057db87d9d21479bdcff365a9cff627a0233dfdbae"
+  },
+  "vendor/starlet/src/gx/gles/renderer.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "b9c51f7e357ca751999e736f93ff3f870060babaed4277a877fddb02b1b2929c"
+  },
+  "vendor/starlet/src/gx/gles/program_list.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "638fb2d8b82131846c6ffe73df4bade9584a92f72c93a5e14eae3c3dd85a1375"
+  },
+  "vendor/starlet/tools/dsp_replay/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "1999783b807a765804ff3ddcb1b2022d57f3e416165312aa779534e794d1250f"
+  },
+  "vendor/starlet/tools/dsp_replay/fetch_dolphin.sh": {
+    "unchanged_from_r24": true,
+    "sha256": "49bf5ee60444754111e3dbd0cdf5551fcf8fa0bcb52f89e86fb8941798db41d1"
+  },
+  "vendor/starlet/tools/dsp_replay/dsp_replay.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d0e860f2586454e93d7f1497a9d48258f22f0fee39d3e2113d41d939263c13d7"
+  },
+  "vendor/starlet/tools/replay/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "f72b9f27e7bce5f9b90e418685add86c9dec39f85902c542f013a183393e1f72"
+  },
+  "vendor/starlet/tools/replay/shaders.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "42ba1705109916e19b4c1fd1bbafb2e7df9543882c96aa5716e7c78887bbcdcf"
+  },
+  "vendor/starlet/tools/replay/Dockerfile": {
+    "unchanged_from_r24": true,
+    "sha256": "9f803a9a6b4049b161a1d3356609f6eacc5e2dcf444049ac5ec66664a3198c9e"
+  },
+  "vendor/starlet/tools/replay/gl_context.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "6b68e2aff5bf1eefbf646fbcfc70ecd40411053ecdb4b9128240fe4e3ce1bab6"
+  },
+  "vendor/starlet/tools/replay/run-all.sh": {
+    "unchanged_from_r24": true,
+    "sha256": "ba7f5f0d45dc00cefb51ec1c32b0d77de27d14c1233d050ff6af7f1676199e6d"
+  },
+  "vendor/starlet/tools/replay/png.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "9fd7d75260ab70a739f64e41b1e56b176b33584b914db8adf31a0430721f1667"
+  },
+  "vendor/starlet/tools/replay/shaders.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "08bcc597fa85a116e7e5ad0ed7419b5f096ec140e56e8d0f923de1355f1c0245"
+  },
+  "vendor/starlet/tools/replay/png.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "3e242789014e8b669899c8f36d9a85ecb6d852a4d9c8c82d9129b711e84dd1d8"
+  },
+  "vendor/starlet/tools/replay/replay.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "4c48142d6ab24d839b27c9aa5ecc95fe529d22949d35f55d5c53fad0f5abb3e8"
+  },
+  "vendor/starlet/tools/dsp_replay/shim/Core/System.h": {
+    "unchanged_from_r24": true,
+    "sha256": "f5ca77296f6f73018606a7d047cffd70acc643581d0223019fbbef915f0f0f55"
+  },
+  "vendor/starlet/tools/dsp_replay/shim/Core/CoreTiming.h": {
+    "unchanged_from_r24": true,
+    "sha256": "83937ddd6717341b069e942209d2f388f34ef13ac17a495c1c63b096f46ac4d3"
+  },
+  "vendor/starlet/tools/dsp_replay/shim/Common/ChunkFile.h": {
+    "unchanged_from_r24": true,
+    "sha256": "75c0a8c23d8272e503657c728fc51f0324120cfd00675d28cc7fae666a64753b"
+  },
+  "vendor/starlet/tools/dsp_replay/shim/Common/MemoryUtil.h": {
+    "unchanged_from_r24": true,
+    "sha256": "f32b361186645e62b6ed93acb3ae7ae27ec7209fecef2163245be289f2649782"
+  },
+  "vendor/starlet/tools/dsp_replay/shim/Common/Hash.h": {
+    "unchanged_from_r24": true,
+    "sha256": "4f4b22201df1d39078f6235265c205a7c23c15d44c7c8660ea3e90fd0f4bd712"
+  },
+  "vendor/starlet/tools/dsp_replay/shim/Common/MsgHandler.h": {
+    "unchanged_from_r24": true,
+    "sha256": "9f371c7fb2ee8c18eb1e16492a852c6557d11477bf75e92214d23385c7666242"
+  },
+  "vendor/starlet/tools/dsp_replay/shim/Common/Event.h": {
+    "unchanged_from_r24": true,
+    "sha256": "12ddd4cd0f63f57796c433c082c89784fa55d22fd72acfd2460faecbdeba7dfc"
+  },
+  "vendor/starlet/tools/dsp_replay/shim/Common/Assert.h": {
+    "unchanged_from_r24": true,
+    "sha256": "90ee681211e346a42fbbfe89fb7093b10b85bd13d7c6dc9d354aea2585fed2a3"
+  },
+  "vendor/starlet/tools/dsp_replay/shim/Common/Logging/Log.h": {
+    "unchanged_from_r24": true,
+    "sha256": "f409123976b12d915893427f9dacf40589abc3ef7c56f5c1fb34a9a84817f5aa"
+  },
+  "vendor/starlet/tools/dsp_replay/shim/Core/HW/Memmap.h": {
+    "unchanged_from_r24": true,
+    "sha256": "83937ddd6717341b069e942209d2f388f34ef13ac17a495c1c63b096f46ac4d3"
+  },
+  "vendor/starlet/tools/dsp_replay/shim/Core/HW/SystemTimers.h": {
+    "unchanged_from_r24": true,
+    "sha256": "83937ddd6717341b069e942209d2f388f34ef13ac17a495c1c63b096f46ac4d3"
+  },
+  "vendor/starlet/tests/disc/disc_fixture.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "23313541e84a473e15890870e0ccd9d4837b89be80e72fc884f8832320fc8346"
+  },
+  "vendor/starlet/tests/disc/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "b51e2f2ce154d08753514f9fb54a35b74c6e738b9db0e628bdc29d4fe429637b"
+  },
+  "vendor/starlet/tests/disc/install_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "05e76c05625c29b9df23b027c7eb22598e77cafcfad3db3c0221c9b82019081a"
+  },
+  "vendor/starlet/tests/disc/image_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "2166c336bfc2146eb3ef2391d4ac45b851ed4593150103e21ba5a28433279467"
+  },
+  "vendor/starlet/tests/disc/fst_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d349fcd448221512416569193eeb424c60551d5235706a97cdd2a21b0bd93f77"
+  },
+  "vendor/starlet/tests/os/crash_report_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ed567956f9a97cba3868d8ff895822a5850170bd658a8631498c45f7047c23ac"
+  },
+  "vendor/starlet/tests/os/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "4c956b0e9c4a29306914cf1f1c7ec10f242f40f39ad63159693d3dc9029387da"
+  },
+  "vendor/starlet/tests/os/guest_cpu_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "1015f1f6a8498ee1bd6624a3a5e3878bd1fcb4e0381c18253bb5279764e50809"
+  },
+  "vendor/starlet/tests/os/async_interrupt_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "c0d6829fd314f33c8a5471e67c0f3ccb80a81aacc30386738f9aa411b2256bea"
+  },
+  "vendor/starlet/tests/os/game_memory_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "736e93c48f9a0d0779372500be2223195dc53d8f5f9b8d9be0635d68599b15ff"
+  },
+  "vendor/starlet/tests/gx/tev_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "b7a77b20827a1ebccd41fc5f048fe6d1e504778ff709beb79b80f67d839e6c7b"
+  },
+  "vendor/starlet/tests/gx/draw_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "8ca314b3f11113216f2cfa61de322005088edb284d438df259b71b5ffc88421b"
+  },
+  "vendor/starlet/tests/gx/vertex_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ac7b819f788954a47e947e3cf9e23bdf995e7156e5e60748ba2bdc8e7600c5e4"
+  },
+  "vendor/starlet/tests/gx/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "426a6c4302d4f87a6d0af6d6b2b09cf7e0f0f751573f20b67a459d0451c6b77c"
+  },
+  "vendor/starlet/tests/gx/depth_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "25607fed4b57a678058913fde9ae78b1222fea10aaccf4b3c809335f76c31cb4"
+  },
+  "vendor/starlet/tests/gx/line_point_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "8190257eb631d7f333c1e24e5e2808b2ccc17dba22b5259540bc0efb58c5c96d"
+  },
+  "vendor/starlet/tests/gx/vertex_stream_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "2109bdcb53fb7badeae96bdfb415a30a6c526303a4b650f6ea0fefa6c2c88a8c"
+  },
+  "vendor/starlet/tests/gx/z_texture_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "eb143683b67cca93079bbe123631c177a64d15795ae1339226b49edf912aeda1"
+  },
+  "vendor/starlet/tests/gx/jfw_clear_fixture.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "5e7ac972892189124fb88aa69e9b8e6185f78f855fb70af813390e28bdabfc91"
+  },
+  "vendor/starlet/tests/gx/efb_format_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "2462cba50c68838089af29a2fff7543f966bd44c912a42cb21c1f30a6032dc61"
+  },
+  "vendor/starlet/tests/gx/texture_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "c80dc3d0668cd5e3c5adf1f6f11b08edfd362f93d9332c9a8b40e70c69911fbc"
+  },
+  "vendor/starlet/tests/gx/core_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "f97ec37e7230fd819e65b38398e14eb02bb85930826b061c72e3932d42c7fb11"
+  },
+  "vendor/starlet/tests/gx/draw_fixture.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "2432c52174ec379a86097c769748f699afd8794dc92d6540c54e75b469da3f22"
+  },
+  "vendor/starlet/tests/gx/raster_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d42423d30011a7f53191553b8173834ae611c9717be9df91246ac8f38c95331a"
+  },
+  "vendor/starlet/tests/gx/pixel_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "285953b8de2b7701af0e6b31e81e565c123ff32cf40c3e1628eaab2dd2764765"
+  },
+  "vendor/starlet/tests/gx/texture_copy_resident_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "51f0830e9eae462d3ffdd28254c3e93dbd243763358e89741e9eb237abbae131"
+  },
+  "vendor/starlet/tests/gx/transform_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "feaa8e8884c6c1d5403ef4bca6bf9201d1c407627c5de68afb14fc6d1d86d12f"
+  },
+  "vendor/starlet/tests/ios/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "c5e19c47d74410a6fe9dda1ce3b193bfebe6d1704b4c273d4ed09358e1257005"
+  },
+  "vendor/starlet/tests/ios/ios_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "475c6e6a6de905fa6375290061df842d43416a9240b77c3634cf59a138836525"
+  },
+  "vendor/starlet/tests/dsp/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "d1302695f382e9401b3cb2075454b27cb1d2b0ecebe31d56a789859c958756ab"
+  },
+  "vendor/starlet/tests/dsp/ax_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "917f3c9be52e54cc2b249f66ccf1e3ea8f9989669ba34bde2a7ad795d6bdc6b7"
+  },
+  "vendor/starlet/tests/dsp/jaudio_fixture.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "465c73162566ed3516b9530ce41e5aff42f677b665864b227c3dd5a5506eda8e"
+  },
+  "vendor/starlet/tests/dsp/jaudio_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "85165330a2c671ee4af921ff9fe7f53d6843c97a68a2691bef04ea7dcade3699"
+  },
+  "vendor/starlet/tests/host/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "35f548d63ce3d9cf66d19fb0d7319f3f285f4cd76f3f9b8d26ae54a4c180ecb9"
+  },
+  "vendor/starlet/tests/host/audio_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "3129604eb40dda0158f082cfaabff7504b8b424d082b1f2fe8018979ad158ced"
+  },
+  "vendor/starlet/tests/host/pad_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "6fe79d3badc7068b93d3ebbe940b1b5b83fdd2ad8f855f2844c633544ddb0363"
+  },
+  "vendor/starlet/tests/host/quit_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ca842b7a66fd2cb47740c049437f405c36cd6ce9e47bee7610409593704c5af6"
+  },
+  "vendor/starlet/tests/dvd/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "b7dc33d2c36bb91b7a9bceea2da3ed58d9835dc3f8ec17d1198fbc83bc2f347d"
+  },
+  "vendor/starlet/tests/dvd/dvd_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "e2dfde55d148908cb04392095579c323ce671b85524a2d77b13e2e5a6d55e6d0"
+  },
+  "vendor/starlet/tests/card/sdk_card_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "8ac93e39796d8beb77f7931db4751cec696f6138e60cb14981320ebb362acf9c"
+  },
+  "vendor/starlet/tests/card/card_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "a172b6316351dd7ee9da722d99afd155d6725b41575c665e01f023548882878d"
+  },
+  "vendor/starlet/tests/card/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "4b6fa7301d6c03ada2fea4760f99fed1a8a59722eeb07c0dcbabdfc5c06c3561"
+  },
+  "vendor/starlet/tests/gx_fifo/frame_ahead_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "00778dcd9109d87d04d48e184f87305e46935a2a66288f46b306024155d5e8f3"
+  },
+  "vendor/starlet/tests/gx_fifo/draw_sync_snapshot_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ee41c5735b839728581c73c662a9c78da9d9581f3581fe027896760b6250b952"
+  },
+  "vendor/starlet/tests/gx_fifo/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "648c2fb2bc9022bb670e0e2a6e48f9bc5c22033b8d7693e4e9e96b64cc84c661"
+  },
+  "vendor/starlet/tests/gx_fifo/dma_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "a81805a6208316e56193623f0c3e566a0960a3a493b836ffc0c2036cd6a4ee77"
+  },
+  "vendor/starlet/tests/gx_fifo/read_groups_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "c04d1f2d3d20e9181a3065005ee80a178a8901b98812c44359cfb61287aa3883"
+  },
+  "vendor/starlet/tests/gx_fifo/gx_fifo_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "5e84fa42c876107971f7e544492a51df4ab2aaa41f4d32aea4cc8fad01c254b8"
+  },
+  "vendor/starlet/tests/gx_fifo/peek_lag_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "a335c51db254841d02bc5a5d205a251a1fda8cecc80b37136a61463272332c64"
+  },
+  "vendor/starlet/tests/gx_fifo/write_back_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "757e8bd79e3c82dd4ffa96c4d5448f904fb80affccc47bdcabdb6cd5fa2960f8"
+  },
+  "vendor/starlet/tests/gx_fifo/host_order_arrays_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "9b8e0cdfbcbbef6baba9562c50411785df61fdfdd9352023a3161dbd03dba5c9"
+  },
+  "vendor/starlet/tests/nand/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "f68493c68468cca6388094ef50d990bc20e667d2f237eb36976ff5d8891a33c8"
+  },
+  "vendor/starlet/tests/nand/nand_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "1f2a217ff8560d8ed5cb3f68263763d1343794a5346b2a5eb8bd18c43922ca05"
+  },
+  "vendor/starlet/tests/nand/nand_async_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "b0a7e533c4f28cd7edb1dcbf02b0c4204cc9ac587c36d6d29426dfe20799f092"
+  },
+  "vendor/starlet/tests/thp/api.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "e34f2456bb36b86f838b1aa87082c91d362bd53ec343386fba9057aae662b613"
+  },
+  "vendor/starlet/tests/thp/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "afbb554029460792d15000ff0e7184ce06b5050b448d21b188ea4fb2e80bdadb"
+  },
+  "vendor/starlet/tests/thp/resources_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d3d26e64903bf14f12a37de90e41af8f739124dba7b6413d72c84264d4e79e2f"
+  },
+  "vendor/starlet/tests/thp/video_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d01228e029b1c45fa4eeffea188d703ba64b1b21fd34faf80f73d969b88c6946"
+  },
+  "vendor/starlet/tests/ax/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "a83de1f6ecd5cdb20e5a724399c40c91d2ade7d1cb3e1462c73779de04b5da42"
+  },
+  "vendor/starlet/tests/ax/diagnostics_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "416fb9fa66ac7314846053fd7addfc9c522fd501dfa859705ce99c72faa95733"
+  },
+  "vendor/starlet/tests/ai/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "c3f263c1e22cf5d4fcec8c1b3bfe57cdbcae6cb3be3e4affee82ccc2699f15c2"
+  },
+  "vendor/starlet/tests/ai/ai_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "7c0aa0f309a367bd98485c31587eb2b481dfad6ec6075d5fa4163e22b79448dd"
+  },
+  "vendor/starlet/tests/ai/fake_ai_platform.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d1a43673c7e7daa0c5155054787f1ac1e5b7ca0fb795d0661db7354ef7705e99"
+  },
+  "vendor/starlet/tests/ai/fake_ai_platform.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "644c0ab593df11c3a4e6ae675241625c685c5cb2473a1e2514e013c02fd64c23"
+  },
+  "vendor/starlet/tests/aurora/texture_writes_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "b07a66b39ed4f5cda8473040678b4fe8ccd2a48c41ab9440818f235cc9ecf622"
+  },
+  "vendor/starlet/tests/aurora/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "b1c76622587496c985087ea740e7b2068760e809d0cf597081a8a919e49058cf"
+  },
+  "vendor/starlet/tests/aurora/ui_blur_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "036d4c1f4faec6718278890cec59de31af1156b15b206197de442b7b194fe635"
+  },
+  "vendor/starlet/tests/aurora/rmlui_recording_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "4f3b9b27a88d4e4b50f60c3e43ad3c532dcd6a71c1f361893bb8a97d33c90d6a"
+  },
+  "vendor/starlet/tests/aurora/direct_limits_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "7ba79ca2f4fee3433c3fbfb3e21a3e772dc12fe9ed3b12ecd2ec1ea8bdf23476"
+  },
+  "vendor/starlet/tests/aurora/texture_convert_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "03fc32cf7068177e52d632b2221c2716bbeadd19789b3d2f0c8a195e73b92f17"
+  },
+  "vendor/starlet/tests/gx/gles/program_cache_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "0e28a800dfe017b967f517d1d50ba04f86c2e99591649d1b407a9739b0b18486"
+  },
+  "vendor/starlet/tests/gx/gles/renderer_tests.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "930528dd9d70c79aa3f10201bce3bd865174950e385232d4705fee74faa8bc97"
+  },
+  "vendor/starlet/tests/gx/gles/fake_gles.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "32da84c6d8ae57d27e95536670c20f237e8d4926d7ff773fb0fb5d19009cd505"
+  },
+  "vendor/gekko/tests/rel_modules_run.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "aca2e39d3e94cbed3b138524a99dce58377f12b3728f062acd16065e6c339db9"
+  },
+  "vendor/gekko/tests/rvz_writer.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ee8d6f617c642f34a3cca927979db386f4ec58ed0d71bb9c405766433a11c3ab"
+  },
+  "vendor/gekko/tests/triage_test.py": {
+    "unchanged_from_r24": true,
+    "sha256": "c8de40e248425db5369e6bb4668c7713fa69dab9a0f51eca6a0225ce4e4ff443"
+  },
+  "vendor/gekko/tests/rvz_tool.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "fa94304b27a26f94c5f365b439e8301ec3ad188b254c070943474e0a5ee22bbb"
+  },
+  "vendor/gekko/tests/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "63738fdefa9bbb160dd30064c2806edbaa7319188a9636344c9588cb2cadb95d"
+  },
+  "vendor/gekko/tests/hollywood_run.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "6916277e5292c0808d2c1a2776bb00e02b5e3497e9f2b05938c872078b760ccf"
+  },
+  "vendor/gekko/tests/input_run.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "8db0c9a37b4e6c0701d03beedad7d241411f91ecb26f8d0d38575cd14106cfea"
+  },
+  "vendor/gekko/tests/gcbe_fuzz_gen.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "1c1510a11ef39f3b81581fa83bc4565095aa8e61474021a98eb784d16322d26d"
+  },
+  "vendor/gekko/tests/natives_gen.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "b9b349665ececd5b8679d4cf1046974c2f48d937cfadec39bb1fb8482907d3f4"
+  },
+  "vendor/gekko/tests/disc_compare.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "469393e3de4e427854a1b42c8fc6cd70fe5f98c7ae2958ae444053cecb75649c"
+  },
+  "vendor/gekko/tests/ppc_run.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "85b0b4cff1185fa993ca1718ca383d0968ccfc6f958275f7fb8cfb9d03487f39"
+  },
+  "vendor/gekko/tests/natives_run.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "2cbc7c129ca37fbbbee87840007e1f0f97ec10e1d0853397ac9caf9c7e6ee0a1"
+  },
+  "vendor/gekko/tests/discover_run.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "c181b151ac17795f647be60cdb8125a1b07bde3009f570c6cc6a630deb78bae6"
+  },
+  "vendor/gekko/tests/rvz_zstd_run.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "844a7c2f1d6de0aba5ddcfe3a960d139f4b1a5bdcaac7ad79796c916b2a87b29"
+  },
+  "vendor/gekko/tests/ppc_gen.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "99747f0f9eaf0e563d52688d054289c7906535a3f69b0ccbdede18103ccd20aa"
+  },
+  "vendor/gekko/tests/dsp_poll_run.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ba1e0aa0e408c99ca60e44490e3ec18455803f65fe19fe173438fe6f8ce0aa23"
+  },
+  "vendor/gekko/tests/gcbe_fuzz.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "8dc02a4071fc2af4852cc9c649d4b7211467773418b2b267efbfefe31ee686b0"
+  },
+  "vendor/gekko/tests/gcbe_fuzz_run.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "b1ad92ce465bbdf8550953a9c3b743994a40d3f687a6516c570d109ee4798c43"
+  },
+  "vendor/gekko/tests/ram_tracking_run.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "4c81f67e277687abafdd4209f091ef5d4529636d72a7df78c2a08dfa62f79853"
+  },
+  "vendor/gekko/tests/gx_sync_run.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "997011f292d7c0df81784fe3bd2d7a3a8e794499028ee5e0b3f978c9252e146e"
+  },
+  "vendor/gekko/tests/draw_rate_run.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "7acc790ab20749a202f3429f3d80dfcfc886e403d2c8f175e2323b391cde29d8"
+  },
+  "vendor/gekko/tests/ppc_tests.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "650caae0f11aaa3ce4783c4b704e2157ae5ce47004e6e951691b18b608c2f6aa"
+  },
+  "vendor/gekko/tools/gcdisc.py": {
+    "unchanged_from_r24": true,
+    "sha256": "55666fea98b5a01d64b1cc1ce356f1ac3e29bcbb438763299a9c21a06d9c372a"
+  },
+  "vendor/gekko/tools/rvz2iso.py": {
+    "unchanged_from_r24": true,
+    "sha256": "fb22a82be8794668889391db22dacf5c31ae5c118b58ed82228b37d5feaa5a2d"
+  },
+  "vendor/gekko/tools/nav.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "c0c21fc2263e716367b381f5ecf863acf7d3e79f3f58a7c9ad9720192e661687"
+  },
+  "vendor/gekko/tools/headless.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "2216a1275396e5e2877bd3d691a5af7615a24e6f22a3a14c4c5db95b82f89e82"
+  },
+  "vendor/gekko/tools/match_symbols.py": {
+    "unchanged_from_r24": true,
+    "sha256": "ea28510dc6248b9df726cb0300f0abaca5e0795fab8b237c136df25cbec34fea"
+  },
+  "vendor/gekko/tools/dis.sh": {
+    "unchanged_from_r24": true,
+    "sha256": "d37864c304e05d079af94d16c815378f8ffd4d3edab66cca8b530e1e6545b516"
+  },
+  "vendor/gekko/tools/triage.py": {
+    "unchanged_from_r24": true,
+    "sha256": "bebabdfd8d8d23d1bc660ea5ae9e995f2bb47d811230184e63892a465ed12796"
+  },
+  "vendor/gekko/backend/modules.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "0eef56814bfd31e70684e0ccbcbc4b9a533c5700b9db2a1eba918ce9d76152a3"
+  },
+  "vendor/gekko/backend/loader.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "44064ceb4cecb61ed66135444b6d1fd5311f3d48590817a000710ba9d3152989"
+  },
+  "vendor/gekko/recompiler/a64_translate.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "e741461a3a403b4ff06905ce7c0f42aa9aa2eff1062d9006650346a145ece3bd"
+  },
+  "vendor/gekko/recompiler/a64_sched.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "11d287b189047992ce24ecfbea903c46af707ac61428faa64a1333280da29265"
+  },
+  "vendor/gekko/recompiler/program.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "059de325aca0c7b0d4e5560db2c89315eb5578e58f38e20fe9100fe27032bc04"
+  },
+  "vendor/gekko/recompiler/natives.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "a1b63048bd8ceb589d6ef1085de6ca1947e0222e658c297bd6ba8e61d3aed4de"
+  },
+  "vendor/gekko/recompiler/module_entries.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "3cf47dd8b0bd2970e63f4f067e08cb63800f3d1b0f1cd3f573da17fc6c65d925"
+  },
+  "vendor/gekko/recompiler/emit.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "2596fb7d18f9cdf7e729220eb4a2d77fe889c9522029a5047706b63a66b50ff2"
+  },
+  "vendor/gekko/recompiler/a64_backend.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "27f075cd07c87b83444f5f580b5f683d8a409c9994a348fddbd069b8fd4b1aca"
+  },
+  "vendor/gekko/recompiler/module_archive.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ab3760e88c6f7c41facc085c7a8f597c1a724a7e8d4b2172aefc8b77ad1c9709"
+  },
+  "vendor/gekko/recompiler/main.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "39ee2d51a073090855e4a67e41b4e8fbb8d1fd7e51bea8f695c45c84e6cef74f"
+  },
+  "vendor/gekko/recompiler/ppc.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "789d4a9bddd360892bc90ecd77ccf3c92492c9a70447bf01ddceb950dd9d009d"
+  },
+  "vendor/gekko/recompiler/discover.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "a3ae26963474c27a80a938cdf2112033f7b5fb250d9d4a7a35ac095da3e592b5"
+  },
+  "vendor/gekko/recompiler/image.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "fa874e80b66513a8c12974a590761f9540ad181ce66ee62fcbb8c5b3ab0cf43e"
+  },
+  "vendor/gekko/recompiler/gcbe_main.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "1c405ecad61fe24850ff352d161b5e18aad55458c7c1c6b326e8f7685142f631"
+  },
+  "vendor/gekko/recompiler/emit.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "72eabc8e63af81f4908682a7d4ed79258061a317e9e9813bcff2bbea31baba66"
+  },
+  "vendor/gekko/recompiler/module_entries.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "3f7c72ec36805bdbe6d67d0020f197818b51e46928f7c1259701b77af0091c42"
+  },
+  "vendor/gekko/recompiler/ppc.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "fc227deaa89f7553309437a7aef69ceb18e80bbd5f17be3a2a1f289d13f443cc"
+  },
+  "vendor/gekko/recompiler/discover_main.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "92e3946209f60943e2fb15c897dffc9b07ab5c82e388c480a6e9d4751b95a958"
+  },
+  "vendor/gekko/recompiler/discover.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "b0d108449a267d42abe460706949cb4c16efc2819cee5b6e9df74eaa9a82d31f"
+  },
+  "vendor/gekko/recompiler/a64_asm.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "9421ed8ae8e2d39b46b14bb8401bd520bdb1f9f947154efa0e5fe14038baa7eb"
+  },
+  "vendor/gekko/recompiler/a64_backend.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "6ad5a1d9098613fc905162dd43b975e740b59d7445b3a41d4dcf54598efb6d41"
+  },
+  "vendor/gekko/recompiler/program.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "df4f03d04954fa608b49d6e4e28562b6338f29d8bc94bef067ea1d9703b50cea"
+  },
+  "vendor/gekko/recompiler/a64_translate.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "066c56aeaddbd872ed8d45a49de5e5e1128936c0dda3b0411e6f7bc195c7cded"
+  },
+  "vendor/gekko/recompiler/image.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "4c05d34637bfabf06b28dc47a0c73ceb60f3bf82378fa802bce23298dbfc7774"
+  },
+  "vendor/gekko/recompiler/a64_sched.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "972002648a516a3930b6bf81dd24e620f54b2d346f5cbaadd90f367027c9eb43"
+  },
+  "vendor/gekko/cmake/Profile.cmake": {
+    "unchanged_from_r24": true,
+    "sha256": "a1abefdb0e989112548461f559655f24022f2ef8670ad8fd0d441e73af79ffd7"
+  },
+  "vendor/gekko/cmake/aarch64-linux.cmake": {
+    "unchanged_from_r24": true,
+    "sha256": "3cfc392e26cf18c981c26538181931df93a42a5e3ec3d49343a256aeca17729b"
+  },
+  "vendor/gekko/cmake/gcbe.cmake": {
+    "unchanged_from_r24": true,
+    "sha256": "8f0c3b52e81f566f04ae9deefb1debfe29cf6383e5b4bffb83be413f3c0b1bea"
+  },
+  "vendor/gekko/runtime/CMakeLists.txt": {
+    "unchanged_from_r24": true,
+    "sha256": "660a4a1b58c30b08932730492d57206ddd29bde4793b0c8f4d6c5f33f71a3b35"
+  },
+  "vendor/gekko/frontend/src/frontend.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "7b6b7c4ab880f62acc2779b68be02a230584852b2c3f169ca99afa7a2339f476"
+  },
+  "vendor/gekko/frontend/include/gcrt/frontend.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "716e09a96f66dd148c61f8520a6ffb9afd24f2d9a3f040b2deb06c13f2233469"
+  },
+  "vendor/gekko/frontend/include/gcrt/pad_layout.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "68f1d2b5dce5b7048b48f6ce8a27be75c1dc7e82f31077e0467939965da92add"
+  },
+  "vendor/gekko/runtime/src/input.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d7b1332ac82f868b19ceac0a905d5f3b3446b69b82befe9ad5ea956b8c5a8b93"
+  },
+  "vendor/gekko/runtime/src/memory.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "3b235f192900fa452f9532467b7ecf60eb49da52106f2573a47b1f4edb5a3217"
+  },
+  "vendor/gekko/runtime/src/di.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "1a08d8357eeea63987568511512264786319c9ec7e3f2fea901f2a24d9381fe7"
+  },
+  "vendor/gekko/runtime/src/natives.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "67b17263682e8ca32de7d28867e301919521b0074e0c0de20a68902dbcfd768d"
+  },
+  "vendor/gekko/runtime/src/boot.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "48805822de8faae635f12cc3d26c45ca6566c12c6d34f23c7470db937f24f4cc"
+  },
+  "vendor/gekko/runtime/src/fiber_aarch64.S": {
+    "unchanged_from_r24": true,
+    "sha256": "ffa411fbe0ea13ab8f14256ec616e35d268ee86e6bfd8dbe1d7b4ce9162c3308"
+  },
+  "vendor/gekko/runtime/src/exi.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "a780fd4c63c2d830dc645401ae0898ee1e46c2264ed564179636ada1d5512116"
+  },
+  "vendor/gekko/runtime/src/io.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "117a740ef33a0f8da13f4044a67a342947b45dfa1c45b4690657eec1958233a3"
+  },
+  "vendor/gekko/runtime/src/dsp_lle.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "1b950e7801c7fd41a1e6bf2781dd425501b993e553b759518221d5091bdc589a"
+  },
+  "vendor/gekko/runtime/src/dsp_lle.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "8c4acfd98854088c82e1962885b9abd68eeb5cd602c5749f0a06720fcb402189"
+  },
+  "vendor/gekko/runtime/src/linked_program.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "7a61e64171498d7b04f0c17b7d0135369cd5ee5a09dea2ce99bf6b1fe3927549"
+  },
+  "vendor/gekko/runtime/src/gx_starlet.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "a23358fb1acb0cdc7bd0ebcd5bcde6413640d79bc26ec5da81b36d3535dadc2b"
+  },
+  "vendor/gekko/runtime/src/gx.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "1b9df1d4293989222d0037492d0cdcefad9fae9bad7233a120b77e00fe105b23"
+  },
+  "vendor/gekko/runtime/src/events.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "4cf173c878638237bfcb4d0568dd5954d081b8547213645fd9aa7e9bb1766674"
+  },
+  "vendor/gekko/runtime/src/sampler.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "078499fca5e2d55028af1068598718fdc7ff57e6631aa0c507fd06daea8893a2"
+  },
+  "vendor/gekko/runtime/src/debug_wraps.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "7b81428f483a123006529845248c60b8bac869e61ff02441319011e7b5642306"
+  },
+  "vendor/gekko/runtime/src/os.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "7218f2ab2d1dc044750a8298746b815cf27d99ba7e6a549e12df12ef0d00bdf5"
+  },
+  "vendor/gekko/runtime/src/vi.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "42defdd59519c196ca455a8958d024b5753b88cd10d70260f4f0bec0ea765d07"
+  },
+  "vendor/gekko/runtime/src/si.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "60e1a24fe5b2d5bea73c3737b3b3676e513d2ca7ea3e39fa8b801a16d666873d"
+  },
+  "vendor/gekko/runtime/src/dsp.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "9625d3c1b7ca1c887a077c8e6f0e6a33c0f6c2cd314f16cfc156e43d50d3a0b4"
+  },
+  "vendor/gekko/runtime/src/cpu.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "ead6996ca4962d83acabbe8c9c9d5d572e526944a73e389bb7ed334216a9924c"
+  },
+  "vendor/gekko/runtime/include/gcrt/sampler.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "90c52830ebbccafc85fe213a7f2e9ae9fa939d758cd11f2a9f8aa69904107573"
+  },
+  "vendor/gekko/runtime/include/gcrt/os_thread.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "3257e372be97c2efc3ab2c8ca8b7df959e649ccc7d471f7cdd324ac6bcfd7333"
+  },
+  "vendor/gekko/runtime/include/gcrt/gx.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "91c35e2c50f0777fa18349469b7d3a30f3752da323b6ad34e97efe1b7b64dc29"
+  },
+  "vendor/gekko/runtime/include/gcrt/io.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "de9034b8fe8021b04493f9b9addb44e918fc647d78440d1940f29555d5305f56"
+  },
+  "vendor/gekko/runtime/include/gcrt/recomp.h": {
+    "unchanged_from_r24": true,
+    "sha256": "1e3d1c19d8bce78635277edebd0b4569374018a93ad536592c0735489d35fc94"
+  },
+  "vendor/gekko/runtime/include/gcrt/host_clock.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "7d82e046694390f9df4e4eb12837aa2de19b698e4daf5675168aa6e74e5aa4ca"
+  },
+  "vendor/gekko/runtime/include/gcrt/dsp.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "81cd26d3cecddd899f6a15373f408e3d3eefae6c8b98df501ee2cfd627b25158"
+  },
+  "vendor/gekko/runtime/include/gcrt/gcrt.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "510d24fbe094e30b0f215c6b40cf892b7f43c786288b060d1332ddf5a522c6ab"
+  },
+  "vendor/gekko/runtime/include/gcrt/devices.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "34db6c6e6f7dda7d3203b1ec676ce5db641293ea807757f3a96412773a16fed4"
+  },
+  "vendor/gekko/runtime/include/gcrt/gx_starlet.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "e35a0ec6f238b16e03b0c29dd48b5c8176552fd313405c0c1f6593b9c39baafb"
+  },
+  "vendor/gekko/runtime/include/gcrt/runtime.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "6373641e5150ae834dca584a1959d1db4644fab3fdcfab8bcff1184b56cf4011"
+  },
+  "vendor/gekko/runtime/include/gcrt/input.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "0316eea3dd26a6d3d95a4737bc29a72b7d753bb1fd20b7e8ace3940a22ddac33"
+  },
+  "vendor/gekko/runtime/include/gcrt/program.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "26f33ea553e56834ba07b34fbbb96c1846b333b6b5e6f2c67d0083de8b179f5d"
+  },
+  "vendor/gekko/runtime/src/wii/remote.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "d728a0b450f03671737f0598b5f663471307d5610e778222750bfeb7f4d1800d"
+  },
+  "vendor/gekko/runtime/src/wii/boot.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "9427eb3c8f1bcebac36605f21b1052064d704bb00072a1e038e3d7d3f3c3eb8b"
+  },
+  "vendor/gekko/runtime/src/wii/hollywood.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "581b51e7a7e1362efcf88d7140142ab2f2a336b9064551a3f625aa8cef515065"
+  },
+  "vendor/gekko/runtime/src/wii/hollywood.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "0af57ac31daece4029b82ebd6976f0eba72ed94f614facd06551a7a8bb11def6"
+  },
+  "vendor/gekko/runtime/src/wii/wii.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "9e2d8c2c1b5e611f057bb1eb545d0690accdf23345a912c3f7b8bfe68fbef674"
+  },
+  "vendor/gekko/backend/include/gcbe/blob.h": {
+    "unchanged_from_r24": true,
+    "sha256": "299722af898165258db1aec08a5e969043c476f51c2a64a0efb9e37739167b40"
+  },
+  "vendor/gekko/backend/include/gcbe/loader.h": {
+    "unchanged_from_r24": true,
+    "sha256": "ffcc42cda77861dd4d131b851a745617db85d0765e43b9f31bcedca8df11e598"
+  },
+  "vendor/gekko/backend/include/gcbe/modules.hpp": {
+    "unchanged_from_r24": true,
+    "sha256": "1fca806d00411aa73d65d7786e473e34c657bc87dca39024be5ab71421e43cbd"
+  },
+  "src/controller_mapping.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "320d082ff3e1a85a9729186f5400fefb2c491d84b226f7b3e0342bae8e4613f6"
+  },
+  "src/controller_sdl.cpp": {
+    "unchanged_from_r24": true,
+    "sha256": "256ec54d534e553ed952489e20ee467a3b3a6b3fd29d02bb52d95060378191fa"
+  },
+  "docker/Dockerfile": {
+    "unchanged_from_r24": true,
+    "sha256": "00dc7c26d86cc7b36abe62c721c06fa93cfaa187c8c5b706f1c52ac5dab7e173"
+  },
+  "packaging/ww-portmaster/gameinfo.xml": {
+    "unchanged_from_r24": true,
+    "sha256": "a560b2f969710422cb0f35ea159f6ccc876768152c169bc41dafb292586b54d4"
+  }
+}

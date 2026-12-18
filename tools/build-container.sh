@@ -9,7 +9,7 @@ if [[ -z "$engine" ]]; then
 fi
 case "$engine" in podman|docker) ;; *) echo 'CONTAINER_ENGINE must be podman or docker' >&2; exit 2;; esac
 command -v "$engine" >/dev/null || { echo "Missing $engine" >&2; exit 2; }
-image=${IMAGE:-localhost/ww-portmaster:r2.3}
+image=${IMAGE:-localhost/ww-portmaster:r2.4.1}
 case "${JOBS:-2}" in ''|*[!0-9]*|0) echo 'JOBS must be positive' >&2;exit 2;; esac
 build_args=()
 if [[ "${1:-}" == --no-cache ]]; then build_args+=(--no-cache);shift;fi

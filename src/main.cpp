@@ -19,7 +19,7 @@ std::string env(const char* name) { const char* v = std::getenv(name); return v 
 void version() {
     std::printf("The Legend of Zelda: The Wind Waker - Linux ARM %s\nSource/build identity: %s\nCompiler: %s\n"
                 "Gekko: 9b487ec4915cb4ff54101834b9f447209d6c1dbc\n"
-                "Starlet: 96c9ace3cea56646011f64ddef3d9e9fcb9e0e5c\n"
+                "Starlet: 0.5.0 / 9235dd0307e2fc8b15b2158cf40b4738e4c00417\n"
                 "Runtime: Linux AArch64 / SDL2 / OpenGL ES 3.1\n", WW_VERSION, WW_SOURCE_ID, WW_COMPILER);
 }
 }

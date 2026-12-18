@@ -106,3 +106,13 @@ in the source correction.
 standalone workaround intentionally changes SDL's b/x assignments to cancel the
 old code. Keeping both changes would swap the actions twice. Do not delete other
 controllers' mappings or camera-only overrides. See R2_3_FACE_BUTTONS.md.
+
+## Optional host menu (R2.4)
+
+With WW_MENU=1, Select opens the small host menu; use Start to pause the game first.
+The host menu itself does not pause gameplay and blocks game input while visible.
+Settings include C-stick inversion and the face-label/legacy choice; these preferences
+are in conf/menu.cfg and apply only while the menu feature is enabled. Existing
+raw-axis and mapping-reopen behavior is unchanged. WW_MENU=0 restores the normal
+options.conf path. See R2_4_STARLET_AND_MENU.md for hotkeys, settings precedence,
+reset/quit safeguards, and the unsupported assumption of a Guide binding on RG DS.

@@ -1,0 +1,32 @@
+{
+  "gekko": {
+    "patch": "gekko-r2.4.patch",
+    "changed_files": [
+      "backend/loader.cpp",
+      "frontend/include/gcrt/frontend.hpp",
+      "frontend/include/gcrt/pad_layout.hpp",
+      "frontend/src/frontend.cpp",
+      "recompiler/module_archive.hpp",
+      "recompiler/module_entries.cpp",
+      "recompiler/module_entries.hpp",
+      "runtime/include/gcrt/host_clock.hpp",
+      "runtime/include/gcrt/recomp.h",
+      "runtime/src/cpu.cpp",
+      "runtime/src/exi.cpp"
+    ],
+    "reconstructed_byte_for_byte": true,
+    "license_unchanged": true,
+    "patch_output": "patching file backend/loader.cpp\npatching file frontend/include/gcrt/frontend.hpp\npatching file frontend/include/gcrt/pad_layout.hpp\npatching file frontend/src/frontend.cpp\npatching file recompiler/module_archive.hpp\npatching file recompiler/module_entries.cpp\npatching file recompiler/module_entries.hpp\npatching file runtime/include/gcrt/host_clock.hpp\npatching file runtime/include/gcrt/recomp.h\npatching file runtime/src/cpu.cpp\npatching file runtime/src/exi.cpp\n"
+  },
+  "starlet": {
+    "patch": "starlet-v0.5.0-ww.patch",
+    "changed_files": [
+      "include/starlet/host/controllers.hpp",
+      "src/disc/CMakeLists.txt",
+      "src/host/controllers.cpp"
+    ],
+    "reconstructed_byte_for_byte": true,
+    "license_unchanged": true,
+    "patch_output": "patching file include/starlet/host/controllers.hpp\npatching file src/disc/CMakeLists.txt\npatching file src/host/controllers.cpp\n"
+  }
+}

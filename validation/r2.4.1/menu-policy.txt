@@ -1,0 +1,4 @@
+WW menu: invalid settings file; using options.conf defaults
+WW menu: enabled; hotkey select / F1; gameplay is NOT paused by this experimental menu
+WW menu: disabled; hotkey select / F1; gameplay is NOT paused by this experimental menu
+menu-tests: 50 checks passed (production menu/settings/audio policy)

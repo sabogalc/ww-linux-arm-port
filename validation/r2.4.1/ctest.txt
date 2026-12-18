@@ -1,0 +1,26 @@
+Internal ctest changing into directory: /mnt/data/ww-portmaster-r2.4.1/build/host-tests
+Test project /mnt/data/ww-portmaster-r2.4.1/build/host-tests
+      Start  1: optional_host_menu
+ 1/10 Test  #1: optional_host_menu ...............   Passed    0.00 sec
+      Start  2: starlet_save_recovery
+ 2/10 Test  #2: starlet_save_recovery ............   Passed    0.08 sec
+      Start  3: starlet_texgen_transform
+ 3/10 Test  #3: starlet_texgen_transform .........   Passed    0.00 sec
+      Start  4: gamecube_face_buttons
+ 4/10 Test  #4: gamecube_face_buttons ............   Passed    0.00 sec
+      Start  5: gamecube_host_calendar
+ 5/10 Test  #5: gamecube_host_calendar ...........   Passed    0.00 sec
+      Start  6: controller_mapping_policy
+ 6/10 Test  #6: controller_mapping_policy ........   Passed    0.00 sec
+      Start  7: ww_module_archive_tests
+ 7/10 Test  #7: ww_module_archive_tests ..........   Passed    0.02 sec
+      Start  8: upstream_function_discovery
+ 8/10 Test  #8: upstream_function_discovery ......   Passed    0.01 sec
+      Start  9: generate_synthetic_ppc
+ 9/10 Test  #9: generate_synthetic_ppc ...........   Passed    0.00 sec
+      Start 10: emit_synthetic_aarch64
+10/10 Test #10: emit_synthetic_aarch64 ...........   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =   0.14 sec

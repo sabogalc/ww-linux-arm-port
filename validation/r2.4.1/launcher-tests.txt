@@ -1,0 +1,33 @@
+test_aarch64_header (test_tools.ELFTests.test_aarch64_header) ... ok
+test_versions_not_lexical (test_tools.ELFTests.test_versions_not_lexical) ... ok
+test_arm_builder_builds_all_new_ctest_targets (test_tools.LauncherTests.test_arm_builder_builds_all_new_ctest_targets) ... ok
+test_diagnose_without_disc (test_tools.LauncherTests.test_diagnose_without_disc) ... ok
+test_exit_status_not_swallowed (test_tools.LauncherTests.test_exit_status_not_swallowed) ... ok
+test_face_default_for_preserved_r22_options (test_tools.LauncherTests.test_face_default_for_preserved_r22_options) ... ok
+test_face_invalid_option_rejected_without_evaluation (test_tools.LauncherTests.test_face_invalid_option_rejected_without_evaluation) ... ok
+test_face_legacy_option_exported (test_tools.LauncherTests.test_face_legacy_option_exported) ... ok
+test_generic_full_mapping_override (test_tools.LauncherTests.test_generic_full_mapping_override) ... ok
+test_invalid_config_not_evaluated (test_tools.LauncherTests.test_invalid_config_not_evaluated) ... ok
+test_menu_disabled_does_not_restart_on_75 (test_tools.LauncherTests.test_menu_disabled_does_not_restart_on_75) ... ok
+test_menu_enabled_clean_restart (test_tools.LauncherTests.test_menu_enabled_clean_restart) ... ok
+test_menu_guide_select_export_and_quit (test_tools.LauncherTests.test_menu_guide_select_export_and_quit) ... ok
+test_menu_invalid_values_not_executed (test_tools.LauncherTests.test_menu_invalid_values_not_executed) ... ok
+test_migration_refuses_symlink_options (test_tools.LauncherTests.test_migration_refuses_symlink_options) ... ok
+test_missing_disc_fails (test_tools.LauncherTests.test_missing_disc_fails) ... ok
+test_missing_support_file_fails_before_game (test_tools.LauncherTests.test_missing_support_file_fails_before_game) ... ok
+test_multiple_discs_fail (test_tools.LauncherTests.test_multiple_discs_fail) ... ok
+test_non_elf_text_game_is_rejected_not_executed (test_tools.LauncherTests.test_non_elf_text_game_is_rejected_not_executed) ... ok
+test_old_disabled_menu_and_chord_migrated_once_with_backup (test_tools.LauncherTests.test_old_disabled_menu_and_chord_migrated_once_with_backup) ... ok
+test_preserved_options_default_menu_enabled (test_tools.LauncherTests.test_preserved_options_default_menu_enabled) ... ok
+test_profile_after_exit_rejected (test_tools.LauncherTests.test_profile_after_exit_rejected) ... ok
+test_profile_without_timer_rejected (test_tools.LauncherTests.test_profile_without_timer_rejected) ... ok
+test_rgds_old_options_helper_order_and_data_preservation (test_tools.LauncherTests.test_rgds_old_options_helper_order_and_data_preservation) ... ok
+test_source_phases_logged_before_helpers (test_tools.LauncherTests.test_source_phases_logged_before_helpers) ... ok
+test_spaces_and_uppercase_disc (test_tools.LauncherTests.test_spaces_and_uppercase_disc) ... ok
+test_timed_profile_arguments (test_tools.LauncherTests.test_timed_profile_arguments) ... ok
+test_truncated_binary_rejected (test_tools.LauncherTests.test_truncated_binary_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.844s
+
+OK

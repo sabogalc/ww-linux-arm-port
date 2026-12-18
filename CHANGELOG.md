@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.2.4-r2.4.1 - 2026-12-17
+
+- Provide a clean R2.4-compatible launcher after a reported line-2 `rcS:: command
+  not found` error. The supplied R2.4 archive passed its original checksums; its
+  line 2 was a comment and contained no `rcS:` command. The exact installed-file
+  cause remains unverified without the failing file/full error context.
+- Enable the menu by default on Select alone, in both the launcher and the native
+  no-environment default. An atomic, backed-up one-time options migration enables
+  Select on upgraded installations; subsequent explicit opt-outs are respected.
+- Log the launcher path and startup stages, and reject non-ELF game files before
+  allowing Bash to execute them as scripts. Do not alter firmware boot scripts.
+- Validate launcher header, LF format, syntax and absence of raw boot-log lines at
+  packaging time; include its SHA-256 in BUILD-MANIFEST.json.
+- Retain all vendor code, controller/clock/face fixes and save behavior. The menu
+  remains non-pausing; restart/quit do not perform an in-game save.
+
+## 0.2.4-r2.4 - 2026-12-17
+
+- Pin the supplied Starlet 0.5.0 release (9235dd0), preserving our three local
+  build/controller changes. Record the actual 19-file upstream delta.
+- Integrate interrupted temporary-save recovery, internal shader caching,
+  strip-tile batching, texgen validation fixes and slow-task diagnostics from that
+  release. Log internal shader builds and eligible strip tiles separately.
+- Keep Gekko's translator/runtime pin, local calendar, corrected face layout,
+  repaired camera mappings, title, cover metadata and the Bullseye Dockerfile.
+- Add an original opt-in GLES host menu with Settings, confirmed process Restart
+  and Quit. Off by default; it does not pause gameplay. No external UI/fonts/assets.
+- Persist menu preferences separately, keep old options compatible, and restrict
+  status-75 restarts to game mode with the menu explicitly enabled.
+- Test new recovery/transform paths, menu policy/audio/persistence, actual Mesa
+  software-GLES rendering/state restoration and launcher restart behavior.
+- Full ARM64 build and handheld validation are still required; no FPS claim.
+
+
 ## 0.2.3-r2.3 (2026-12-16)
 
 - WW now opts in to SDL-name face mapping: A/B/X/Y -> GameCube A/B/X/Y.

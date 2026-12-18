@@ -1,0 +1,14 @@
+test_actual_shaders_and_menu_pixels (test_menu_gl.MenuGLTests.test_actual_shaders_and_menu_pixels) ... ok
+test_disabled_does_not_draw_or_capture (test_menu_gl.MenuGLTests.test_disabled_does_not_draw_or_capture) ... ok
+test_state_restored (test_menu_gl.MenuGLTests.test_state_restored) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.169s
+
+OK
+WW menu: enabled; hotkey select / F1; gameplay is NOT paused by this experimental menu
+WW menu: enabled; hotkey select / F1; gameplay is NOT paused by this experimental menu
+WW menu: disabled; hotkey select / F1; gameplay is NOT paused by this experimental menu
+WW menu: enabled; hotkey select / F1; gameplay is NOT paused by this experimental menu
+Menu GL smoke renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+Menu GL smoke version: OpenGL ES 3.2 Mesa 25.0.7-2

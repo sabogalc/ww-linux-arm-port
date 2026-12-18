@@ -1,3 +1,6 @@
+#ifdef WW_HOST_MENU
+#include "ww_menu.hpp"
+#endif
 #include "gcrt/pad_layout.hpp" // WW r2.3, 2026-12-16
 #include "gcrt/frontend.hpp"
 
@@ -396,6 +399,9 @@ struct Display {
 struct Audio {
     starlet::host::AudioOutput output;
     bool reported = false;
+#ifdef WW_HOST_MENU
+    std::vector<std::int16_t> adjusted;
+#endif
     void push(const std::int16_t* samples, std::size_t frames, unsigned rate) {
         if (!output.is_open() || output.sample_rate() != rate) {
             output.close();
@@ -405,6 +411,14 @@ struct Audio {
                 reported = true;
             }
         }
+#ifdef WW_HOST_MENU
+        const auto volume = ww::menu::enabled() ? ww::menu::settings().volume : 100;
+        if (volume != 100) {
+            adjusted.resize(frames * 2);
+            ww::menu::scale_audio(samples, adjusted.data(), frames * 2, volume);
+            output.write(adjusted.data(), frames);
+        } else
+#endif
         output.write(samples, frames);
     }
 };
@@ -451,7 +465,26 @@ struct Pads {
         // The menu owns the controller and keyboard while it is open or draining held buttons.
         if (overlay::captured()) return p;
 #endif
-        const auto pad = starlet::host::to_gamecube(controllers->state(0), layout);
+        const auto state = controllers->state(0);
+        const Uint8* keys = SDL_GetKeyboardState(nullptr);
+#ifdef WW_HOST_MENU
+        unsigned menu_keys = 0;
+        if (keys[SDL_SCANCODE_F1]) menu_keys |= ww::menu::f1;
+        if (keys[SDL_SCANCODE_UP]) menu_keys |= ww::menu::up;
+        if (keys[SDL_SCANCODE_DOWN]) menu_keys |= ww::menu::down;
+        if (keys[SDL_SCANCODE_LEFT]) menu_keys |= ww::menu::left;
+        if (keys[SDL_SCANCODE_RIGHT]) menu_keys |= ww::menu::right;
+        if (keys[SDL_SCANCODE_RETURN]) menu_keys |= ww::menu::accept;
+        if (keys[SDL_SCANCODE_ESCAPE]) menu_keys |= ww::menu::cancel;
+        if (ww::menu::enabled() && ww::menu::input(state.buttons, menu_keys)) return p;
+        const auto menu_settings = ww::menu::enabled() ? ww::menu::settings() : ww::menu::Settings{};
+        if (ww::menu::enabled()) layout = frontend_pad_mapping(menu_settings.labels);
+#endif
+        auto pad = starlet::host::to_gamecube(state, layout);
+#ifdef WW_HOST_MENU
+        if (menu_settings.invert_x) pad.substick_x = -pad.substick_x;
+        if (menu_settings.invert_y) pad.substick_y = -pad.substick_y;
+#endif
         std::uint16_t b = pad.buttons;
         p.stick_x = static_cast<std::uint8_t>(128 + pad.stick_x);
         p.stick_y = static_cast<std::uint8_t>(128 + pad.stick_y);
@@ -459,7 +492,6 @@ struct Pads {
         p.cstick_y = static_cast<std::uint8_t>(128 + pad.substick_y);
         p.trigger_l = pad.trigger_left;
         p.trigger_r = pad.trigger_right;
-        const Uint8* keys = SDL_GetKeyboardState(nullptr);
         if (keys[SDL_SCANCODE_RETURN]) b |= PAD_START;
         if (keys[SDL_SCANCODE_Z]) b |= PAD_A;
         if (keys[SDL_SCANCODE_X]) b |= PAD_B;
@@ -545,7 +577,8 @@ void prepare_programs(sg::GlesRenderer& renderer, SDL_Window* window) {
             draw_progress(window, double(s.finished) / double(s.to_build));
             SDL_Delay(30);
         }
-        log("Prepared %zu shaders in %.1f s (%zu failed)\n", s.built, (now_ns() - start) / 1e9, s.failed);
+        log("Prepared %zu draw shaders and %zu internal shaders in %.1f s (%zu failed)\n",
+            s.built, s.internal_built, (now_ns() - start) / 1e9, s.failed);
     }
     renderer.build_programs_in_background();
 }
@@ -723,6 +756,14 @@ int run_frontend(const GameInfo& game, int argc, char** argv) {
         return 1;
     }
 
+#ifdef WW_HOST_MENU
+    char exe_path[4096] = {};
+    const auto exe_size = readlink("/proc/self/exe", exe_path, sizeof(exe_path)-1);
+    std::string menu_path = "conf/menu.cfg";
+    if (exe_size > 0) { const std::string exe(exe_path, std::size_t(exe_size)); menu_path = exe.substr(0, exe.rfind('/')+1)+"conf/menu.cfg"; }
+    const char* env_divisor = std::getenv("GCRT_RENDER_DIVISOR");
+    ww::menu::initialize(game.face_buttons_by_name, env_divisor && !std::strcmp(env_divisor,"2") ? 2 : 1, menu_path);
+#endif
     sg::GlesLimits limits;
     limits.efb.height = game.efb_height;
     // WW r1: resolution only, never a change to game logic or missing-effect mode.
@@ -733,6 +774,11 @@ int run_frontend(const GameInfo& game, int argc, char** argv) {
             fatal("half resolution needs fast shading; unset GCRT_SHADING_EXACT");
         log("WW render divisor: %d\n", limits.render_divisor);
     }
+#ifdef WW_HOST_MENU
+    limits.render_divisor = ww::menu::settings().render_divisor;
+    if (limits.render_divisor == 2 && std::getenv("GCRT_SHADING_EXACT")) fatal("menu half resolution needs fast shading");
+    log("WW effective render divisor: %u\n", limits.render_divisor);
+#endif
     if (game.queued_tasks) limits.queued_tasks = game.queued_tasks;
     limits.direct.shading = std::getenv("GCRT_SHADING_EXACT") ? sg::DirectShading::exact : sg::DirectShading::fast;
     // Recompiled code writes guest RAM without telling the renderer.
@@ -751,6 +797,11 @@ int run_frontend(const GameInfo& game, int argc, char** argv) {
 #ifdef PORT_HAS_OVERLAY
         overlay::init(game.title, game.overlay_ready);   // GL_INLINE runs: no submission thread bound the context
         overlay::frame(display.window);
+#endif
+#ifdef WW_HOST_MENU
+        int menu_width=0, menu_height=0;
+        SDL_GL_GetDrawableSize(display.window,&menu_width,&menu_height);
+        ww::menu::draw(menu_width,menu_height);
 #endif
         std::string path;
         {
@@ -845,6 +896,13 @@ int run_frontend(const GameInfo& game, int argc, char** argv) {
         }
         poll_quit();
         pads.update();
+#ifdef WW_HOST_MENU
+        const auto menu_action = ww::menu::take_action();
+        if (menu_action != ww::menu::Action::none) {
+            log("WW menu: %s; flushing existing memory-card writes (not an in-game save)\n", menu_action == ww::menu::Action::restart ? "restart requested" : "quit requested");
+            starlet::host::exit_now(menu_action == ww::menu::Action::restart ? 75 : 0);
+        }
+#endif
         if (game.retrace) game.retrace(field);
         gx_flush();
         if (!capture.empty() && field % capture_every == 0) {
@@ -924,6 +982,8 @@ int run_frontend(const GameInfo& game, int argc, char** argv) {
                 (r.direct.geometry_misses - stats.gles.direct.geometry_misses) / f,
                 (r.direct.geometry_validated_bytes - stats.gles.direct.geometry_validated_bytes) / 1024.0 / f,
                 (ram_tracking_faults() - stats.faults) / f);
+            if (const auto tiles = d.strip_tiles - o.strip_tiles)
+                log("strip tiles: %.2f eligible segments per frame (Starlet 0.5.0)\n", tiles / f);
             if (const auto misses = r.region_misses - stats.gles.region_misses)
                 log("snapshots: %.2f reads per frame outside the read-back region\n", misses / f);
             if (const auto unready = r.direct.unready_draws - stats.gles.direct.unready_draws)

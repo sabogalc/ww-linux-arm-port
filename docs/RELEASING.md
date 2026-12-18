@@ -13,14 +13,14 @@ build provenance. SDL/GLES/driver libraries are firmware-provided and not bundle
 
 Before offering a binary to other people, provide its exact matching corresponding
 source and build/install scripts, including this fork's modifications. The build
-creates `dist/ww-portmaster-r2.2-source.zip`. The original source download and that
+creates `dist/ww-portmaster-r2.4-source.zip`. The original source download and that
 normal build output contain project/vendor sources, but **not the source package
 for the distro's statically linked zstd archive**. For public distribution, collect
 that exact source from the same build image:
 
 ```sh
 podman run --rm --pull=never --platform linux/arm64 \
-  -v "$PWD:/src" localhost/ww-portmaster:r2.2 \
+  -v "$PWD:/src" localhost/ww-portmaster:r2.4 \
   bash tools/collect-dependency-sources.sh
 ```
 
@@ -42,8 +42,9 @@ runtime may change what must be provided.
 
 Do not include the disc, extracted executable/modules, translated `.gcbe` files,
 memory cards or user cache directories. The packager copies explicit build outputs
-and source-controlled packaging files, not a working installation. No screenshots
-or covers are supplied yet. Any later artwork/capture needs appropriate rights.
+and source-controlled packaging files, not a working installation. No game screenshots
+or covers are supplied. The source validation directory has original menu-only
+software-renderer captures, explicitly not handheld gameplay screenshots. Any later artwork/capture needs appropriate rights.
 
 Rebuild from the published source/dependency inputs, run synthetic/SDL tests, inspect
 ELF dependencies and test the actual package on named hardware. Distinguish that

@@ -85,7 +85,7 @@ class ContainerTests(unittest.TestCase):
             subprocess.run(['bash',str(ROOT/'tools/build-container.sh'),'--no-cache'],env=env,check=True)
             entries=log.read_text().split('END\n');build=entries[0].splitlines();run=entries[1].splitlines()
             self.assertIn('--no-cache',build);self.assertIn('linux/arm64',build)
-            self.assertIn('--pull=never',run);self.assertIn('localhost/ww-portmaster:r2.3',run)
+            self.assertIn('--pull=never',run);self.assertIn('localhost/ww-portmaster:r2.4.1',run)
             self.assertIn(str(ROOT)+':/src',run);self.assertIn('JOBS=2',run)
     def test_invalid_engine(self):
         result=subprocess.run(['bash',str(ROOT/'tools/build-container.sh')],env=dict(os.environ,CONTAINER_ENGINE='invalid'),capture_output=True)

@@ -1,0 +1,13 @@
+{
+  "src/controller_mapping.cpp": true,
+  "src/controller_mapping.hpp": true,
+  "src/controller_sdl.cpp": true,
+  "vendor/starlet/include/starlet/host/controllers.hpp": true,
+  "vendor/starlet/src/host/controllers.cpp": true,
+  "vendor/gekko/runtime/src/cpu.cpp": true,
+  "vendor/gekko/runtime/src/exi.cpp": true,
+  "vendor/gekko/runtime/include/gcrt/host_clock.hpp": true,
+  "vendor/gekko/frontend/include/gcrt/pad_layout.hpp": true,
+  "packaging/ww-portmaster/gameinfo.xml": true,
+  "docker/Dockerfile": true
+}

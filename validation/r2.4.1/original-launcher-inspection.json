@@ -1,0 +1,14 @@
+{
+  "input_archive": "ww-portmaster-r2.4-source.zip",
+  "archive_crc_ok": true,
+  "original_manifest_entries_verified": 603,
+  "original_launcher_sha256": "08ac46298d80d63f5213ed6f351666a4779cab8690de06333098df4348056795",
+  "original_first_two_lines": [
+    "#!/usr/bin/env bash",
+    "# Experimental WW application. Uses PortMaster's per-firmware helpers, not NextOS."
+  ],
+  "original_contains_rcS_colon": false,
+  "actual_failed_installed_launcher_provided": false,
+  "exact_device_root_cause_reproduced": false,
+  "new_launcher_sha256": "010012590c513150673e9848e77d2bb65a726f9e5b322d78cc3f6cd8829f8256"
+}
